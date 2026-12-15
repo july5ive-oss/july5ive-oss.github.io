@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Petualangan Singapore Math — 12 Level Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #FAF9F6;
+            --primary-indigo: #312E81;
+            --secondary-teal: #0D9488;
+            --accent-amber: #F59E0B;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(circle at 8% 10%, rgba(49, 46, 129, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 92% 14%, rgba(13, 148, 136, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+            letter-spacing: 0.01em;
+        }
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25) !important;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.75); opacity: 0; }
+            75% { transform: scale(1.03); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .level-card {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .level-card:hover {
+            transform: translateY(-4px);
+        }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 70;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- =========================================================
+         MODAL 1: PENGATURAN PROFIL PEMAIN
+         ========================================================= -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl border-2 border-indigo-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl animate-pop my-auto">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-extrabold uppercase tracking-wider mb-1">
+                        Kartu Petualang
+                    </span>
+                    <h2 class="text-2xl font-bold text-slate-800">Atur Profil Pemain</h2>
+                </div>
+                <button id="close-profile-btn" onclick="closeProfileModal()" title="Tutup" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Input Nama -->
+                <div>
+                    <label for="input-player-name" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Nama Lengkap / Panggilan
+                    </label>
+                    <input id="input-player-name" type="text" maxlength="28" placeholder="Contoh: Raka Pratama" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-600 focus:outline-none font-bold text-slate-800 text-base bg-slate-50/70">
+                    <p id="profile-name-error" class="hidden text-xs font-bold text-rose-600 mt-1">Silakan masukkan namamu terlebih dahulu ya!</p>
+                </div>
+
+                <!-- Pilihan Kelas -->
+                <div>
+                    <label for="input-player-grade" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Jenjang Kelas
+                    </label>
+                    <select id="input-player-grade" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-600 focus:outline-none font-bold text-slate-800 text-base bg-slate-50/70 cursor-pointer">
+                        <option value="Kelas 1 SD">Kelas 1 SD (Rekomendasi: Basic 1 – 2)</option>
+                        <option value="Kelas 2 SD">Kelas 2 SD (Rekomendasi: Basic 3 – 4)</option>
+                        <option value="Kelas 3 SD">Kelas 3 SD (Rekomendasi: Intermediate 1 – 2)</option>
+                        <option value="Kelas 4 SD">Kelas 4 SD (Rekomendasi: Intermediate 3 – 4)</option>
+                        <option value="Kelas 5 SD">Kelas 5 SD (Rekomendasi: Advance 1 – 2)</option>
+                        <option value="Kelas 6 SD">Kelas 6 SD (Rekomendasi: Advance 3 – 4)</option>
+                    </select>
+                </div>
+
+                <!-- Pilihan 6 Avatar SVG -->
+                <div>
+                    <span class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
+                        Pilih Karakter Avatar
+                    </span>
+                    <div id="avatar-picker-grid" class="grid grid-cols-3 gap-2.5">
+                        <!-- 6 Avatar dirender lewat JS -->
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button id="cancel-profile-btn" onclick="closeProfileModal()" class="btn-3d px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">
+                        Batal
+                    </button>
+                    <button onclick="savePlayerProfile()" class="btn-3d flex-1 sm:flex-none px-7 py-3 rounded-2xl bg-indigo-900 hover:bg-indigo-800 text-white font-extrabold text-sm shadow-[0_4px_0_#1E1B4B] cursor-pointer">
+                        Simpan Profil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW UTAMA: PORTAL BERANDA 12 LEVEL
+         ========================================================= -->
+    <div id="hub-main-view" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+
+        <!-- TOP HEADER & PROFIL PEMAIN -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border-2 border-indigo-100 p-4 sm:p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Branding Portal -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-900 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3">
+                            <polygon points="16,4 28,11 28,21 16,28 4,21 4,11" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round"/>
+                            <circle cx="16" cy="16" r="5" fill="none"/>
+                            <path d="M16 4v7M16 21v7M4 11l7 3M21 18l7 3M28 11l-7 3M11 18l-7 3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Portal Petualangan Singapore Math</h1>
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">12 Level Lengkap</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 font-semibold">Kurikulum Concrete • Pictorial • Abstract (CPA) • Basic 1 hingga Advance 4</p>
+                    </div>
+                </div>
+
+                <!-- Kartu Profil Pemain & Audio Toggle -->
+                <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-2.5 sm:px-4">
+                    <div class="flex items-center gap-3">
+                        <div id="header-avatar-slot" class="w-12 h-12 rounded-2xl bg-white border-2 border-indigo-200 flex items-center justify-center shrink-0 shadow-xs"></div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="header-player-name" class="font-display font-bold text-base sm:text-lg text-slate-800">Petualang Cilik</span>
+                                <span id="header-player-grade" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Kelas 1 SD</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <div class="w-24 sm:w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div id="header-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <span id="header-progress-text" class="text-xs font-extrabold text-emerald-700">0 / 12 Selesai</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="openProfileModal(true)" class="btn-3d px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-extrabold text-xs shadow-[0_3px_0_#1E1B4B] cursor-pointer">
+                            Ubah Profil
+                        </button>
+                        <button onclick="toggleAudio()" title="Suara Efek" class="btn-3d w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 flex items-center justify-center shadow-[0_2px_0_#CBD5E1] cursor-pointer">
+                            <span id="audio-icon-slot"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO BANNER & FILTER JENJANG -->
+        <div class="bg-gradient-to-r from-indigo-900 via-teal-800 to-emerald-800 rounded-3xl p-6 sm:p-7 text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-2">
+                    Selamat Datang, <span id="hero-greeting-name">Petualang Cilik</span>!
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Pilih Level Petualangan Matematika Kamu</h2>
+                <p class="text-indigo-100 text-sm sm:text-base font-semibold leading-relaxed mb-5">
+                    Mulai dari fondasi berhitung di <strong>Basic 1–4</strong>, kuasai strategi Bar Model di <strong>Intermediate 1–4</strong>, hingga taklukkan aljabar, geometri, dan kecepatan di <strong>Advance 1–4</strong>!
+                </p>
+
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="setStageFilter('all')" id="tab-all" class="btn-3d px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-amber-400 text-amber-950 shadow-[0_3px_0_#B45309] cursor-pointer">
+                        Semua Level (12)
+                    </button>
+                    <button onclick="setStageFilter('basic')" id="tab-basic" class="btn-3d px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer">
+                        Basic (1–4)
+                    </button>
+                    <button onclick="setStageFilter('intermediate')" id="tab-intermediate" class="btn-3d px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer">
+                        Intermediate (1–4)
+                    </button>
+                    <button onclick="setStageFilter('advance')" id="tab-advance" class="btn-3d px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer">
+                        Advance (1–4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Decorative Geometric Illustration -->
+            <svg class="hidden lg:block w-60 h-44 absolute right-6 bottom-2 opacity-20 pointer-events-none" viewBox="0 0 240 160">
+                <rect x="20" y="30" width="55" height="24" rx="5" fill="none" stroke="white" stroke-width="3"/>
+                <rect x="80" y="30" width="38" height="24" rx="5" fill="white" fill-opacity="0.3" stroke="white" stroke-width="3"/>
+                <circle cx="175" cy="55" r="34" fill="none" stroke="white" stroke-width="3"/>
+                <path d="M175 55 L175 21 A34 34 0 0 1 207 67 Z" fill="white" fill-opacity="0.35"/>
+                <polygon points="55,135 125,135 90,78" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <!-- GRID 12 KARTU LEVEL -->
+        <main id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Dirender secara dinamis via JS -->
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="text-center text-xs font-bold text-slate-400 pt-2 pb-6">
+            Portal Petualangan Singapore Math • 12 Level Pembelajaran Interaktif (Basic 1–4, Intermediate 1–4, Advance 1–4)
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. DATA 6 KARAKTER AVATAR SVG
+         * ============================================================================
+         */
+        const AVATARS = [
+            {
+                id: "lion",
+                name: "Singa Pintar",
+                bg: "bg-amber-100",
+                svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="16" fill="#F59E0B"/>
+                    <circle cx="20" cy="21" r="11" fill="#FDE68A"/>
+                    <circle cx="16" cy="19" r="1.6" fill="#1E293B"/>
+                    <circle cx="24" cy="19" r="1.6" fill="#1E293B"/>
+                    <polygon points="18,22 22,22 20,24.5" fill="#B45309"/>
+                    <path d="M17 26 Q20 28.5 23 26" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: "owl",
+                name: "Burung Hantu Bijak",
+                bg: "bg-indigo-100",
+                svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <ellipse cx="20" cy="21" rx="13" ry="14" fill="#4338CA"/>
+                    <circle cx="15.5" cy="18" r="4.5" fill="#FFFFFF"/>
+                    <circle cx="24.5" cy="18" r="4.5" fill="#FFFFFF"/>
+                    <circle cx="15.5" cy="18" r="2" fill="#1E293B"/>
+                    <circle cx="24.5" cy="18" r="2" fill="#1E293B"/>
+                    <polygon points="18,21 22,21 20,25" fill="#F59E0B"/>
+                </svg>`
+            },
+            {
+                id: "bear",
+                name: "Beruang Ceria",
+                bg: "bg-orange-100",
+                svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <circle cx="11" cy="11" r="4.5" fill="#92400E"/>
+                    <circle cx="29" cy="11" r="4.5" fill="#92400E"/>
+                    <circle cx="20" cy="21" r="13" fill="#B45309"/>
+                    <ellipse cx="20" cy="24" rx="5.5" ry="4.5" fill="#FDE68A"/>
+                    <circle cx="15.5" cy="18" r="1.6" fill="#1E293B"/>
+                    <circle cx="24.5" cy="18" r="1.6" fill="#1E293B"/>
+                    <circle cx="20" cy="22.5" r="1.8" fill="#451A03"/>
+                </svg>`
+            },
+            {
+                id: "robot",
+                name: "Robot Jenius",
+                bg: "bg-cyan-100",
+                svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <line x1="20" y1="5" x2="20" y2="10" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="20" cy="5" r="2.2" fill="#F59E0B"/>
+                    <rect x="8" y="10" width="24" height="22" rx="6" fill="#0891B2"/>
+                    <circle cx="15" cy="19" r="2.6" fill="#FEF08A"/>
+                    <circle cx="25" cy="19" r="2.6" fill="#FEF08A"/>
+                    <rect x="14" y="25" width="12" height="3" rx="1.5" fill="#CFFAFE"/>
+                </svg>`
+            },
+            {
+                id: "astronaut",
+                name: "Astronot Angka",
+                bg: "bg-sky-100",
+                svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+                    <rect x="10" y="13" width="20" height="13" rx="6.5" fill="#1E1B4B"/>
+                    <circle cx="16" cy="19.5" r="1.8" fill="#38BDF8"/>
+                    <circle cx="24" cy="19.5" r="1.8" fill="#38BDF8"/>
+                    <path d="M13 15.5 Q16 14 19 15" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+                </svg>`
+            },
+            {
+                id: "cat",
+                name: "Kucing Penjelajah",
+                bg: "bg-rose-100",
+                svg: `<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <polygon points="9,16 11,7 18,13" fill="#E11D48"/>
+                    <polygon points="31,16 29,7 22,13" fill="#E11D48"/>
+                    <circle cx="20" cy="22" r="12.5" fill="#FB7185"/>
+                    <circle cx="15.5" cy="20" r="1.7" fill="#1E293B"/>
+                    <circle cx="24.5" cy="20" r="1.7" fill="#1E293B"/>
+                    <polygon points="18.5,23 21.5,23 20,24.8" fill="#881337"/>
+                    <path d="M17 26.5 Q20 28.5 23 26.5" stroke="#881337" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 2. DATA LENGKAP 12 LEVEL SINGAPORE MATH DENGAN URL GOOGLE SITES ASLI
+         * ============================================================================
+         */
+        const LEVELS_DATA = [
+            // --- BASIC (1 - 4) ---
+            {
+                id: "basic1",
+                stage: "basic",
+                stageLabel: "Basic",
+                number: 1,
+                title: "Basic 1",
+                gradeRec: "Kelas 1 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/basic-1",
+                topics: ["Bilangan s.d. 10 & 20", "Ikatan Bilangan (Number Bonds)", "Penjumlahan & Pengurangan Dasar", "Bangun Datar & Pola"],
+                accent: "emerald"
+            },
+            {
+                id: "basic2",
+                stage: "basic",
+                stageLabel: "Basic",
+                number: 2,
+                title: "Basic 2",
+                gradeRec: "Kelas 1–2 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/basic-2",
+                topics: ["Bilangan s.d. 40 & 100", "Nilai Tempat Puluhan & Satuan", "Perkalian & Pembagian Awal", "Pengukuran Panjang, Berat & Uang"],
+                accent: "emerald"
+            },
+            {
+                id: "basic3",
+                stage: "basic",
+                stageLabel: "Basic",
+                number: 3,
+                title: "Basic 3",
+                gradeRec: "Kelas 2 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/basic-3",
+                topics: ["Bilangan s.d. 1.000", "Penjumlahan & Pengurangan Bersusun", "Bar Model Bagian-Keseluruhan", "Tabel Perkalian 2, 3, 4, 5, 10"],
+                accent: "emerald"
+            },
+            {
+                id: "basic4",
+                stage: "basic",
+                stageLabel: "Basic",
+                number: 4,
+                title: "Basic 4",
+                gradeRec: "Kelas 2–3 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/basic-4",
+                topics: ["Uang Rupiah & Kembalian", "Pecahan Dasar (1/2, 1/3, 1/4)", "Membaca Jam & Durasi Waktu", "Volume Cairan & Grafik Gambar"],
+                accent: "emerald"
+            },
+
+            // --- INTERMEDIATE (1 - 4) ---
+            {
+                id: "intermediate1",
+                stage: "intermediate",
+                stageLabel: "Intermediate",
+                number: 1,
+                title: "Intermediate 1",
+                gradeRec: "Kelas 3 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/intermediate-1",
+                topics: ["Bilangan s.d. 10.000", "Mental Math & Strategi Berhitung", "Perkalian & Pembagian Bersusun", "Soal Cerita Bar Model 2 Langkah"],
+                accent: "teal"
+            },
+            {
+                id: "intermediate2",
+                stage: "intermediate",
+                stageLabel: "Intermediate",
+                number: 2,
+                title: "Intermediate 2",
+                gradeRec: "Kelas 3–4 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/intermediate-2",
+                topics: ["Konversi Satuan (km, m, kg, g, L, ml)", "Pecahan Senilai & Penjumlahan Pecahan", "Sudut Siku-Siku & Garis Tegak Lurus", "Luas & Keliling Persegi/Persegi Panjang"],
+                accent: "teal"
+            },
+            {
+                id: "intermediate3",
+                stage: "intermediate",
+                stageLabel: "Intermediate",
+                number: 3,
+                title: "Intermediate 3",
+                gradeRec: "Kelas 4 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/intermediate-3",
+                topics: ["Bilangan s.d. 100.000 & Pembulatan", "Faktor & Kelipatan (FPB & KPK)", "Perkalian 2 Digit & Pembagian Sisa", "Pecahan Campuran & Pecahan dari Kuantitas"],
+                accent: "teal"
+            },
+            {
+                id: "intermediate4",
+                stage: "intermediate",
+                stageLabel: "Intermediate",
+                number: 4,
+                title: "Intermediate 4",
+                gradeRec: "Kelas 4–5 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/intermediate-4",
+                topics: ["Desimal (Persepuluhan & Perseratusan)", "Operasi Hitung Desimal", "Luas & Keliling Bangun Gabungan", "Simetri Lipat, Garis & Grafik Batang"],
+                accent: "teal"
+            },
+
+            // --- ADVANCE (1 - 4) ---
+            {
+                id: "advance1",
+                stage: "advance",
+                stageLabel: "Advance",
+                number: 1,
+                title: "Advance 1",
+                gradeRec: "Kelas 5 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/advance-1",
+                topics: ["Bilangan Cacah s.d. 10.000.000", "Aturan Kurung & Urutan Operasi (PEMDAS)", "Perkalian & Pembagian Pecahan", "Luas Segitiga & Perbandingan (Rasio)"],
+                accent: "indigo"
+            },
+            {
+                id: "advance2",
+                stage: "advance",
+                stageLabel: "Advance",
+                number: 2,
+                title: "Advance 2",
+                gradeRec: "Kelas 5–6 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/advance-2",
+                topics: ["Desimal Perseribuan & Konversi Metrik", "Volume Tangki Balok & Kenaikan Air", "Rata-Rata, Diagram Garis & Koordinat", "Sudut Segitiga/Segiempat, Persen & Kecepatan"],
+                accent: "indigo"
+            },
+            {
+                id: "advance3",
+                stage: "advance",
+                stageLabel: "Advance",
+                number: 3,
+                title: "Advance 3",
+                gradeRec: "Kelas 6 SD",
+                url: "https://sites.google.com/view/belajarsingaporemath/advance-3",
+                topics: ["Aljabar & Algebra Tiles", "Bangun Ruang & Jaring-Jaring Kubus", "Perbandingan Berubah (Before-After)", "Persen Terbalik, Kecepatan & Pembagian Pecahan"],
+                accent: "indigo"
+            },
+            {
+                id: "advance4",
+                stage: "advance",
+                stageLabel: "Advance",
+                number: 4,
+                title: "Advance 4",
+                gradeRec: "Kelas 6 Semester 2",
+                url: "https://sites.google.com/view/belajarsingaporemath/advance-4",
+                topics: ["Keliling, Luas & Daerah Diarsir Lingkaran", "Diagram Lingkaran (Pie Chart & 360°)", "Volume Tangki & Debit Air (Flow Rate)", "Sudut Gabungan Segitiga & Segiempat"],
+                accent: "indigo"
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 3. STATE APLIKASI, LOCALSTORAGE, & WEB AUDIO API
+         * ============================================================================
+         */
+        const PROFILE_STORAGE_KEY = "singapore_math_hub_profile_v1";
+        const COMPLETED_STORAGE_KEY = "singapore_math_hub_completed_v1";
+
+        let playerProfile = {
+            name: "",
+            grade: "Kelas 1 SD",
+            avatarId: "lion"
+        };
+        let completedLevels = {}; // { basic1: true, ... }
+        let currentFilter = "all";
+        let selectedAvatarTemp = "lion";
+        let isAudioEnabled = true;
+
+
+        function persistProfile() {
+            try {
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(playerProfile));
+            } catch (e) {}
+        }
+
+        function persistCompleted() {
+            try {
+                localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(completedLevels));
+            } catch (e) {}
+        }
+
+        // --- Web Audio API Sound Effects ---
+        let audioCtx = null;
+        function playTone(freq, dur = 0.11, type = "triangle", delay = 0) {
+            if (!isAudioEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AC();
+                }
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        function sfx(kind) {
+            if (kind === "click") playTone(523.25, 0.08, "sine");
+            if (kind === "pop") playTone(659.25, 0.09, "triangle");
+            if (kind === "star") {
+                playTone(523.25, 0.09, "triangle", 0);
+                playTone(659.25, 0.09, "triangle", 0.08);
+                playTone(783.99, 0.13, "triangle", 0.16);
+                playTone(1046.5, 0.2, "triangle", 0.25);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioEnabled = !isAudioEnabled;
+            updateAudioIcon();
+            if (isAudioEnabled) sfx("click");
+        }
+
+        function updateAudioIcon() {
+            const slot = document.getElementById("audio-icon-slot");
+            slot.innerHTML = isAudioEnabled
+                ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round"/></svg>`
+                : `<svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ["#312E81", "#0D9488", "#F59E0B", "#10B981", "#E11D48"];
+            const parts = Array.from({ length: 55 }, () => ({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 240,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 13,
+                vy: (Math.random() - 1.2) * 12,
+                w: Math.random() * 8 + 5,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                angle: Math.random() * 360,
+                spin: (Math.random() - 0.5) * 12
+            }));
+            let frameIdx = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                parts.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.42;
+                    p.angle += p.spin;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                frameIdx++;
+                if (frameIdx < 60) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            step();
+        }
+
+        /**
+         * ============================================================================
+         * 4. PROFIL PEMAIN & AVATAR PICKER
+         * ============================================================================
+         */
+        function openProfileModal(canClose = true) {
+            if (canClose) sfx("click");
+            selectedAvatarTemp = playerProfile.avatarId || "lion";
+            document.getElementById("input-player-name").value = playerProfile.name || "";
+            document.getElementById("input-player-grade").value = playerProfile.grade || "Kelas 1 SD";
+            document.getElementById("profile-name-error").classList.add("hidden");
+
+            document.getElementById("close-profile-btn").classList.toggle("hidden", !canClose);
+            document.getElementById("cancel-profile-btn").classList.toggle("hidden", !canClose);
+
+            renderAvatarChoices();
+            document.getElementById("profile-modal").classList.remove("hidden");
+            setTimeout(() => document.getElementById("input-player-name").focus(), 60);
+        }
+
+        function closeProfileModal() {
+            sfx("click");
+            document.getElementById("profile-modal").classList.add("hidden");
+        }
+
+        function renderAvatarChoices() {
+            const grid = document.getElementById("avatar-picker-grid");
+            grid.innerHTML = AVATARS.map(av => {
+                const selected = av.id === selectedAvatarTemp;
+                return `
+                    <button type="button" onclick="selectAvatar('${av.id}')" class="p-2.5 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 cursor-pointer ${selected ? "border-indigo-700 bg-indigo-50 ring-2 ring-indigo-200 scale-[1.02]" : "border-slate-200 bg-white hover:border-slate-300"}">
+                        <div class="w-12 h-12 rounded-2xl ${av.bg} flex items-center justify-center">
+                            ${av.svg}
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-700 text-center leading-tight">${av.name}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectAvatar(id) {
+            sfx("pop");
+            selectedAvatarTemp = id;
+            renderAvatarChoices();
+        }
+
+        function savePlayerProfile() {
+            const rawName = document.getElementById("input-player-name").value.trim();
+            if (!rawName) {
+                document.getElementById("profile-name-error").classList.remove("hidden");
+                return;
+            }
+            playerProfile.name = rawName;
+            playerProfile.grade = document.getElementById("input-player-grade").value;
+            playerProfile.avatarId = selectedAvatarTemp;
+
+            persistProfile();
+            sfx("star");
+            document.getElementById("profile-modal").classList.add("hidden");
+            updateProfileUI();
+	    renderLevelsGrid();
+        }
+
+        function updateProfileUI() {
+            const displayName = playerProfile.name || "Petualang Cilik";
+            const avObj = AVATARS.find(a => a.id === playerProfile.avatarId) || AVATARS[0];
+
+            document.getElementById("header-player-name").textContent = displayName;
+            document.getElementById("header-player-grade").textContent = playerProfile.grade;
+            document.getElementById("hero-greeting-name").textContent = displayName;
+
+            const slot = document.getElementById("header-avatar-slot");
+            slot.className = `w-12 h-12 rounded-2xl ${avObj.bg} border-2 border-indigo-200 flex items-center justify-center shrink-0 shadow-xs`;
+            slot.innerHTML = avObj.svg;
+
+            const doneCount = LEVELS_DATA.filter(l => completedLevels[l.id]).length;
+            document.getElementById("header-progress-text").textContent = `${doneCount} / 12 Selesai`;
+            document.getElementById("header-progress-bar").style.width = `${Math.round((doneCount / 12) * 100)}%`;
+        }
+
+	function loadSavedData() {
+            try {
+                const rawProf = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (rawProf) {
+                    const parsed = JSON.parse(rawProf);
+                    if (parsed && typeof parsed === "object") {
+                        playerProfile = { ...playerProfile, ...parsed };
+                    }
+                }
+                const rawComp = localStorage.getItem(COMPLETED_STORAGE_KEY);
+                if (rawComp) {
+                    completedLevels = JSON.parse(rawComp) || {};
+                }
+            } catch (e) {}
+
+            // TAMBAHKAN INI: Baca parameter profil & ?done=... jika kembali dari sub-halaman
+            const params = new URLSearchParams(window.location.search);
+            const incomingName = params.get("name");
+            const incomingGrade = params.get("grade");
+            const incomingAvatar = params.get("avatar");
+            const incomingDone = params.get("done");
+            let hasUrlUpdate = false;
+
+            if (incomingName || incomingGrade || incomingAvatar) {
+                if (incomingName) playerProfile.name = incomingName.trim().slice(0, 28);
+                if (incomingGrade) playerProfile.grade = incomingGrade;
+                if (incomingAvatar && AVATARS.some(a => a.id === incomingAvatar)) {
+                    playerProfile.avatarId = incomingAvatar;
+                }
+                persistProfile();
+                hasUrlUpdate = true;
+            }
+
+            if (incomingDone && LEVELS_DATA.some(l => l.id === incomingDone)) {
+                completedLevels[incomingDone] = true;
+                persistCompleted();
+                hasUrlUpdate = true;
+            }
+
+            if (hasUrlUpdate) {
+                try {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                } catch (e) {}
+            }
+        }
+
+	function buildLevelUrlWithProfile(baseUrl) {
+            if (!playerProfile.name) return baseUrl;
+            try {
+                const urlObj = new URL(baseUrl);
+                urlObj.searchParams.set("name", playerProfile.name);
+                if (playerProfile.grade) urlObj.searchParams.set("grade", playerProfile.grade);
+                if (playerProfile.avatarId) urlObj.searchParams.set("avatar", playerProfile.avatarId);
+                return urlObj.toString();
+            } catch (e) {
+                return baseUrl;
+            }
+        }
+	function openLevelPage(event, url) {
+            sfx('pop');
+            if (event) event.preventDefault();
+	    
+	    // Buka halaman tujuan di tab baru tanpa mengubah iframe tab lama (mencegah pesan error)
+            window.open(url, '_blank', 'noopener,noreferrer');
+
+            // Coba tutup tab saat ini jika tab ini sebelumnya dibuka lewat window.open()
+            setTimeout(() => {
+                try {
+                    window.top.close();
+                } catch (e) {}
+                try {
+                    window.close();
+                } catch (e) {}
+            }, 300);
+        }
+
+        /**
+         * ============================================================================
+         * 5. FILTER JENJANG & RENDER KARTU 12 LEVEL
+         * ============================================================================
+         */
+        function setStageFilter(stage) {
+            sfx("click");
+            currentFilter = stage;
+
+            const tabs = ["all", "basic", "intermediate", "advance"];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === stage) {
+                    btn.className = "btn-3d px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-amber-400 text-amber-950 shadow-[0_3px_0_#B45309] cursor-pointer";
+                } else {
+                    btn.className = "btn-3d px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer";
+                }
+            });
+
+            renderLevelsGrid();
+        }
+
+        function toggleLevelCompleted(levelId) {
+            const wasDone = !!completedLevels[levelId];
+            if (wasDone) {
+                delete completedLevels[levelId];
+                sfx("click");
+            } else {
+                completedLevels[levelId] = true;
+                sfx("star");
+                triggerConfetti();
+            }
+            persistCompleted();
+            updateProfileUI();
+            renderLevelsGrid();
+        }
+
+        function renderLevelsGrid() {
+            const grid = document.getElementById("levels-grid");
+            grid.innerHTML = "";
+
+            const styles = {
+                emerald: {
+                    border: "border-emerald-200",
+                    badge: "bg-emerald-100 text-emerald-800",
+                    btn: "bg-emerald-600 hover:bg-emerald-500 shadow-[0_4px_0_#065F46]",
+                    dot: "bg-emerald-500"
+                },
+                teal: {
+                    border: "border-teal-200",
+                    badge: "bg-teal-100 text-teal-800",
+                    btn: "bg-teal-600 hover:bg-teal-500 shadow-[0_4px_0_#115E59]",
+                    dot: "bg-teal-500"
+                },
+                indigo: {
+                    border: "border-indigo-200",
+                    badge: "bg-indigo-100 text-indigo-900",
+                    btn: "bg-indigo-900 hover:bg-indigo-800 shadow-[0_4px_0_#1E1B4B]",
+                    dot: "bg-indigo-600"
+                }
+            };
+
+            const filtered = currentFilter === "all"
+                ? LEVELS_DATA
+                : LEVELS_DATA.filter(l => l.stage === currentFilter);
+
+            filtered.forEach(lvl => {
+                const st = styles[lvl.accent];
+                const isDone = !!completedLevels[lvl.id];
+		const levelHref = buildLevelUrlWithProfile(lvl.url);
+
+                const card = document.createElement("div");
+                card.className = `level-card bg-white rounded-3xl border-2 ${isDone ? "border-amber-300 ring-2 ring-amber-100" : st.border} p-5 shadow-xs flex flex-col justify-between`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${st.badge}">
+                                ${lvl.stageLabel} • Level ${lvl.number}
+                            </span>
+                            <button onclick="toggleLevelCompleted('${lvl.id}')" title="Klik untuk mengubah status selesai" class="px-2.5 py-1 rounded-full text-xs font-extrabold border transition-all cursor-pointer ${isDone ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200"}">
+                                ${isDone ? "Selesai ★" : "Belum Mulai"}
+                            </button>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-800 leading-tight">${lvl.title}</h3>
+                        <p class="text-xs font-extrabold text-slate-400 mb-3">Rekomendasi: ${lvl.gradeRec}</p>
+
+                        <ul class="space-y-1.5 mb-5">
+                            ${lvl.topics.map(t => `
+                                <li class="flex items-start gap-2 text-xs font-semibold text-slate-600">
+                                    <span class="w-1.5 h-1.5 rounded-full ${st.dot} mt-1.5 shrink-0"></span>
+                                    <span>${t}</span>
+                                </li>
+                            `).join("")}
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <a href="${levelHref}" target="_blank" rel="noopener noreferrer" onclick="openLevelPage(event, '${levelHref}')" class="btn-3d w-full py-3 px-4 rounded-2xl ${st.btn} text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer no-underline">
+                            <span>Mainkan Level</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <button onclick="toggleLevelCompleted('${lvl.id}')" class="w-full py-1.5 rounded-xl text-[11px] font-extrabold text-slate-500 hover:text-indigo-800 hover:bg-slate-50 transition-colors cursor-pointer">
+                            ${isDone ? "Batalkan Tanda Selesai" : "✓ Tandai Level Selesai"}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================================
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        // ============================================================================
+        window.onload = function () {
+            loadSavedData();
+            updateAudioIcon();
+            updateProfileUI();
+            renderLevelsGrid();
+
+            // Jika pemain baru pertama kali membuka portal (belum isi nama), tampilkan modal profil
+            if (!playerProfile.name) {
+                openProfileModal(false);
+            }
+        };
+    </script>
+</body>
+</html>
