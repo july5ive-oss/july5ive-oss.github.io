@@ -326,26 +326,27 @@
     <script>
         /**
          * ============================================================================
-         * INTEGRASI PORTAL UTAMA (BACA PARAMETER URL & NAVIGASI KEMBALI + AUTO-CLOSE)
+         * INTEGRASI PORTAL UTAMA (BACA PARAMETER URL & NAVIGASI KEMBALI 1 TAB)
          * ============================================================================
          */
-        const PORTAL_HOME_URL = "https://sites.google.com/view/belajarsingaporemath/full-page-embed";
-        const CURRENT_LEVEL_ID = "basic1";
-        const PROFILE_STORAGE_KEY = "sm_portal_profile_v1";
+        const PORTAL_HOME_URL = "index.html";
+        const CURRENT_LEVEL_ID = "basic1"; // Ubah sesuai nama file: basic1..basic4, intermediate1..intermediate4, advance1..advance4
+        const PROFILE_STORAGE_KEY = "singapore_math_hub_profile_v1";
+        const COMPLETED_STORAGE_KEY = "singapore_math_hub_completed_v1";
 
         const AVATAR_SVGS = {
-            owl: `<svg class="w-5 h-5" viewBox="0 0 48 48"><rect x="12" y="10" width="24" height="28" rx="12" fill="#6366f1"/><circle cx="19" cy="21" r="4.5" fill="#fff"/><circle cx="29" cy="21" r="4.5" fill="#fff"/><circle cx="19" cy="21" r="2" fill="#0f172a"/><circle cx="29" cy="21" r="2" fill="#0f172a"/><polygon points="22,25 26,25 24,29" fill="#facc15"/></svg>`,
-            fox: `<svg class="w-5 h-5" viewBox="0 0 48 48"><polygon points="10,10 18,22 10,26" fill="#ea580c"/><polygon points="38,10 30,22 38,26" fill="#ea580c"/><polygon points="24,40 10,22 38,22" fill="#f97316"/><circle cx="19" cy="27" r="2" fill="#0f172a"/><circle cx="29" cy="27" r="2" fill="#0f172a"/></svg>`,
-            rabbit: `<svg class="w-5 h-5" viewBox="0 0 48 48"><rect x="16" y="4" width="5" height="16" rx="2.5" fill="#e2e8f0"/><rect x="27" y="4" width="5" height="16" rx="2.5" fill="#e2e8f0"/><circle cx="24" cy="29" r="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="20" cy="27" r="1.8" fill="#0f172a"/><circle cx="28" cy="27" r="1.8" fill="#0f172a"/></svg>`,
-            bear: `<svg class="w-5 h-5" viewBox="0 0 48 48"><circle cx="13" cy="15" r="5" fill="#92400e"/><circle cx="35" cy="15" r="5" fill="#92400e"/><circle cx="24" cy="27" r="13" fill="#b45309"/><circle cx="19" cy="24" r="1.8" fill="#0f172a"/><circle cx="29" cy="24" r="1.8" fill="#0f172a"/></svg>`,
-            frog: `<svg class="w-5 h-5" viewBox="0 0 48 48"><circle cx="16" cy="16" r="5" fill="#22c55e"/><circle cx="32" cy="16" r="5" fill="#22c55e"/><ellipse cx="24" cy="28" rx="15" ry="11" fill="#4ade80"/><circle cx="16" cy="16" r="2" fill="#0f172a"/><circle cx="32" cy="16" r="2" fill="#0f172a"/></svg>`,
-            robot: `<svg class="w-5 h-5" viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="22" rx="6" fill="#0284c7"/><circle cx="19" cy="24" r="3" fill="#fef08a"/><circle cx="29" cy="24" r="3" fill="#fef08a"/><line x1="24" y1="8" x2="24" y2="14" stroke="#0284c7" stroke-width="3"/><circle cx="24" cy="7" r="3" fill="#f43f5e"/></svg>`
+            lion: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" fill="#F59E0B"/><circle cx="20" cy="21" r="11" fill="#FDE68A"/><circle cx="16" cy="19" r="1.6" fill="#1E293B"/><circle cx="24" cy="19" r="1.6" fill="#1E293B"/><polygon points="18,22 22,22 20,24.5" fill="#B45309"/><path d="M17 26 Q20 28.5 23 26" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+            owl: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="21" rx="13" ry="14" fill="#4338CA"/><circle cx="15.5" cy="18" r="4.5" fill="#FFFFFF"/><circle cx="24.5" cy="18" r="4.5" fill="#FFFFFF"/><circle cx="15.5" cy="18" r="2" fill="#1E293B"/><circle cx="24.5" cy="18" r="2" fill="#1E293B"/><polygon points="18,21 22,21 20,25" fill="#F59E0B"/></svg>`,
+            bear: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="11" cy="11" r="4.5" fill="#92400E"/><circle cx="29" cy="11" r="4.5" fill="#92400E"/><circle cx="20" cy="21" r="13" fill="#B45309"/><ellipse cx="20" cy="24" rx="5.5" ry="4.5" fill="#FDE68A"/><circle cx="15.5" cy="18" r="1.6" fill="#1E293B"/><circle cx="24.5" cy="18" r="1.6" fill="#1E293B"/><circle cx="20" cy="22.5" r="1.8" fill="#451A03"/></svg>`,
+            robot: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><line x1="20" y1="5" x2="20" y2="10" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="5" r="2.2" fill="#F59E0B"/><rect x="8" y="10" width="24" height="22" rx="6" fill="#0891B2"/><circle cx="15" cy="19" r="2.6" fill="#FEF08A"/><circle cx="25" cy="19" r="2.6" fill="#FEF08A"/><rect x="14" y="25" width="12" height="3" rx="1.5" fill="#CFFAFE"/></svg>`,
+            astronaut: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/><rect x="10" y="13" width="20" height="13" rx="6.5" fill="#1E1B4B"/><circle cx="16" cy="19.5" r="1.8" fill="#38BDF8"/><circle cx="24" cy="19.5" r="1.8" fill="#38BDF8"/><path d="M13 15.5 Q16 14 19 15" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/></svg>`,
+            cat: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><polygon points="9,16 11,7 18,13" fill="#E11D48"/><polygon points="31,16 29,7 22,13" fill="#E11D48"/><circle cx="20" cy="22" r="12.5" fill="#FB7185"/><circle cx="15.5" cy="20" r="1.7" fill="#1E293B"/><circle cx="24.5" cy="20" r="1.7" fill="#1E293B"/><polygon points="18.5,23 21.5,23 20,24.8" fill="#881337"/><path d="M17 26.5 Q20 28.5 23 26.5" stroke="#881337" stroke-width="1.6" stroke-linecap="round"/></svg>`
         };
 
         let studentProfile = {
             name: "",
             grade: "Kelas 1 SD",
-            avatar: "owl"
+            avatarId: "lion"
         };
 
         function initStudentProfileFromUrl() {
@@ -360,33 +361,23 @@
                 }
             } catch (e) {}
 
-            // 2. Prioritaskan parameter dari URL (window.location.search & document.referrer)
-            const readParams = (searchStr) => {
-                if (!searchStr) return;
-                try {
-                    const params = new URLSearchParams(searchStr);
-                    const pName = params.get("name");
-                    const pGrade = params.get("grade");
-                    const pAvatar = params.get("avatar");
-                    if (pName && pName.trim()) studentProfile.name = pName.trim();
-                    if (pGrade && pGrade.trim()) studentProfile.grade = pGrade.trim();
-                    if (pAvatar && pAvatar.trim()) studentProfile.avatar = pAvatar.trim();
-                } catch (e) {}
-            };
+            // 2. Prioritaskan parameter dari URL (?name=...&grade=...&avatar=...)
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const pName = params.get("name");
+                const pGrade = params.get("grade");
+                const pAvatar = params.get("avatar");
+                if (pName && pName.trim()) studentProfile.name = pName.trim();
+                if (pGrade && pGrade.trim()) studentProfile.grade = pGrade.trim();
+                if (pAvatar && pAvatar.trim()) studentProfile.avatarId = pAvatar.trim();
+            } catch (e) {}
 
-            readParams(window.location.search);
-            if (!studentProfile.name && document.referrer) {
-                try {
-                    readParams(new URL(document.referrer).search);
-                } catch (e) {}
-            }
-
-            // Simpan kembali agar sinkron
+            // Simpan kembali agar sinkron dengan Portal
             try {
                 localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(studentProfile));
             } catch (e) {}
 
-            // Tampilkan di UI jika nama tersedia
+            // Tampilkan lencana profil di header
             if (studentProfile.name) {
                 const pill = document.getElementById("student-profile-pill");
                 if (pill) {
@@ -395,11 +386,11 @@
                 }
                 document.getElementById("student-name-display").textContent = studentProfile.name;
                 document.getElementById("student-grade-display").textContent = studentProfile.grade || "Kelas 1 SD";
-                document.getElementById("student-avatar-slot").innerHTML = AVATAR_SVGS[studentProfile.avatar] || AVATAR_SVGS.owl;
+                document.getElementById("student-avatar-slot").innerHTML = AVATAR_SVGS[studentProfile.avatarId] || AVATAR_SVGS.lion;
                 document.getElementById("welcome-banner-heading").textContent = `Halo ${studentProfile.name}, Pilih Modul Petualanganmu!`;
             }
 
-            // Perbarui atribut href pada tombol kembali ke Portal
+            // Perbarui href tombol Home Portal & Selesai & Ke Portal
             const portalUrl = buildPortalReturnUrl();
             const homeBtn = document.getElementById("portal-home-btn");
             const completeBtn = document.getElementById("complete-portal-btn");
@@ -408,10 +399,11 @@
         }
 
         function buildPortalReturnUrl() {
-            const url = new URL(PORTAL_HOME_URL);
+            // Wajib menyertakan window.location.href sebagai base URL
+            const url = new URL(PORTAL_HOME_URL, window.location.href);
             if (studentProfile.name) url.searchParams.set("name", studentProfile.name);
             if (studentProfile.grade) url.searchParams.set("grade", studentProfile.grade);
-            if (studentProfile.avatar) url.searchParams.set("avatar", studentProfile.avatar);
+            if (studentProfile.avatarId) url.searchParams.set("avatar", studentProfile.avatarId);
             url.searchParams.set("done", CURRENT_LEVEL_ID);
             return url.toString();
         }
@@ -420,21 +412,15 @@
             playSound("click");
             if (event) event.preventDefault();
 
-            const targetUrl = buildPortalReturnUrl();
+            // Simpan status selesai ke localStorage & bawa juga lewat parameter URL
+            try {
+                const rawComp = localStorage.getItem(COMPLETED_STORAGE_KEY);
+                const comp = rawComp ? JSON.parse(rawComp) : {};
+                comp[CURRENT_LEVEL_ID] = true;
+                localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(comp));
+            } catch (e) {}
 
-            // Buka Portal Utama di tab baru dengan membawa name, grade, avatar, dan done=basic1
-            // Catatan: Tanpa 'noopener' agar browser tetap mengizinkan tab sub-halaman ini menutup dirinya sendiri
-            window.open(targetUrl, "_blank");
-
-            // Otomatis tutup tab sub-halaman ini setelah jeda singkat (tanpa mengubah iframe lama sehingga tidak ada pesan error)
-            setTimeout(() => {
-                try {
-                    window.top.close();
-                } catch (e) {}
-                try {
-                    window.close();
-                } catch (e) {}
-            }, 300);
+            window.location.href = buildPortalReturnUrl();
         }
 
         /**
