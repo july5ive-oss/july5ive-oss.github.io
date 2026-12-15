@@ -720,20 +720,8 @@
         }
 	function openLevelPage(event, url) {
             sfx('pop');
-            if (event) event.preventDefault();
-	    
-	    // Buka halaman tujuan di tab baru tanpa mengubah iframe tab lama (mencegah pesan error)
-            window.open(url, '_blank', 'noopener,noreferrer');
-
-            // Coba tutup tab saat ini jika tab ini sebelumnya dibuka lewat window.open()
-            setTimeout(() => {
-                try {
-                    window.top.close();
-                } catch (e) {}
-                try {
-                    window.close();
-                } catch (e) {}
-            }, 300);
+	    if (event) event.preventDefault();
+	    window.location.href = url; // Navigasi di tab yang sama
         }
 
         /**
