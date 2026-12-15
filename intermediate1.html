@@ -92,6 +92,2135 @@
                 </div>
             </div>
 
+            <!-- Kanan: Profil Siswa, Tombol Portal Utama, Pills Progress, Live Score, Acak Soal, Sound -->
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap ml-auto">
+                <!-- Lencana Profil Siswa dari Portal Utama -->
+                <div id="student-profile-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-900">
+                    <div id="student-avatar-slot" class="w-7 h-7 rounded-xl bg-white border border-indigo-200 flex items-center justify-center shrink-0"></div>
+                    <div class="leading-tight">
+                        <div id="student-name-display" class="text-xs font-extrabold text-indigo-950">Petualang</div>
+                        <div id="student-grade-display" class="text-[10px] font-bold text-indigo-600">Kelas 1–2 SD</div>
+                    </div>
+                </div>
+
+                <!-- Tombol Kembali ke Portal Utama -->
+                <a id="portal-home-btn" href="index.html" onclick="returnToPortalHome(event)" title="Kembali ke Portal Utama 12 Level" class="btn-3d inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-indigo-900 hover:bg-indigo-800 text-white font-extrabold text-xs sm:text-sm shadow-[0_3px_0_#1E1B4B] cursor-pointer no-underline">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Home Portal</span>
+                </a>
+                <div id="nav-progress-pill" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 font-extrabold text-xs sm:text-sm">
+                    <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+                    <span id="nav-progress-text">Soal 1 / 10</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 font-extrabold text-xs sm:text-sm">
+                    <svg class="w-4 h-4 text-amber-500 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span id="nav-score-text">0 / 18 Bintang</span>
+                </div>
+
+                <button id="nav-reshuffle-btn" onclick="resetCurrentModuleSession()" class="hidden btn-3d items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-[0_3px_0_#115E59] cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4v5h5M20 20v-5h-5M5 9a7 7 0 0112-3l3 3M19 15a7 7 0 01-12 3l-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Acak Soal Baru</span>
+                </button>
+
+                <button onclick="toggleAudio()" title="Suara Efek" class="btn-3d w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 flex items-center justify-center shadow-[0_2px_0_#CBD5E1] cursor-pointer">
+                    <span id="audio-icon-slot"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             VIEW 1: HOME ADVENTURE MAP (6 MODUL INTERMEDIATE 1)
+             ========================================================= -->
+        <main id="home-map-view" class="space-y-6">
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 rounded-3xl p-6 sm:p-7 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-2">
+                        Kurikulum Singapore Math — Intermediate 1
+                    </span>
+                    <h2 id="welcome-banner-heading" class="text-2xl sm:text-3xl font-bold mb-2">Peta Petualangan Matematika</h2>
+                    <p class="text-indigo-50 text-sm sm:text-base font-semibold leading-relaxed">
+                        Kuasai 6 topik utama: Nilai Tempat 10.000, Penjumlahan & Pengurangan Bersusun, Bar Model Perkalian-Pembagian, Tabel 6–9, Konversi Panjang (km, m, cm), dan Timbangan Jarum & Neraca!
+                    </p>
+                </div>
+                <svg class="hidden sm:block w-56 h-40 absolute right-6 bottom-1 opacity-20 pointer-events-none" viewBox="0 0 220 140">
+                    <circle cx="52" cy="68" r="36" fill="none" stroke="white" stroke-width="5"/>
+                    <line x1="52" y1="68" x2="72" y2="44" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="112" y="26" width="85" height="24" rx="6" fill="none" stroke="white" stroke-width="4"/>
+                    <rect x="112" y="60" width="55" height="24" rx="6" fill="none" stroke="white" stroke-width="4"/>
+                    <line x1="108" y1="112" x2="202" y2="112" stroke="white" stroke-width="4"/>
+                    <polygon points="155,96 145,112 165,112" fill="white"/>
+                </svg>
+            </div>
+
+            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- 6 Kartu Modul dirender via JS -->
+            </div>
+        </main>
+
+        <!-- =========================================================
+             VIEW 2: ARENA PERMAINAN INTERAKTIF (10 SOAL PER MODUL)
+             ========================================================= -->
+        <section id="gameplay-view" class="hidden space-y-5">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200/80 p-4 sm:px-6">
+                <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-2">
+                    <span id="bar-progress-label">Progres Sesi: Soal 1 dari 10</span>
+                    <span id="bar-score-label" class="text-emerald-600">Benar: 0 / 10</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200 mb-2.5">
+                    <div id="bar-progress-fill" class="h-full bg-gradient-to-r from-indigo-500 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <div id="question-dots-row" class="grid grid-cols-10 gap-1.5"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-indigo-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <span id="q-cpa-tag" class="inline-block px-3 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold uppercase tracking-wider">
+                            Concrete • Pictorial • Abstract
+                        </span>
+                        <h3 id="q-prompt-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug"></h3>
+                        <p id="q-subprompt-text" class="text-xs sm:text-sm text-slate-500 font-semibold"></p>
+                    </div>
+
+                    <button id="hint-trigger-btn" onclick="showNextHint()" class="btn-3d shrink-0 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-sm shadow-[0_3px_0_#D97706] border border-amber-500/40 cursor-pointer">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.75V17h8v-2.25A7 7 0 0012 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="hint-btn-label">Bantuan (0/3)</span>
+                    </button>
+                </div>
+
+                <div id="hints-list-container" class="hidden mt-4 pt-3 border-t-2 border-dashed border-amber-200 space-y-2"></div>
+            </div>
+
+            <div id="workspace-canvas" class="bg-white rounded-3xl shadow-sm border-2 border-teal-200/90 p-5 sm:p-7"></div>
+
+            <div id="feedback-banner" class="hidden rounded-3xl p-5 border-2 transition-all">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-badge-icon" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"></div>
+                        <div>
+                            <h4 id="feedback-heading" class="font-bold text-base sm:text-lg">Tepat Sekali!</h4>
+                            <p id="feedback-desc" class="text-sm font-semibold leading-relaxed mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button id="next-q-btn" onclick="advanceQuestion()" class="hidden btn-3d shrink-0 w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="next-q-btn-text">Soal Berikutnya</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: RINGKASAN MODUL
+             ========================================================= -->
+        <section id="module-summary-view" class="hidden bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-7 sm:p-10 text-center max-w-xl mx-auto">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-indigo-600 to-teal-400 flex items-center justify-center shadow-lg shadow-indigo-200">
+                <svg class="w-11 h-11 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold uppercase tracking-wider mb-2">
+                Ringkasan Modul Selesai
+            </span>
+            <h2 id="summary-module-title" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Bilangan Lingkup 10000</h2>
+            <p class="text-slate-600 text-sm sm:text-base font-semibold mb-6">
+                Luar biasa! Kamu telah menyelesaikan 10 tantangan pada modul ini.
+            </p>
+
+            <div class="bg-amber-50 border-2 border-amber-200 px-6 py-5 rounded-3xl mb-7 space-y-2">
+                <div id="summary-stars-row" class="flex items-center justify-center gap-2"></div>
+                <div class="font-display font-bold text-2xl text-amber-900">
+                    Skor Sesi: <span id="summary-score-val">10 / 10</span>
+                </div>
+                <div id="summary-tier-badge" class="text-xs font-extrabold text-amber-700"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="resetCurrentModuleSession()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#FF8A3D] hover:bg-orange-400 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#C2410C] cursor-pointer">
+                    Ulangi Modul (10 Soal Baru)
+                </button>
+                <button onclick="showHomeMap()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#2EC4B6] hover:bg-teal-400 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#0F766E] cursor-pointer">
+                    Kembali ke Peta
+                </button>
+                <a id="complete-portal-btn" href="index.html" onclick="returnToPortalHome(event)" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-900 hover:bg-indigo-800 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#1E1B4B] cursor-pointer no-underline text-center">
+                    Selesai &amp; Ke Portal
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+	/**
+         * ============================================================================
+         * INTEGRASI PORTAL UTAMA (BACA PARAMETER URL & NAVIGASI KEMBALI 1 TAB)
+         * ============================================================================
+         */
+        const PORTAL_HOME_URL = "index.html";
+        const CURRENT_LEVEL_ID = "intermediate1"; // <-- GANTI SESUAI FILE: basic2, basic3, basic4, intermediate1..4, advance1..4
+        const PROFILE_STORAGE_KEY = "singapore_math_hub_profile_v1";
+        const COMPLETED_STORAGE_KEY = "singapore_math_hub_completed_v1";
+
+        const AVATAR_SVGS = {
+            lion: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" fill="#F59E0B"/><circle cx="20" cy="21" r="11" fill="#FDE68A"/><circle cx="16" cy="19" r="1.6" fill="#1E293B"/><circle cx="24" cy="19" r="1.6" fill="#1E293B"/><polygon points="18,22 22,22 20,24.5" fill="#B45309"/><path d="M17 26 Q20 28.5 23 26" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+            owl: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="21" rx="13" ry="14" fill="#4338CA"/><circle cx="15.5" cy="18" r="4.5" fill="#FFFFFF"/><circle cx="24.5" cy="18" r="4.5" fill="#FFFFFF"/><circle cx="15.5" cy="18" r="2" fill="#1E293B"/><circle cx="24.5" cy="18" r="2" fill="#1E293B"/><polygon points="18,21 22,21 20,25" fill="#F59E0B"/></svg>`,
+            bear: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="11" cy="11" r="4.5" fill="#92400E"/><circle cx="29" cy="11" r="4.5" fill="#92400E"/><circle cx="20" cy="21" r="13" fill="#B45309"/><ellipse cx="20" cy="24" rx="5.5" ry="4.5" fill="#FDE68A"/><circle cx="15.5" cy="18" r="1.6" fill="#1E293B"/><circle cx="24.5" cy="18" r="1.6" fill="#1E293B"/><circle cx="20" cy="22.5" r="1.8" fill="#451A03"/></svg>`,
+            robot: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><line x1="20" y1="5" x2="20" y2="10" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="5" r="2.2" fill="#F59E0B"/><rect x="8" y="10" width="24" height="22" rx="6" fill="#0891B2"/><circle cx="15" cy="19" r="2.6" fill="#FEF08A"/><circle cx="25" cy="19" r="2.6" fill="#FEF08A"/><rect x="14" y="25" width="12" height="3" rx="1.5" fill="#CFFAFE"/></svg>`,
+            astronaut: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/><rect x="10" y="13" width="20" height="13" rx="6.5" fill="#1E1B4B"/><circle cx="16" cy="19.5" r="1.8" fill="#38BDF8"/><circle cx="24" cy="19.5" r="1.8" fill="#38BDF8"/><path d="M13 15.5 Q16 14 19 15" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/></svg>`,
+            cat: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><polygon points="9,16 11,7 18,13" fill="#E11D48"/><polygon points="31,16 29,7 22,13" fill="#E11D48"/><circle cx="20" cy="22" r="12.5" fill="#FB7185"/><circle cx="15.5" cy="20" r="1.7" fill="#1E293B"/><circle cx="24.5" cy="20" r="1.7" fill="#1E293B"/><polygon points="18.5,23 21.5,23 20,24.8" fill="#881337"/><path d="M17 26.5 Q20 28.5 23 26.5" stroke="#881337" stroke-width="1.6" stroke-linecap="round"/></svg>`
+        };
+
+        let studentProfile = {
+            name: "",
+            grade: "Kelas 1–2 SD",
+            avatarId: "lion"
+        };
+
+        function initStudentProfileFromUrl() {
+            try {
+                const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        studentProfile = { ...studentProfile, ...parsed };
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const pName = params.get("name");
+                const pGrade = params.get("grade");
+                const pAvatar = params.get("avatar");
+                if (pName && pName.trim()) studentProfile.name = pName.trim();
+                if (pGrade && pGrade.trim()) studentProfile.grade = pGrade.trim();
+                if (pAvatar && pAvatar.trim()) studentProfile.avatarId = pAvatar.trim();
+            } catch (e) {}
+
+            try {
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(studentProfile));
+            } catch (e) {}
+
+            if (studentProfile.name) {
+                const pill = document.getElementById("student-profile-pill");
+                if (pill) {
+                    pill.classList.remove("hidden");
+                    pill.classList.add("flex");
+                }
+                document.getElementById("student-name-display").textContent = studentProfile.name;
+                document.getElementById("student-grade-display").textContent = studentProfile.grade || "Kelas 1–2 SD";
+                document.getElementById("student-avatar-slot").innerHTML = AVATAR_SVGS[studentProfile.avatarId] || AVATAR_SVGS.lion;
+                const headingEl = document.getElementById("welcome-banner-heading");
+                if (headingEl) {
+                    headingEl.textContent = `Halo ${studentProfile.name}, Pilih Modul Petualanganmu!`;
+                }
+            }
+
+            const portalUrl = buildPortalReturnUrl();
+            const homeBtn = document.getElementById("portal-home-btn");
+            const completeBtn = document.getElementById("complete-portal-btn");
+            if (homeBtn) homeBtn.href = portalUrl;
+            if (completeBtn) completeBtn.href = portalUrl;
+        }
+
+        function buildPortalReturnUrl() {
+            const url = new URL(PORTAL_HOME_URL, window.location.href);
+            if (studentProfile.name) url.searchParams.set("name", studentProfile.name);
+            if (studentProfile.grade) url.searchParams.set("grade", studentProfile.grade);
+            if (studentProfile.avatarId) url.searchParams.set("avatar", studentProfile.avatarId);
+            url.searchParams.set("done", CURRENT_LEVEL_ID);
+            return url.toString();
+        }
+
+        function returnToPortalHome(event) {
+            sfx("click"); // Catatan: di basic1 memakai playSound("click"), di basic2 memakai sfx("click")
+            if (event) event.preventDefault();
+
+            try {
+                const rawComp = localStorage.getItem(COMPLETED_STORAGE_KEY);
+                const comp = rawComp ? JSON.parse(rawComp) : {};
+                comp[CURRENT_LEVEL_ID] = true;
+                localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(comp));
+            } catch (e) {}
+
+            window.location.href = buildPortalReturnUrl();
+        }
+
+        /**
+         * ============================================================================
+         * HELPER FORMAT BILANGAN INDONESIA & KOLEKSI GRAFIK SVG BERSIH
+         * ============================================================================
+         */
+        function fmtNum(n) {
+            return n.toLocaleString("id-ID");
+        }
+
+        const NAMES_ID = ["Andi", "Budi", "Citra", "Dina", "Edo", "Farah", "Gilang", "Hana", "Indra", "Kiki"];
+
+        const SVG_ASSETS = {
+            soundOn: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round"/></svg>`,
+            soundOff: `<svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+            check: `<svg class="w-6 h-6 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            alert: `<svg class="w-6 h-6 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+
+            moduleIcons: {
+                1: `<svg class="w-7 h-7 text-indigo-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="10" r="5"/><text x="9" y="12.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="currentColor" stroke="none">1K</text><circle cx="23" cy="10" r="5"/><text x="23" y="12.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="currentColor" stroke="none">100</text><circle cx="9" cy="22" r="5"/><text x="9" y="24.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="currentColor" stroke="none">10</text><circle cx="23" cy="22" r="5"/><text x="23" y="24.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="currentColor" stroke="none">1</text></svg>`,
+                2: `<svg class="w-7 h-7 text-rose-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="6" width="24" height="8" rx="2"/><rect x="4" y="18" width="15" height="8" rx="2"/><rect x="19" y="18" width="9" height="8" rx="2" stroke-dasharray="2 2"/></svg>`,
+                3: `<svg class="w-7 h-7 text-blue-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="7" width="8" height="7" rx="1.5"/><rect x="3" y="18" width="8" height="7" rx="1.5"/><rect x="11" y="18" width="8" height="7" rx="1.5"/><rect x="19" y="18" width="8" height="7" rx="1.5"/></svg>`,
+                4: `<svg class="w-7 h-7 text-amber-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="16" cy="7" r="4"/><circle cx="8" cy="23" r="4"/><circle cx="24" cy="23" r="4"/><line x1="14" y1="10.5" x2="10" y2="19.5"/><line x1="18" y1="10.5" x2="22" y2="19.5"/></svg>`,
+                5: `<svg class="w-7 h-7 text-teal-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="26" height="10" rx="2"/><line x1="9" y1="11" x2="9" y2="16"/><line x1="16" y1="11" x2="16" y2="18"/><line x1="23" y1="11" x2="23" y2="16"/></svg>`,
+                6: `<svg class="w-7 h-7 text-emerald-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="16" cy="18" r="10"/><path d="M16 18l4-5" stroke-linecap="round"/><path d="M10 6h12" stroke-linecap="round"/><line x1="16" y1="6" x2="16" y2="8"/></svg>`
+            }
+        };
+
+        // ============================================================================
+        // CUSTOM SVG VISUAL GENERATORS (PLACE VALUE DISCS, ANALOG SCALE, BALANCE SCALE)
+        // ============================================================================
+        function buildPlaceValueDiscSVG(val, sizeClass = "w-10 h-10") {
+            const styles = {
+                1000: { bg: "#EEF2FF", border: "#4F46E5", text: "#312E81", label: "1000" },
+                100:  { bg: "#CCFBF1", border: "#0D9488", text: "#115E59", label: "100" },
+                10:   { bg: "#FEF3C7", border: "#D97706", text: "#78350F", label: "10" },
+                1:    { bg: "#FFE4E6", border: "#E11D48", text: "#881337", label: "1" }
+            };
+            const st = styles[val];
+            return `
+                <svg viewBox="0 0 48 48" class="${sizeClass} shrink-0 select-none">
+                    <circle cx="24" cy="24" r="21" fill="${st.bg}" stroke="${st.border}" stroke-width="3.5"/>
+                    <circle cx="24" cy="24" r="16.5" fill="none" stroke="${st.border}" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <text x="24" y="28" text-anchor="middle" font-family="Fredoka" font-size="${val === 1000 ? 11.5 : 13.5}" font-weight="700" fill="${st.text}">${st.label}</text>
+                </svg>
+            `;
+        }
+
+        // Custom SVG Timbangan Jarum (Analog Weighing Scale 0 - 5 kg, tiap garis kecil = 100 g)
+        function buildAnalogWeighingScaleSVG(totalGrams, maxKg = 5) {
+            const maxGrams = maxKg * 1000;
+            const angle = (totalGrams / maxGrams) * 360;
+            let ticks = "";
+            const totalTicks = maxKg * 10; // tiap 100g
+            for (let i = 0; i < totalTicks; i++) {
+                const deg = (i / totalTicks) * 360;
+                const rad = (deg - 90) * Math.PI / 180;
+                const isMajor = i % 10 === 0;
+                const isHalf = i % 5 === 0 && !isMajor;
+                const rOuter = 88;
+                const rInner = isMajor ? 72 : (isHalf ? 78 : 82);
+                const x1 = 110 + rInner * Math.cos(rad);
+                const y1 = 128 + rInner * Math.sin(rad);
+                const x2 = 110 + rOuter * Math.cos(rad);
+                const y2 = 128 + rOuter * Math.sin(rad);
+
+                ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? "#0F172A" : "#64748B"}" stroke-width="${isMajor ? 2.8 : 1.4}" stroke-linecap="round"/>`;
+
+                if (isMajor) {
+                    const lx = 110 + 58 * Math.cos(rad);
+                    const ly = 128 + 58 * Math.sin(rad) + 4;
+                    const kgLabel = i === 0 ? `0/${maxKg}` : String(i / 10);
+                    ticks += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="Fredoka" font-size="${i === 0 ? 10 : 12.5}" font-weight="700" fill="#1E293B">${kgLabel}</text>`;
+                }
+            }
+
+            return `
+                <svg viewBox="0 0 220 245" class="w-56 h-60 mx-auto select-none">
+                    <!-- Wadah Timbangan Atas -->
+                    <path d="M 45 14 Q 110 26 175 14 L 165 26 Q 110 34 55 26 Z" fill="#94A3B8" stroke="#334155" stroke-width="2.5"/>
+                    <rect x="96" y="26" width="28" height="14" fill="#64748B" stroke="#334155" stroke-width="2"/>
+                    <!-- Badan Timbangan -->
+                    <rect x="36" y="216" width="148" height="20" rx="8" fill="#0D9488" stroke="#115E59" stroke-width="2.5"/>
+                    <circle cx="110" cy="128" r="94" fill="#FFFFFF" stroke="#0D9488" stroke-width="6"/>
+                    <circle cx="110" cy="128" r="88" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                    ${ticks}
+                    <text x="110" y="162" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#0F766E">kg (1 garis = 100 g)</text>
+                    <!-- Jarum Penunjuk Merah -->
+                    <g transform="rotate(${angle} 110 128)">
+                        <line x1="110" y1="138" x2="110" y2="48" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round"/>
+                        <polygon points="110,42 105,54 115,54" fill="#EF4444"/>
+                    </g>
+                    <circle cx="110" cy="128" r="7" fill="#1E293B"/>
+                </svg>
+            `;
+        }
+
+        // Custom SVG Neraca Dua Lengan (Two-Pan Balance Scale)
+        function buildBalanceScaleSVG(leftLabel, rightWeights, tiltDeg = 0) {
+            const weightPills = rightWeights.length === 0
+                ? `<text x="275" y="68" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" fill="#64748B">Kosong</text>`
+                : rightWeights.map((w, idx) => {
+                    const bx = 235 + (idx % 3) * 28;
+                    const by = 48 - Math.floor(idx / 3) * 22;
+                    const lbl = w >= 1000 ? `${w / 1000}kg` : `${w}g`;
+                    return `
+                        <rect x="${bx}" y="${by}" width="25" height="20" rx="4" fill="#F59E0B" stroke="#92400E" stroke-width="1.8"/>
+                        <text x="${bx + 12.5}" y="${by + 13}" text-anchor="middle" font-family="Fredoka" font-size="8" font-weight="700" fill="#451A03">${lbl}</text>
+                    `;
+                }).join("");
+
+            return `
+                <svg viewBox="0 0 360 175" class="w-full max-w-md h-44 mx-auto select-none">
+                    <!-- Alas & Tiang Tengah -->
+                    <rect x="115" y="152" width="130" height="16" rx="6" fill="#334155"/>
+                    <rect x="173" y="75" width="14" height="78" fill="#475569"/>
+                    <polygon points="180,62 168,82 192,82" fill="#4F46E5"/>
+                    <!-- Lengan Neraca -->
+                    <g transform="rotate(${tiltDeg} 180 76)">
+                        <line x1="65" y1="76" x2="295" y2="76" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Piring Kiri (Benda) -->
+                        <line x1="75" y1="76" x2="75" y2="94" stroke="#64748B" stroke-width="2.5"/>
+                        <path d="M 35 94 Q 75 106 115 94 Z" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                        <rect x="44" y="46" width="62" height="46" rx="10" fill="#4F46E5" stroke="#312E81" stroke-width="2.5"/>
+                        <text x="75" y="73" text-anchor="middle" font-family="Fredoka" font-size="11.5" font-weight="700" fill="#FFFFFF">${leftLabel}</text>
+
+                        <!-- Piring Kanan (Anak Timbangan) -->
+                        <line x1="285" y1="76" x2="285" y2="94" stroke="#64748B" stroke-width="2.5"/>
+                        <path d="M 230 94 Q 285 106 340 94 Z" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                        ${weightPills}
+                    </g>
+                    <circle cx="180" cy="76" r="6" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                </svg>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * METADATA 6 MODUL KURIKULUM SINGAPORE MATH INTERMEDIATE 1 (KELAS 3 SD)
+         * ============================================================================
+         */
+        const MODULES_INT1 = [
+            {
+                id: 1,
+                title: "Bilangan Lingkup 10000",
+                enTitle: "Numbers to 10,000 & Place Value",
+                accent: "indigo",
+                description: "Keping nilai tempat (1000, 100, 10, 1), Place Value Builder interaktif, bentuk panjang, pola lintas ribuan, & membandingkan."
+            },
+            {
+                id: 2,
+                title: "Penjumlahan dan Pengurangan",
+                enTitle: "4-Digit Addition, Subtraction & Bar Models",
+                accent: "rose",
+                description: "Penjumlahan & pengurangan bersusun 4 angka (meminjam lintas nol), strategi kompensasi cepat, & Bar Model 2 langkah."
+            },
+            {
+                id: 3,
+                title: "Perkalian dan Pembagian",
+                enTitle: "3-Digit Multiplication, Remainders & Bar Models",
+                accent: "blue",
+                description: "Perkalian 3 angka × 1 angka (diagram nilai tempat), pembagian bersisa (hasil bagi & sisa), & Bar Model perbandingan kelipatan."
+            },
+            {
+                id: 4,
+                title: "Tabel Perkalian 6, 7, 8, 9",
+                enTitle: "Multiplication Tables of 6, 7, 8, 9",
+                accent: "amber",
+                description: "Pemecahan ikatan bilangan distributif (7 × 8 = 5×8 + 2×8), Array Grid interaktif 6–9, keluarga fakta, & soal cerita."
+            },
+            {
+                id: 5,
+                title: "Panjang",
+                enTitle: "Length in km, m, and cm",
+                accent: "teal",
+                description: "Konversi satuan panjang majemuk (1 km = 1.000 m, 1 m = 100 cm), operasi panjang campuran, & Bar Model jarak rute."
+            },
+            {
+                id: 6,
+                title: "Massa dan Berat",
+                enTitle: "Mass in kg and g (Scales & Balance)",
+                accent: "emerald",
+                description: "Membaca Timbangan Jarum (garis 100 g), menyeimbangkan Neraca Dua Lengan interaktif, konversi kg–g, & soal cerita massa."
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * PROCEDURAL QUESTION GENERATOR ENGINE (10 SOAL UNIK PER MODUL = 60 DINAMIS)
+         * ============================================================================
+         */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        function pickOne(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+        function shuffle(arr) {
+            const c = [...arr];
+            for (let i = c.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [c[i], c[j]] = [c[j], c[i]];
+            }
+            return c;
+        }
+        function uniqueNumericChoices(correct, candidates, minVal = 1, maxVal = 9999) {
+            const set = new Set([correct]);
+            for (const c of candidates) {
+                if (c >= minVal && c <= maxVal && c !== correct) set.add(c);
+                if (set.size === 4) break;
+            }
+            while (set.size < 4) {
+                const delta = pickOne([-1000, -100, -20, -10, -2, -1, 1, 2, 10, 20, 100, 1000]);
+                const cand = correct + delta;
+                if (cand >= minVal && cand <= maxVal) set.add(cand);
+            }
+            return Array.from(set).sort((a, b) => a - b);
+        }
+
+        function generate10QuestionsForModule(moduleId) {
+            const list = [];
+            let lastSig = "";
+            for (let i = 0; i < 10; i++) {
+                let q = null;
+                let guard = 0;
+                while (guard < 40) {
+                    q = createModuleQuestion(moduleId, i);
+                    if (q.signature !== lastSig) break;
+                    guard++;
+                }
+                lastSig = q.signature;
+                list.push(q);
+            }
+            return list;
+        }
+
+        function createModuleQuestion(modId, step) {
+            switch (modId) {
+                case 1: return genMod1Numbers10000(step);
+                case 2: return genMod2AddSub4Digit(step);
+                case 3: return genMod3MultDivInt1(step);
+                case 4: return genMod4Tables6789(step);
+                case 5: return genMod5Length(step);
+                case 6: return genMod6Mass(step);
+            }
+        }
+
+        // --- MODUL 1: BILANGAN LINGKUP 10000 ---
+        function genMod1Numbers10000(step) {
+            const subtype = step < 3 ? "pv_builder_4d" : (step < 6 ? "digit_expanded" : (step < 8 ? "pattern_10k" : "compare_order_10k"));
+
+            if (subtype === "pv_builder_4d") {
+                const th = randInt(1, 6);
+                const hu = randInt(0, 6);
+                const te = randInt(1, 6);
+                const on = randInt(0, 6);
+                const target = th * 1000 + hu * 100 + te * 10 + on;
+
+                return {
+                    type: "m1_pv_builder",
+                    signature: `m1_pvb_${target}`,
+                    cpaTag: "Concrete Interactive (Pembangun Nilai Tempat 4 Angka)",
+                    prompt: `Susun keping nilai tempat untuk membentuk bilangan ${fmtNum(target)}!`,
+                    subprompt: "Klik tombol +1000, +100, +10, dan +1 sesuai nilai tempatnya.",
+                    target, th, hu, te, on,
+                    hints: [
+                        `Uraikan ${fmtNum(target)}: ${th} Ribuan + ${hu} Ratusan + ${te} Puluhan + ${on} Satuan.`,
+                        `Klik +1000 sebanyak ${th} kali, +100 sebanyak ${hu} kali, +10 sebanyak ${te} kali, dan +1 sebanyak ${on} kali.`,
+                        `Pastikan total tampilan di papan menunjukkan ${fmtNum(target)}.`
+                    ],
+                    explanation: `${fmtNum(target)} = ${th * 1000} + ${hu * 100} + ${te * 10} + ${on}.`
+                };
+            } else if (subtype === "digit_expanded") {
+                const digits = shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+                const num = digits[0] * 1000 + digits[1] * 100 + digits[2] * 10 + digits[3];
+                const posIdx = step % 3; // 0: Ribuan, 1: Ratusan, 2: Puluhan
+                const mults = [1000, 100, 10];
+                const posNames = ["Ribuan", "Ratusan", "Puluhan"];
+                const chosenDigit = digits[posIdx];
+                const ans = chosenDigit * mults[posIdx];
+                const choices = uniqueNumericChoices(ans, [chosenDigit, chosenDigit * 10, chosenDigit * 100, chosenDigit * 1000], 1, 9999);
+
+                return {
+                    type: "m1_digit_val",
+                    signature: `m1_dv_${num}_${posIdx}`,
+                    cpaTag: "Pictorial → Abstract (Nilai Angka & Bentuk Panjang)",
+                    prompt: `Berapakah NILAI ANGKA ${chosenDigit} pada bilangan ${fmtNum(num)}?`,
+                    subprompt: "Perhatikan posisi nilai tempat (Ribuan, Ratusan, Puluhan, Satuan).",
+                    num, digits, posIdx, chosenDigit, posName: posNames[posIdx], answer: ans, choices,
+                    hints: [
+                        `Pada bilangan ${fmtNum(num)}, angka ${chosenDigit} menempati nilai tempat ${posNames[posIdx]}.`,
+                        `${chosenDigit} ${posNames[posIdx]} bernilai ${chosenDigit} × ${fmtNum(mults[posIdx])}.`,
+                        `Jadi nilai angkanya adalah ${fmtNum(ans)}.`
+                    ],
+                    explanation: `Angka ${chosenDigit} berada di tempat ${posNames[posIdx]}, sehingga nilainya adalah ${fmtNum(ans)}.`
+                };
+            } else if (subtype === "pattern_10k") {
+                const stepVal = pickOne([10, 100, 1000]);
+                const base = stepVal === 10 ? randInt(28, 48) * 100 + 80 : (stepVal === 100 ? randInt(1, 5) * 1000 + 800 : randInt(2, 5) * 1000 + 350);
+                const seq = [0, 1, 2, 3, 4].map(k => base + k * stepVal);
+                const hideIdx = 2;
+                const ans = seq[hideIdx];
+                const choices = uniqueNumericChoices(ans, [ans + stepVal, ans - stepVal, ans + 10, ans - 10], 100, 9999);
+
+                return {
+                    type: "m1_pattern_10k",
+                    signature: `m1_pat_${base}_${stepVal}`,
+                    cpaTag: "Abstract (Pola Bilangan Melintasi Ribuan)",
+                    prompt: `Temukan bilangan yang hilang pada pola bilangan berikut!`,
+                    subprompt: "Amati selisih antar bilangan yang bersebelahan (+10, +100, atau +1.000).",
+                    seq, hideIdx, stepVal, answer: ans, choices,
+                    hints: [
+                        `Dari ${fmtNum(seq[0])} ke ${fmtNum(seq[1])} bertambah ${fmtNum(stepVal)}.`,
+                        `Tambahkan ${fmtNum(stepVal)} pada ${fmtNum(seq[1])}: ${fmtNum(seq[1])} + ${fmtNum(stepVal)}.`,
+                        `Bilangan yang tepat adalah ${fmtNum(ans)}.`
+                    ],
+                    explanation: `Pola bertambah ${fmtNum(stepVal)} setiap langkah, sehingga bilangan yang hilang adalah ${fmtNum(ans)}.`
+                };
+            } else {
+                const th = randInt(3, 8);
+                const a = th * 1000 + randInt(2, 7) * 100 + randInt(10, 89);
+                const b = th * 1000 + randInt(2, 7) * 100 + randInt(10, 89);
+                const fixedB = a === b ? b + 10 : b;
+                const sym = a > fixedB ? ">" : "<";
+
+                return {
+                    type: "m1_compare_10k",
+                    signature: `m1_cmp_${a}_${fixedB}`,
+                    cpaTag: "Pictorial → Abstract (Membandingkan Bilangan 4 Angka)",
+                    prompt: `Bandingkan kedua bilangan berikut: ${fmtNum(a)} dan ${fmtNum(fixedB)}! Pilih tanda (< atau >) yang tepat.`,
+                    subprompt: "Bandingkan dari nilai tempat paling kiri: Ribuan → Ratusan → Puluhan → Satuan.",
+                    a, b: fixedB, answer: sym,
+                    hints: [
+                        `Kedua bilangan sama-sama memiliki ${th} Ribuan (${th * 1000}).`,
+                        `Lanjutkan membandingkan angka Ratusan, lalu Puluhan, dan Satuan.`,
+                        `${fmtNum(a)} ${sym === ">" ? "lebih besar dari" : "lebih kecil dari"} ${fmtNum(fixedB)}.`
+                    ],
+                    explanation: `${fmtNum(a)} ${sym} ${fmtNum(fixedB)}.`
+                };
+            }
+        }
+
+        // --- MODUL 2: PENJUMLAHAN DAN PENGURANGAN ---
+        function genMod2AddSub4Digit(step) {
+            const subtype = step < 4 ? "vert_4d" : (step < 7 ? "comp_4d" : "bar_2step_4d");
+
+            if (subtype === "vert_4d") {
+                const isAdd = step % 2 === 0;
+                if (isAdd) {
+                    const a = randInt(2356, 5689);
+                    const b = randInt(1475, 3865);
+                    const ans = a + b;
+                    const choices = uniqueNumericChoices(ans, [ans - 10, ans + 10, ans - 100, ans + 100], 3000, 9999);
+                    return {
+                        type: "m2_vert_4d",
+                        signature: `m2_va_${a}_${b}`,
+                        cpaTag: "Pictorial (Penjumlahan Bersusun 4 Angka)",
+                        prompt: `Hitung penjumlahan bersusun: ${fmtNum(a)} + ${fmtNum(b)} = ?`,
+                        subprompt: "Jumlahkan mulai dari Satuan → Puluhan → Ratusan → Ribuan.",
+                        isAdd: true, a, b, answer: ans, choices,
+                        hints: [
+                            `Satuan: ${a % 10} + ${b % 10} = ${(a % 10) + (b % 10)}.`,
+                            `Jangan lupa menambahkan angka simpanan pada kolom berikutnya.`,
+                            `${fmtNum(a)} + ${fmtNum(b)} = ${fmtNum(ans)}.`
+                        ],
+                        explanation: `${fmtNum(a)} + ${fmtNum(b)} = ${fmtNum(ans)}.`
+                    };
+                } else {
+                    // Pengurangan meminjam lintas nol (regrouping across zeros)
+                    const th = randInt(4, 8);
+                    const a = th * 1000 + pickOne([2, 3, 4, 5, 10, 20]);
+                    const b = randInt(1245, 2879);
+                    const ans = a - b;
+                    const choices = uniqueNumericChoices(ans, [ans + 10, ans - 10, ans + 100, ans - 100], 500, 7500);
+                    return {
+                        type: "m2_vert_4d",
+                        signature: `m2_vs_${a}_${b}`,
+                        cpaTag: "Pictorial (Pengurangan Meminjam Lintas Nol)",
+                        prompt: `Hitung pengurangan bersusun: ${fmtNum(a)} − ${fmtNum(b)} = ?`,
+                        subprompt: "Hati-hati saat meminjam melewati angka 0 pada Ratusan dan Puluhan!",
+                        isAdd: false, a, b, answer: ans, choices,
+                        hints: [
+                            `Pinjam 1 Ribuan menjadi 10 Ratusan, lalu pinjam ke Puluhan dan Satuan.`,
+                            `Periksa setiap kolom dari kanan (Satuan) ke kiri (Ribuan).`,
+                            `${fmtNum(a)} − ${fmtNum(b)} = ${fmtNum(ans)}.`
+                        ],
+                        explanation: `${fmtNum(a)} − ${fmtNum(b)} = ${fmtNum(ans)}.`
+                    };
+                }
+            } else if (subtype === "comp_4d") {
+                const base = randInt(15, 45) * 100 + 40;
+                const near = pickOne([98, 99, 198, 199]);
+                const isAdd = step % 2 === 0;
+                const ans = isAdd ? base + near : base - near;
+                const rounded = Math.ceil(near / 100) * 100;
+                const diff = rounded - near;
+                const choices = uniqueNumericChoices(ans, [ans + diff, ans - diff, ans + 10, ans - 10], 1000, 9999);
+
+                return {
+                    type: "m2_comp_4d",
+                    signature: `m2_cmp_${isAdd}_${base}_${near}`,
+                    cpaTag: "Pictorial → Abstract (Strategi Kompensasi)",
+                    prompt: isAdd
+                        ? `Gunakan strategi kompensasi: ${fmtNum(base)} + ${near} = ?`
+                        : `Gunakan strategi kompensasi: ${fmtNum(base)} − ${near} = ?`,
+                    subprompt: isAdd
+                        ? `Tambahkan ${rounded} dulu, lalu kurangi kelebihan ${diff}!`
+                        : `Kurangi ${rounded} dulu, lalu kembalikan kelebihan ${diff}!`,
+                    isAdd, base, near, rounded, diff, answer: ans, choices,
+                    hints: [
+                        `${near} hanya berselisih ${diff} dari ${rounded}.`,
+                        isAdd
+                            ? `Hitung ${fmtNum(base)} + ${rounded} = ${fmtNum(base + rounded)}, lalu kurangi ${diff}.`
+                            : `Hitung ${fmtNum(base)} − ${rounded} = ${fmtNum(base - rounded)}, lalu tambahkan ${diff}.`,
+                        `Hasil akhirnya adalah ${fmtNum(ans)}.`
+                    ],
+                    explanation: isAdd
+                        ? `${fmtNum(base)} + ${near} = ${fmtNum(base + rounded)} − ${diff} = ${fmtNum(ans)}.`
+                        : `${fmtNum(base)} − ${near} = ${fmtNum(base - rounded)} + ${diff} = ${fmtNum(ans)}.`
+                };
+            } else {
+                const n1 = pickOne(NAMES_ID);
+                const n2 = pickOne(NAMES_ID.filter(x => x !== n1));
+                const val1 = randInt(18, 32) * 100 + 50;
+                const extra = randInt(4, 9) * 100 + 25;
+                const val2 = val1 + extra;
+                const total = val1 + val2;
+                const choices = uniqueNumericChoices(total, [val2, total + 100, total - 100, val1 * 2], 3000, 9999);
+
+                return {
+                    type: "m2_bar_2step",
+                    signature: `m2_b2_${val1}_${extra}`,
+                    cpaTag: "Pictorial (Comparison Bar Model 2 Langkah)",
+                    prompt: `${n1} mengumpulkan ${fmtNum(val1)} poin. ${n2} mengumpulkan ${fmtNum(extra)} poin LEBIH BANYAK daripada ${n1}. Berapa JUMLAH poin mereka berdua?`,
+                    subprompt: `Langkah 1: Cari poin ${n2}. Langkah 2: Jumlahkan poin ${n1} dan ${n2}!`,
+                    n1, n2, val1, extra, val2, answer: total, choices,
+                    hints: [
+                        `Langkah 1: Poin ${n2} = ${fmtNum(val1)} + ${fmtNum(extra)} = ${fmtNum(val2)}.`,
+                        `Langkah 2: Jumlah poin keduanya = ${fmtNum(val1)} + ${fmtNum(val2)}.`,
+                        `Total keseluruhan adalah ${fmtNum(total)} poin.`
+                    ],
+                    explanation: `Poin ${n2} = ${fmtNum(val1)} + ${fmtNum(extra)} = ${fmtNum(val2)}. Total = ${fmtNum(val1)} + ${fmtNum(val2)} = ${fmtNum(total)}.`
+                };
+            }
+        }
+
+        // --- MODUL 3: PERKALIAN DAN PEMBAGIAN ---
+        function genMod3MultDivInt1(step) {
+            const subtype = step < 4 ? "area_mult_3d" : (step < 7 ? "div_remainder" : "mult_comp_bar");
+
+            if (subtype === "area_mult_3d") {
+                const hu = randInt(1, 3);
+                const te = randInt(2, 6);
+                const on = randInt(2, 7);
+                const num = hu * 100 + te * 10 + on;
+                const mult = pickOne([2, 3, 4]);
+                const ans = num * mult;
+                const choices = uniqueNumericChoices(ans, [ans + 10, ans - 10, ans + 100, (hu * 100 + te * 10) * mult], 200, 2000);
+
+                return {
+                    type: "m3_area_mult",
+                    signature: `m3_am_${num}x${mult}`,
+                    cpaTag: "Pictorial (Area Model / Pemecahan Nilai Tempat)",
+                    prompt: `Hitung hasil perkalian ${num} × ${mult} menggunakan diagram nilai tempat di bawah!`,
+                    subprompt: `Kalikan ${mult} dengan Ratusan (${hu * 100}), Puluhan (${te * 10}), dan Satuan (${on}), lalu jumlahkan!`,
+                    num, hu: hu * 100, te: te * 10, on, mult, answer: ans, choices,
+                    hints: [
+                        `${hu * 100} × ${mult} = ${hu * 100 * mult}, ${te * 10} × ${mult} = ${te * 10 * mult}, dan ${on} × ${mult} = ${on * mult}.`,
+                        `Jumlahkan ketiga bagian: ${hu * 100 * mult} + ${te * 10 * mult} + ${on * mult}.`,
+                        `Hasil perkaliannya adalah ${fmtNum(ans)}.`
+                    ],
+                    explanation: `(${hu * 100} × ${mult}) + (${te * 10} × ${mult}) + (${on} × ${mult}) = ${hu * 100 * mult} + ${te * 10 * mult} + ${on * mult} = ${fmtNum(ans)}.`
+                };
+            } else if (subtype === "div_remainder") {
+                const divisor = pickOne([3, 4, 5, 6]);
+                const quotient = randInt(5, 9);
+                const rem = randInt(1, divisor - 1);
+                const dividend = divisor * quotient + rem;
+
+                const ansStr = `${quotient} sisa ${rem}`;
+                const options = shuffle([
+                    ansStr,
+                    `${quotient - 1} sisa ${rem + 1}`,
+                    `${quotient + 1} sisa ${rem}`,
+                    `${quotient} sisa ${rem === 1 ? 2 : 1}`
+                ]);
+
+                return {
+                    type: "m3_div_rem",
+                    signature: `m3_dr_${dividend}_${divisor}`,
+                    cpaTag: "Pictorial (Pembagian Berkelompok dengan Sisa)",
+                    prompt: `Terdapat ${dividend} bintang yang dibagi rata ke dalam kelompok berisi ${divisor} bintang. Berapakah HASIL BAGI dan SISANYA (${dividend} ÷ ${divisor})?`,
+                    subprompt: "Ingat: Sisa pembagian harus selalu lebih kecil daripada pembaginya!",
+                    dividend, divisor, quotient, rem, answer: ansStr, options,
+                    hints: [
+                        `Cari kelipatan ${divisor} terdekat yang tidak melebihi ${dividend}: ${divisor} × ${quotient} = ${divisor * quotient}.`,
+                        `Hitung sisanya: ${dividend} − ${divisor * quotient} = ${rem}.`,
+                        `Jadi ${dividend} ÷ ${divisor} = ${quotient} sisa ${rem}.`
+                    ],
+                    explanation: `${divisor} × ${quotient} = ${divisor * quotient}, tersisa ${dividend} − ${divisor * quotient} = ${rem}. Jadi jawabannya ${ansStr}.`
+                };
+            } else {
+                const n1 = pickOne(NAMES_ID);
+                const n2 = pickOne(NAMES_ID.filter(x => x !== n1));
+                const mult = pickOne([3, 4]);
+                const oneUnit = randInt(8, 15);
+                const total = oneUnit * (mult + 1);
+                const askBigger = step % 2 === 0;
+                const ans = askBigger ? oneUnit * mult : oneUnit;
+                const choices = uniqueNumericChoices(ans, [oneUnit, oneUnit * mult, total, ans + 4], 4, 90);
+
+                return {
+                    type: "m3_mult_comp_bar",
+                    signature: `m3_mc_${mult}_${oneUnit}_${askBigger}`,
+                    cpaTag: "Pictorial (Multiplicative Comparison Bar Model)",
+                    prompt: askBigger
+                        ? `${n1} memiliki ${mult} kali lebih banyak kelereng daripada ${n2}. Jika jumlah kelereng mereka ${total}, berapa kelereng ${n1}?`
+                        : `${n1} memiliki ${mult} kali lebih banyak kelereng daripada ${n2}. Jika jumlah kelereng mereka ${total}, berapa kelereng ${n2}?`,
+                    subprompt: `Amati jumlah seluruh kotak satuan (${mult} kotak untuk ${n1} + 1 kotak untuk ${n2} = ${mult + 1} kotak)!`,
+                    n1, n2, mult, oneUnit, total, askBigger, answer: ans, choices,
+                    hints: [
+                        `Total kotak satuan sama besar = ${mult} + 1 = ${mult + 1} kotak.`,
+                        `Nilai 1 kotak (${n2}) = ${total} ÷ ${mult + 1} = ${oneUnit}.`,
+                        askBigger
+                            ? `${n1} memiliki ${mult} kotak = ${mult} × ${oneUnit} = ${ans}.`
+                            : `${n2} memiliki 1 kotak = ${oneUnit}.`
+                    ],
+                    explanation: `${mult + 1} kotak = ${total}, maka 1 kotak = ${oneUnit}. ${askBigger ? `${n1} = ${mult} × ${oneUnit} = ${ans}` : `${n2} = ${oneUnit}`}.`
+                };
+            }
+        }
+
+        // --- MODUL 4: TABEL PERKALIAN 6, 7, 8, 9 ---
+        function genMod4Tables6789(step) {
+            const table = pickOne([6, 7, 8, 9]);
+            const factor = randInt(6, 9);
+            const prod = table * factor;
+
+            const subtype = step < 3 ? "distributive_bond" : (step < 6 ? "array_6789" : (step < 8 ? "missing_factor" : "word_6789"));
+
+            if (subtype === "distributive_bond") {
+                const splitA = 5;
+                const splitB = factor - 5;
+                const ans = prod;
+                const choices = uniqueNumericChoices(ans, [ans + table, ans - table, ans + factor, ans - 2], 30, 90);
+
+                return {
+                    type: "m4_dist_bond",
+                    signature: `m4_db_${factor}x${table}`,
+                    cpaTag: "Pictorial (Number Bond Sifat Distributif)",
+                    prompt: `Pecah ${factor} × ${table} menjadi (5 × ${table}) + (${splitB} × ${table})! Berapakah hasil akhirnya?`,
+                    subprompt: `Gunakan fakta perkalian 5 yang mudah untuk menemukan perkalian ${table}!`,
+                    factor, table, splitA, splitB, part1: splitA * table, part2: splitB * table, answer: ans, choices,
+                    hints: [
+                        `5 × ${table} = ${5 * table}, dan ${splitB} × ${table} = ${splitB * table}.`,
+                        `Jumlahkan kedua hasil tersebut: ${5 * table} + ${splitB * table}.`,
+                        `${factor} × ${table} = ${ans}.`
+                    ],
+                    explanation: `${factor} × ${table} = (5 × ${table}) + (${splitB} × ${table}) = ${5 * table} + ${splitB * table} = ${ans}.`
+                };
+            } else if (subtype === "array_6789") {
+                const r = pickOne([6, 7, 8, 9]);
+                const c = pickOne([6, 7, 8]);
+                return {
+                    type: "m4_array_6789",
+                    signature: `m4_arr_${r}x${c}`,
+                    cpaTag: "Concrete Interactive (Array Grid 6, 7, 8, 9)",
+                    prompt: `Bangun Array Grid untuk menunjukkan perkalian ${r} × ${c}!`,
+                    subprompt: `Atur jumlah BARIS = ${r} dan ISI TIAP BARIS = ${c} titik.`,
+                    targetRows: r, targetCols: c, product: r * c,
+                    hints: [
+                        `Perkalian ${r} × ${c} membutuhkan ${r} baris yang masing-masing berisi ${c} titik.`,
+                        `Klik tombol + pada Baris hingga ${r} dan Kolom hingga ${c}.`,
+                        `Total seluruh titik pada grid adalah ${r} × ${c} = ${r * c}.`
+                    ],
+                    explanation: `${r} baris × ${c} kolom = ${r * c}.`
+                };
+            } else if (subtype === "missing_factor") {
+                const isDiv = step % 2 === 1;
+                const choices = uniqueNumericChoices(factor, [factor + 1, factor - 1, table, factor + 2], 2, 12);
+                return {
+                    type: "m4_missing_6789",
+                    signature: `m4_mf_${isDiv}_${table}_${factor}`,
+                    cpaTag: "Abstract (Keluarga Fakta Tabel 6, 7, 8, 9)",
+                    prompt: isDiv
+                        ? `Temukan bilangan pembagi yang hilang: ${prod} ÷ ? = ${table}`
+                        : `Temukan faktor yang hilang: ? × ${table} = ${prod}`,
+                    subprompt: `Gunakan hafalan dan hubungan tabel perkalian ${table}.`,
+                    isDiv, table, factor, prod, answer: factor, choices,
+                    hints: [
+                        `Ingat kembali tabel perkalian ${table}: berapa dikali ${table} sama dengan ${prod}?`,
+                        `${factor} × ${table} = ${prod} dan ${prod} ÷ ${factor} = ${table}.`,
+                        `Bilangan yang hilang adalah ${factor}.`
+                    ],
+                    explanation: `Karena ${factor} × ${table} = ${prod}, maka bilangan yang hilang adalah ${factor}.`
+                };
+            } else {
+                const boxes = pickOne([6, 7, 8, 9]);
+                const perBox = pickOne([6, 7, 8, 9]);
+                const sold = randInt(10, 20);
+                const ans = boxes * perBox - sold;
+                const choices = uniqueNumericChoices(ans, [boxes * perBox, ans + perBox, Math.max(5, ans - perBox), ans + 4], 10, 80);
+
+                return {
+                    type: "m4_word_6789",
+                    signature: `m4_wd_${boxes}_${perBox}_${sold}`,
+                    cpaTag: "Pictorial → Abstract (Soal Cerita Tabel 6–9)",
+                    prompt: `Toko kue membuat ${boxes} loyang donat, setiap loyang berisi ${perBox} donat. Setelah terjual ${sold} donat, berapa donat yang TERSISA?`,
+                    subprompt: "Langkah 1: Hitung total donat awal. Langkah 2: Kurangi dengan yang terjual!",
+                    boxes, perBox, sold, answer: ans, choices,
+                    hints: [
+                        `Langkah 1: Total donat awal = ${boxes} × ${perBox} = ${boxes * perBox} donat.`,
+                        `Langkah 2: Sisa donat = ${boxes * perBox} − ${sold}.`,
+                        `Sisa donat adalah ${ans} buah.`
+                    ],
+                    explanation: `Total awal = ${boxes} × ${perBox} = ${boxes * perBox}. Sisa = ${boxes * perBox} − ${sold} = ${ans} donat.`
+                };
+            }
+        }
+
+        // --- MODUL 5: PANJANG (KM, M, CM) ---
+        function genMod5Length(step) {
+            const subtype = step < 4 ? "conv_length" : (step < 7 ? "compound_add_len" : "route_bar_len");
+
+            if (subtype === "conv_length") {
+                const useKm = step % 2 === 0;
+                if (useKm) {
+                    const km = randInt(2, 7);
+                    const m = randInt(15, 85) * 10;
+                    const ans = km * 1000 + m;
+                    const choices = uniqueNumericChoices(ans, [km * 100 + m, ans + 100, ans - 100, km * 1000 + m / 10], 1000, 9000);
+                    return {
+                        type: "m5_conv_len",
+                        signature: `m5_km_${km}_${m}`,
+                        cpaTag: "Pictorial → Abstract (Konversi km dan m)",
+                        prompt: `Ubahlah satuan panjang berikut ke dalam METER (m): ${km} km ${m} m = ? m`,
+                        subprompt: "Ingat: 1 km = 1.000 m.",
+                        unitNote: "1 km = 1.000 m",
+                        expr: `${km} km ${m} m`,
+                        unitSuffix: "m",
+                        answer: ans, choices,
+                        hints: [
+                            `1 km = 1.000 m, sehingga ${km} km = ${fmtNum(km * 1000)} m.`,
+                            `Tambahkan dengan sisa meternya: ${fmtNum(km * 1000)} m + ${m} m.`,
+                            `Hasilnya adalah ${fmtNum(ans)} m.`
+                        ],
+                        explanation: `${km} km ${m} m = ${fmtNum(km * 1000)} m + ${m} m = ${fmtNum(ans)} m.`
+                    };
+                } else {
+                    const m = randInt(2, 8);
+                    const cm = randInt(15, 95);
+                    const ans = m * 100 + cm;
+                    const choices = uniqueNumericChoices(ans, [m * 10 + cm, ans + 100, ans - 100, m * 1000 + cm], 200, 950);
+                    return {
+                        type: "m5_conv_len",
+                        signature: `m5_cm_${m}_${cm}`,
+                        cpaTag: "Pictorial → Abstract (Konversi m dan cm)",
+                        prompt: `Ubahlah satuan panjang berikut ke dalam SENTIMETER (cm): ${m} m ${cm} cm = ? cm`,
+                        subprompt: "Ingat: 1 m = 100 cm.",
+                        unitNote: "1 m = 100 cm",
+                        expr: `${m} m ${cm} cm`,
+                        unitSuffix: "cm",
+                        answer: ans, choices,
+                        hints: [
+                            `1 m = 100 cm, sehingga ${m} m = ${m * 100} cm.`,
+                            `Tambahkan dengan sisa sentimeternya: ${m * 100} cm + ${cm} cm.`,
+                            `Hasilnya adalah ${ans} cm.`
+                        ],
+                        explanation: `${m} m ${cm} cm = ${m * 100} cm + ${cm} cm = ${ans} cm.`
+                    };
+                }
+            } else if (subtype === "compound_add_len") {
+                const m1 = randInt(2, 4);
+                const cm1 = randInt(60, 85);
+                const m2 = randInt(1, 3);
+                const cm2 = randInt(45, 75);
+                const totalCmAll = (m1 + m2) * 100 + cm1 + cm2;
+                const finalM = Math.floor(totalCmAll / 100);
+                const finalCm = totalCmAll % 100;
+
+                const ansStr = `${finalM} m ${finalCm} cm`;
+                const options = shuffle([
+                    ansStr,
+                    `${m1 + m2} m ${cm1 + cm2 - 100} cm`,
+                    `${finalM + 1} m ${finalCm} cm`,
+                    `${finalM} m ${Math.max(10, finalCm - 15)} cm`
+                ]);
+
+                return {
+                    type: "m5_add_len",
+                    signature: `m5_al_${m1}_${cm1}_${m2}_${cm2}`,
+                    cpaTag: "Pictorial → Abstract (Penjumlahan Panjang Majemuk)",
+                    prompt: `Pita merah panjangnya ${m1} m ${cm1} cm, dan pita biru panjangnya ${m2} m ${cm2} cm. Berapa JUMLAH panjang kedua pita tersebut?`,
+                    subprompt: "Ingat: Setiap 100 cm ditukar menjadi 1 m!",
+                    m1, cm1, m2, cm2, answer: ansStr, options,
+                    hints: [
+                        `Jumlahkan cm terlebih dahulu: ${cm1} cm + ${cm2} cm = ${cm1 + cm2} cm = 1 m ${finalCm} cm.`,
+                        `Jumlahkan meternya: ${m1} m + ${m2} m + 1 m = ${finalM} m.`,
+                        `Total panjang kedua pita adalah ${ansStr}.`
+                    ],
+                    explanation: `${m1} m ${cm1} cm + ${m2} m ${cm2} cm = ${m1 + m2} m ${cm1 + cm2} cm = ${ansStr}.`
+                };
+            } else {
+                const d1 = randInt(12, 24) * 100; // Rumah ke Sekolah
+                const d2 = randInt(8, 18) * 100;  // Sekolah ke Perpustakaan
+                const totalM = d1 + d2;
+                const choices = uniqueNumericChoices(totalM, [Math.abs(d1 - d2), totalM + 200, totalM - 200, totalM + 500], 1000, 5000);
+
+                return {
+                    type: "m5_route_bar",
+                    signature: `m5_rt_${d1}_${d2}`,
+                    cpaTag: "Pictorial (Diagram Peta Rute & Bar Model)",
+                    prompt: `Jarak dari Rumah ke Sekolah adalah ${fmtNum(d1)} m. Jarak dari Sekolah ke Perpustakaan adalah ${fmtNum(d2)} m. Berapa METER total jarak dari Rumah ke Perpustakaan melewati Sekolah?`,
+                    subprompt: "Amati diagram lintasan rute di bawah ini.",
+                    d1, d2, answer: totalM, choices,
+                    hints: [
+                        `Lintasan terbagi menjadi 2 bagian: ${fmtNum(d1)} m dan ${fmtNum(d2)} m.`,
+                        `Jumlahkan kedua jarak tersebut: ${fmtNum(d1)} + ${fmtNum(d2)}.`,
+                        `Total jaraknya adalah ${fmtNum(totalM)} m.`
+                    ],
+                    explanation: `Total jarak = ${fmtNum(d1)} m + ${fmtNum(d2)} m = ${fmtNum(totalM)} m.`
+                };
+            }
+        }
+
+        // --- MODUL 6: MASSA DAN BERAT (TIMBANGAN JARUM & NERACA) ---
+        function genMod6Mass(step) {
+            const subtype = step < 4 ? "read_analog_scale" : (step < 8 ? "balance_pan_interactive" : "mass_bar_word");
+
+            if (subtype === "read_analog_scale") {
+                const kg = randInt(1, 4);
+                const g = pickOne([200, 300, 400, 500, 600, 700, 800]);
+                const totalGrams = kg * 1000 + g;
+                const ansStr = `${kg} kg ${g} g`;
+                const options = shuffle([
+                    ansStr,
+                    `${kg} kg ${g + 100} g`,
+                    `${kg + 1} kg ${g} g`,
+                    `${kg} kg ${g - 100} g`
+                ]);
+
+                return {
+                    type: "m6_analog_scale",
+                    signature: `m6_as_${totalGrams}`,
+                    cpaTag: "Pictorial (Membaca Timbangan Jarum) → Abstract",
+                    prompt: `Perhatikan jarum merah pada timbangan di bawah! Berapakah massa benda yang ditimbang?`,
+                    subprompt: "Setiap 1 garis kecil setelah angka kg bernilai 100 g.",
+                    kg, g, totalGrams, answer: ansStr, options,
+                    hints: [
+                        `Jarum merah telah melewati angka ${kg} kg.`,
+                        `Hitung banyak garis kecil setelah angka ${kg}: ada ${g / 100} garis = ${g} g.`,
+                        `Massa benda tersebut adalah ${ansStr}.`
+                    ],
+                    explanation: `Jarum berada ${g / 100} garis setelah ${kg} kg, sehingga massanya adalah ${ansStr} (${fmtNum(totalGrams)} g).`
+                };
+            } else if (subtype === "balance_pan_interactive") {
+                const targetGrams = pickOne([1500, 2200, 2500, 3100, 3500, 4200]);
+                const itemLabel = pickOne(["Kotak Buku", "Keranjang Buah", "Tas Sekolah", "Paket Kardus"]);
+
+                return {
+                    type: "m6_balance_scale",
+                    signature: `m6_bs_${targetGrams}_${itemLabel}`,
+                    cpaTag: "Concrete Interactive (Neraca Dua Lengan)",
+                    prompt: `Seimbangkan neraca! Massa "${itemLabel}" di piring kiri adalah ${Math.floor(targetGrams / 1000)} kg ${targetGrams % 1000} g (${fmtNum(targetGrams)} g). Tambahkan anak timbangan di piring kanan hingga SEIMBANG!`,
+                    subprompt: "Klik anak timbangan 1 kg (1.000 g), 500 g, atau 100 g hingga neraca datar sempurna.",
+                    itemLabel, targetGrams,
+                    weights: [1000, 500, 100],
+                    hints: [
+                        `Target massa total adalah ${fmtNum(targetGrams)} g (${Math.floor(targetGrams / 1000)} kg dan ${targetGrams % 1000} g).`,
+                        `Gunakan anak timbangan 1 kg terlebih dahulu, lalu lengkapi sisanya dengan 500 g dan 100 g.`,
+                        `Jika kelebihan beban, klik 'Kosongkan Piring Kanan'.`
+                    ],
+                    explanation: `Neraca seimbang tepat saat piring kanan berisi anak timbangan seberat ${Math.floor(targetGrams / 1000)} kg ${targetGrams % 1000} g (${fmtNum(targetGrams)} g).`
+                };
+            } else {
+                const m1 = randInt(12, 25) * 100; // dalam gram
+                const diff = randInt(3, 8) * 100;
+                const m2 = m1 + diff;
+                const total = m1 + m2;
+                const choices = uniqueNumericChoices(total, [m2, total + 200, total - 200, m1 * 2], 1500, 7000);
+
+                return {
+                    type: "m6_mass_bar",
+                    signature: `m6_mb_${m1}_${diff}`,
+                    cpaTag: "Pictorial (Bar Model Massa & Berat)",
+                    prompt: `Massa sebuah semangka adalah ${fmtNum(m1)} g. Massa sebuah melon ${diff} g LEBIH BERAT daripada semangka. Berapa GRAM jumlah massa kedua buah tersebut?`,
+                    subprompt: "Langkah 1: Hitung massa melon. Langkah 2: Jumlahkan massa semangka dan melon!",
+                    m1, diff, m2, answer: total, choices,
+                    hints: [
+                        `Langkah 1: Massa melon = ${fmtNum(m1)} g + ${diff} g = ${fmtNum(m2)} g.`,
+                        `Langkah 2: Jumlah massa keduanya = ${fmtNum(m1)} g + ${fmtNum(m2)} g.`,
+                        `Total massanya adalah ${fmtNum(total)} g.`
+                    ],
+                    explanation: `Massa melon = ${fmtNum(m1)} + ${diff} = ${fmtNum(m2)} g. Total = ${fmtNum(m1)} + ${fmtNum(m2)} = ${fmtNum(total)} g.`
+                };
+            }
+        }
+
+        /**
+         * ============================================================================
+         * STATE APLIKASI, LOCALSTORAGE, & WEB AUDIO API
+         * ============================================================================
+         */
+        const STORAGE_KEY = "singapore_math_int1_stars_v1";
+        let starsByModule = {};
+        let activeModuleIdx = 0;
+        let sessionQuestions = [];
+        let currentQIdx = 0;
+        let sessionScore = 0;
+        let sessionResults = [];
+        let hintsRevealedCount = 0;
+        let isQuestionDone = false;
+        let isAudioEnabled = true;
+
+        // State interaktif per soal
+        let pv1000 = 0, pv100 = 0, pv10 = 0, pv1 = 0;
+        let arr4Rows = 1, arr4Cols = 1;
+        let balWeightsList = [], balTotalGrams = 0;
+
+        function loadStarsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) starsByModule = JSON.parse(raw) || {};
+            } catch (e) {
+                starsByModule = {};
+            }
+        }
+
+        function saveStarsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(starsByModule));
+            } catch (e) {}
+        }
+
+        let audioContext = null;
+        function playBeep(freq, dur = 0.12, type = "triangle", delay = 0) {
+            if (!isAudioEnabled) return;
+            try {
+                if (!audioContext) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioContext = new AC();
+                }
+                if (audioContext.state === "suspended") audioContext.resume();
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioContext.currentTime + delay);
+                gain.gain.setValueAtTime(0.13, audioContext.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.start(audioContext.currentTime + delay);
+                osc.stop(audioContext.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        function sfx(kind) {
+            if (kind === "click") playBeep(523.25, 0.08, "sine");
+            if (kind === "pop") playBeep(659.25, 0.09, "triangle");
+            if (kind === "hint") playBeep(440, 0.12, "sine");
+            if (kind === "error") playBeep(210, 0.18, "sawtooth");
+            if (kind === "success") {
+                playBeep(523.25, 0.1, "triangle", 0);
+                playBeep(659.25, 0.1, "triangle", 0.09);
+                playBeep(783.99, 0.13, "triangle", 0.18);
+                playBeep(1046.5, 0.22, "triangle", 0.28);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioEnabled = !isAudioEnabled;
+            document.getElementById("audio-icon-slot").innerHTML = isAudioEnabled ? SVG_ASSETS.soundOn : SVG_ASSETS.soundOff;
+            if (isAudioEnabled) sfx("click");
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const palette = ["#4F46E5", "#0D9488", "#F59E0B", "#10B981", "#E11D48", "#3B82F6"];
+            const parts = Array.from({ length: 65 }, () => ({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 14,
+                vy: (Math.random() - 1.2) * 13,
+                w: Math.random() * 9 + 5,
+                h: Math.random() * 6 + 4,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                angle: Math.random() * 360,
+                spin: (Math.random() - 0.5) * 12
+            }));
+            let tick = 0;
+            function frame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                parts.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.45;
+                    p.angle += p.spin;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                tick++;
+                if (tick < 68) requestAnimationFrame(frame);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            frame();
+        }
+
+        // ============================================================================
+        // NAVIGASI HOME MAP & RINGKASAN
+        // ============================================================================
+        function renderStarsSVG(count, max = 3, size = "w-5 h-5") {
+            let out = "";
+            for (let i = 1; i <= max; i++) {
+                out += i <= count
+                    ? `<svg class="${size} text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+                    : `<svg class="${size} text-slate-300 fill-slate-200" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+            }
+            return out;
+        }
+
+        function updateGlobalStars() {
+            const total = Object.values(starsByModule).reduce((a, b) => a + b, 0);
+            document.getElementById("nav-score-text").textContent = `${total} / 18 Bintang`;
+        }
+
+        function showHomeMap() {
+            sfx("click");
+            document.getElementById("home-map-view").classList.remove("hidden");
+            document.getElementById("gameplay-view").classList.add("hidden");
+            document.getElementById("module-summary-view").classList.add("hidden");
+
+            document.getElementById("nav-progress-pill").classList.add("hidden");
+            document.getElementById("nav-progress-pill").classList.remove("flex");
+            document.getElementById("nav-reshuffle-btn").classList.add("hidden");
+            document.getElementById("nav-reshuffle-btn").classList.remove("flex");
+
+            document.getElementById("header-main-title").textContent = "Singapore Math — Intermediate 1";
+            document.getElementById("header-subtitle").textContent = "Eksplorasi Visual CPA (Concrete • Pictorial • Abstract)";
+
+            renderHomeModules();
+            updateGlobalStars();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderHomeModules() {
+            const grid = document.getElementById("modules-grid");
+            grid.innerHTML = "";
+
+            const accentStyles = {
+                indigo:  { bg: "bg-indigo-50", border: "border-indigo-200", pill: "bg-indigo-100 text-indigo-800", btn: "bg-indigo-600 hover:bg-indigo-500 shadow-[0_3px_0_#312E81]" },
+                rose:    { bg: "bg-rose-50", border: "border-rose-200", pill: "bg-rose-100 text-rose-800", btn: "bg-rose-600 hover:bg-rose-500 shadow-[0_3px_0_#9F1239]" },
+                blue:    { bg: "bg-blue-50", border: "border-blue-200", pill: "bg-blue-100 text-blue-800", btn: "bg-blue-600 hover:bg-blue-500 shadow-[0_3px_0_#1E40AF]" },
+                amber:   { bg: "bg-amber-50", border: "border-amber-200", pill: "bg-amber-100 text-amber-800", btn: "bg-amber-500 hover:bg-amber-400 shadow-[0_3px_0_#B45309]" },
+                teal:    { bg: "bg-teal-50", border: "border-teal-200", pill: "bg-teal-100 text-teal-800", btn: "bg-teal-600 hover:bg-teal-500 shadow-[0_3px_0_#115E59]" },
+                emerald: { bg: "bg-emerald-50", border: "border-emerald-200", pill: "bg-emerald-100 text-emerald-800", btn: "bg-emerald-600 hover:bg-emerald-500 shadow-[0_3px_0_#065F46]" }
+            };
+
+            MODULES_INT1.forEach((mod, idx) => {
+                const st = accentStyles[mod.accent];
+                const stars = starsByModule[mod.id] || 0;
+                const card = document.createElement("div");
+                card.className = `module-card bg-white rounded-3xl border-2 ${stars === 3 ? "border-amber-300 ring-2 ring-amber-100" : st.border} p-5 shadow-xs flex flex-col justify-between`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${st.pill}">Modul ${mod.id}</span>
+                            <div class="flex items-center gap-0.5">${renderStarsSVG(stars, 3, "w-4 h-4")}</div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-2xl ${st.bg} border ${st.border} flex items-center justify-center shrink-0">
+                                ${SVG_ASSETS.moduleIcons[mod.id]}
+                            </div>
+                            <span class="text-[11px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+                                10 Soal Acak Baru
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 leading-tight">${mod.title}</h3>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2">${mod.enTitle}</p>
+                        <p class="text-xs text-slate-600 font-semibold leading-relaxed mb-5">${mod.description}</p>
+                    </div>
+                    <button onclick="startModule(${idx})" class="btn-3d w-full py-3 px-4 rounded-2xl ${st.btn} text-white font-extrabold text-sm cursor-pointer">
+                        ${stars > 0 ? "Ulangi Modul (10 Soal Baru)" : "Mulai Belajar"}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function startModule(idx) {
+            sfx("click");
+            activeModuleIdx = idx;
+            const mod = MODULES_INT1[idx];
+
+            sessionQuestions = generate10QuestionsForModule(mod.id);
+            currentQIdx = 0;
+            sessionScore = 0;
+            sessionResults = Array(10).fill(null);
+
+            document.getElementById("home-map-view").classList.add("hidden");
+            document.getElementById("module-summary-view").classList.add("hidden");
+            document.getElementById("gameplay-view").classList.remove("hidden");
+
+            document.getElementById("nav-progress-pill").classList.remove("hidden");
+            document.getElementById("nav-progress-pill").classList.add("flex");
+            document.getElementById("nav-reshuffle-btn").classList.remove("hidden");
+            document.getElementById("nav-reshuffle-btn").classList.add("flex");
+
+            document.getElementById("header-main-title").textContent = `Modul ${mod.id}: ${mod.title}`;
+            document.getElementById("header-subtitle").textContent = mod.enTitle;
+
+            renderQuestion();
+        }
+
+        function resetCurrentModuleSession() {
+            startModule(activeModuleIdx);
+        }
+
+        // ============================================================================
+        // RENDER PERTANYAAN & PROGRESS
+        // ============================================================================
+        function renderQuestion() {
+            const q = sessionQuestions[currentQIdx];
+            hintsRevealedCount = 0;
+            isQuestionDone = false;
+
+            // Reset state interaktif
+            pv1000 = 0; pv100 = 0; pv10 = 0; pv1 = 0;
+            arr4Rows = 1; arr4Cols = 1;
+            balWeightsList = []; balTotalGrams = 0;
+
+            const num = currentQIdx + 1;
+            document.getElementById("nav-progress-text").textContent = `Soal ${num} / 10`;
+            document.getElementById("bar-progress-label").textContent = `Progres Sesi: Soal ${num} dari 10`;
+            document.getElementById("bar-score-label").textContent = `Benar: ${sessionScore} / 10`;
+            document.getElementById("bar-progress-fill").style.width = `${num * 10}%`;
+
+            const dotsRow = document.getElementById("question-dots-row");
+            dotsRow.innerHTML = "";
+            for (let i = 0; i < 10; i++) {
+                const d = document.createElement("div");
+                let c = "h-7 rounded-xl flex items-center justify-center text-xs font-extrabold transition-all ";
+                if (sessionResults[i] === true) c += "bg-emerald-500 text-white";
+                else if (i === currentQIdx) c += "bg-indigo-600 text-white ring-2 ring-indigo-200";
+                else c += "bg-slate-100 text-slate-400 border border-slate-200";
+                d.className = c;
+                d.textContent = i + 1;
+                dotsRow.appendChild(d);
+            }
+
+            document.getElementById("q-cpa-tag").textContent = q.cpaTag;
+            document.getElementById("q-prompt-text").textContent = q.prompt;
+            document.getElementById("q-subprompt-text").textContent = q.subprompt;
+
+            const hintBtn = document.getElementById("hint-trigger-btn");
+            hintBtn.disabled = false;
+            hintBtn.classList.remove("opacity-50");
+            document.getElementById("hint-btn-label").textContent = `Bantuan (0/${q.hints.length})`;
+            const hintsBox = document.getElementById("hints-list-container");
+            hintsBox.innerHTML = "";
+            hintsBox.classList.add("hidden");
+
+            document.getElementById("feedback-banner").classList.add("hidden");
+            document.getElementById("next-q-btn").classList.add("hidden");
+
+            const ws = document.getElementById("workspace-canvas");
+            ws.innerHTML = "";
+
+            switch (q.type) {
+                case "m1_pv_builder": renderM1PVBuilder(ws, q); break;
+                case "m1_digit_val": renderM1DigitVal(ws, q); break;
+                case "m1_pattern_10k": renderM1Pattern10k(ws, q); break;
+                case "m1_compare_10k": renderM1Compare10k(ws, q); break;
+                case "m2_vert_4d": renderM2Vert4d(ws, q); break;
+                case "m2_comp_4d": renderM2Comp4d(ws, q); break;
+                case "m2_bar_2step": renderM2Bar2Step(ws, q); break;
+                case "m3_area_mult": renderM3AreaMult(ws, q); break;
+                case "m3_div_rem": renderM3DivRem(ws, q); break;
+                case "m3_mult_comp_bar": renderM3MultCompBar(ws, q); break;
+                case "m4_dist_bond": renderM4DistBond(ws, q); break;
+                case "m4_array_6789": renderM4Array6789(ws, q); break;
+                case "m4_missing_6789": renderM4Missing6789(ws, q); break;
+                case "m4_word_6789": renderM4Word6789(ws, q); break;
+                case "m5_conv_len": renderM5ConvLen(ws, q); break;
+                case "m5_add_len": renderM5AddLen(ws, q); break;
+                case "m5_route_bar": renderM5RouteBar(ws, q); break;
+                case "m6_analog_scale": renderM6AnalogScale(ws, q); break;
+                case "m6_balance_scale": renderM6BalanceScale(ws, q); break;
+                case "m6_mass_bar": renderM6MassBar(ws, q); break;
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // RENDERER INTERAKTIF PER MODUL
+        // ============================================================================
+
+        // --- MODUL 1: BILANGAN LINGKUP 10000 ---
+        function renderM1PVBuilder(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-5 text-center">
+                    <div class="flex items-center justify-center gap-3">
+                        <span class="text-sm font-extrabold text-slate-600">Bilangan Terbentuk:</span>
+                        <span id="pv4-total-lbl" class="font-display font-bold text-3xl px-5 py-1.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-900">0</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${[
+                            { key: 1000, label: "Ribuan", color: "indigo" },
+                            { key: 100, label: "Ratusan", color: "teal" },
+                            { key: 10, label: "Puluhan", color: "amber" },
+                            { key: 1, label: "Satuan", color: "rose" }
+                        ].map(col => `
+                            <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-3 flex flex-col justify-between">
+                                <div class="text-xs font-extrabold uppercase text-slate-600 mb-2">${col.label}</div>
+                                <div id="pv4-tray-${col.key}" class="min-h-[96px] flex flex-wrap items-center justify-center gap-1 content-start p-1"></div>
+                                <div class="mt-3 flex items-center justify-center gap-2">
+                                    <button onclick="adjustPV4(${col.key}, -1)" class="btn-3d w-9 h-9 rounded-xl bg-white border border-slate-300 font-bold text-slate-700 cursor-pointer">−</button>
+                                    <span id="pv4-cnt-${col.key}" class="font-display font-bold text-lg w-6">0</span>
+                                    <button onclick="adjustPV4(${col.key}, 1)" class="btn-3d w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold cursor-pointer">+</button>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <button onclick="verifyPV4()" class="btn-3d px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] cursor-pointer">
+                        Periksa Bilangan (${fmtNum(q.target)})
+                    </button>
+                </div>
+            `;
+        }
+
+        function adjustPV4(unit, delta) {
+            if (isQuestionDone) return;
+            const map = { 1000: pv1000, 100: pv100, 10: pv10, 1: pv1 };
+            const next = map[unit] + delta;
+            if (next < 0 || next > 9) return;
+            sfx("pop");
+            if (unit === 1000) pv1000 = next;
+            if (unit === 100) pv100 = next;
+            if (unit === 10) pv10 = next;
+            if (unit === 1) pv1 = next;
+
+            document.getElementById(`pv4-cnt-${unit}`).textContent = next;
+            document.getElementById(`pv4-tray-${unit}`).innerHTML = Array(next).fill(0).map(() => `<div class="animate-pop">${buildPlaceValueDiscSVG(unit, "w-9 h-9")}</div>`).join("");
+            const total = pv1000 * 1000 + pv100 * 100 + pv10 * 10 + pv1;
+            document.getElementById("pv4-total-lbl").textContent = fmtNum(total);
+        }
+
+        function verifyPV4() {
+            const q = sessionQuestions[currentQIdx];
+            const total = pv1000 * 1000 + pv100 * 100 + pv10 * 10 + pv1;
+            if (total === q.target) completeQuestion(q.explanation);
+            else showBanner(false, `Kepingmu bernilai ${fmtNum(total)}`, `Susun ${q.th} Ribuan, ${q.hu} Ratusan, ${q.te} Puluhan, dan ${q.on} Satuan.`);
+        }
+
+        function renderM1DigitVal(ws, q) {
+            const labels = ["Ribuan", "Ratusan", "Puluhan", "Satuan"];
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 bg-indigo-50/70 rounded-3xl border-2 border-indigo-200 p-5">
+                        ${q.digits.map((d, idx) => `
+                            <div class="rounded-2xl p-3 ${idx === q.posIdx ? "bg-amber-300 border-2 border-amber-600 ring-4 ring-amber-200" : "bg-white border border-indigo-200"}">
+                                <div class="text-[11px] font-extrabold text-slate-600 mb-1">${labels[idx]}</div>
+                                <div class="font-display font-bold text-3xl text-slate-900">${d}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#312E81] cursor-pointer">${fmtNum(n)}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM1Pattern10k(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-2xl mx-auto text-center space-y-6">
+                    <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap py-2">
+                        ${q.seq.map((num, idx) => idx === q.hideIdx
+                            ? `<div class="w-24 h-16 rounded-2xl bg-amber-100 border-3 border-dashed border-amber-500 flex items-center justify-center font-display font-bold text-2xl text-amber-800">?</div>`
+                            : `<div class="w-24 h-16 rounded-2xl bg-indigo-600 border-2 border-indigo-800 flex items-center justify-center font-display font-bold text-lg text-white">${fmtNum(num)}</div>`
+                        ).join("")}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#115E59] cursor-pointer">${fmtNum(n)}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM1Compare10k(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="flex items-center justify-center gap-4 bg-indigo-50 rounded-3xl border-2 border-indigo-200 p-6">
+                        <div class="font-display font-bold text-3xl text-indigo-900 bg-white px-5 py-3 rounded-2xl border border-indigo-200">${fmtNum(q.a)}</div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 flex items-center justify-center font-display font-bold text-2xl text-amber-800">?</div>
+                        <div class="font-display font-bold text-3xl text-indigo-900 bg-white px-5 py-3 rounded-2xl border border-indigo-200">${fmtNum(q.b)}</div>
+                    </div>
+                    <div class="flex items-center justify-center gap-4">
+                        ${["<", ">"].map(sym => `
+                            <button onclick="checkDirectStr('${sym}', '${q.answer}')" class="btn-3d w-24 h-14 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-3xl shadow-[0_4px_0_#312E81] cursor-pointer">${sym}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 2: PENJUMLAHAN DAN PENGURANGAN ---
+        function renderM2Vert4d(ws, q) {
+            const dA = String(q.a).padStart(4, "0").split("");
+            const dB = String(q.b).padStart(4, "0").split("");
+            ws.innerHTML = `
+                <div class="max-w-md mx-auto text-center space-y-6">
+                    <div class="bg-rose-50/70 rounded-3xl border-2 border-rose-200 p-6 inline-block">
+                        <div class="grid grid-cols-5 gap-2 text-[11px] font-extrabold text-slate-500 mb-2">
+                            <div></div><div>Rb</div><div>Rt</div><div>Pl</div><div>St</div>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2 font-display font-bold text-2xl sm:text-3xl text-slate-800 items-center">
+                            <div></div>
+                            ${dA.map(d => `<div class="w-10 h-11 rounded-xl bg-white border border-rose-200 flex items-center justify-center">${d}</div>`).join("")}
+                            <div class="text-rose-600">${q.isAdd ? "+" : "−"}</div>
+                            ${dB.map(d => `<div class="w-10 h-11 rounded-xl bg-white border border-rose-200 flex items-center justify-center">${d}</div>`).join("")}
+                        </div>
+                        <div class="h-1 bg-slate-800 rounded-full my-3"></div>
+                        <div class="font-display font-bold text-2xl text-rose-700">?</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#9F1239] cursor-pointer">${fmtNum(n)}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM2Comp4d(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-rose-50 rounded-3xl border-2 border-rose-200 p-6 font-display font-bold text-2xl sm:text-3xl text-rose-950">
+                        ${fmtNum(q.base)} ${q.isAdd ? "+" : "−"} ${q.near} = ?
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#9F1239] cursor-pointer">${fmtNum(n)}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM2Bar2Step(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-rose-50/70 rounded-2xl border-2 border-rose-200 p-5 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 font-extrabold text-xs text-slate-700">${q.n1}</span>
+                            <div class="w-3/5 h-10 rounded-xl bg-indigo-600 text-white font-display font-bold flex items-center justify-center">${fmtNum(q.val1)}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 font-extrabold text-xs text-slate-700">${q.n2}</span>
+                            <div class="flex w-4/5 h-10">
+                                <div class="w-3/4 rounded-l-xl bg-indigo-500 text-white font-display font-bold flex items-center justify-center">${fmtNum(q.val1)}</div>
+                                <div class="w-1/4 rounded-r-xl bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center">+${fmtNum(q.extra)}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#9F1239] cursor-pointer">${fmtNum(n)}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 3: PERKALIAN DAN PEMBAGIAN ---
+        function renderM3AreaMult(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-6">
+                    <div class="bg-blue-50/70 rounded-3xl border-2 border-blue-200 p-5">
+                        <div class="text-xs font-extrabold text-blue-900 mb-3">Area Model: ${q.num} × ${q.mult}</div>
+                        <div class="grid grid-cols-3 rounded-2xl overflow-hidden border-2 border-blue-800 font-display font-bold">
+                            <div class="bg-indigo-600 text-white p-3 border-r border-blue-300">
+                                <div class="text-xs opacity-80">Ratusan</div>
+                                <div class="text-lg">${q.hu} × ${q.mult}</div>
+                            </div>
+                            <div class="bg-teal-600 text-white p-3 border-r border-blue-300">
+                                <div class="text-xs opacity-80">Puluhan</div>
+                                <div class="text-lg">${q.te} × ${q.mult}</div>
+                            </div>
+                            <div class="bg-amber-500 text-amber-950 p-3">
+                                <div class="text-xs opacity-80">Satuan</div>
+                                <div class="text-lg">${q.on} × ${q.mult}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#1E40AF] cursor-pointer">${fmtNum(n)}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM3DivRem(ws, q) {
+            const groupsHtml = Array(q.quotient).fill(0).map(() => `
+                <div class="px-2.5 py-2 rounded-xl bg-blue-100 border-2 border-blue-400 flex items-center gap-1">
+                    ${Array(q.divisor).fill('<span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>').join("")}
+                </div>
+            `).join("");
+
+            const remHtml = `
+                <div class="px-2.5 py-2 rounded-xl bg-amber-100 border-2 border-dashed border-amber-500 flex items-center gap-1">
+                    ${Array(q.rem).fill('<span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>').join("")}
+                </div>
+            `;
+
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-6">
+                    <div class="bg-slate-50 rounded-3xl border-2 border-slate-200 p-5 space-y-3">
+                        <div class="text-xs font-extrabold text-slate-600">Kelompok utuh (isi ${q.divisor}) & Sisa:</div>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            ${groupsHtml}
+                            ${remHtml}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-lg shadow-[0_4px_0_#1E40AF] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM3MultCompBar(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-blue-50/70 rounded-2xl border-2 border-blue-200 p-5 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 font-extrabold text-xs text-slate-700">${q.n1}</span>
+                            <div class="flex gap-1">
+                                ${Array(q.mult).fill('<div class="w-14 sm:w-16 h-10 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center">1 unit</div>').join("")}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 font-extrabold text-xs text-slate-700">${q.n2}</span>
+                            <div class="w-14 sm:w-16 h-10 rounded-xl bg-teal-600 text-white font-bold text-xs flex items-center justify-center">1 unit</div>
+                        </div>
+                        <div class="text-xs font-extrabold text-blue-900 pt-1">Jumlah seluruhnya = ${q.total}</div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-20 h-14 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-2xl shadow-[0_4px_0_#1E40AF] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 4: TABEL PERKALIAN 6, 7, 8, 9 ---
+        function renderM4DistBond(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50/80 rounded-3xl border-2 border-amber-200 p-6 space-y-4">
+                        <div class="inline-block px-6 py-2.5 rounded-2xl bg-amber-500 text-white font-display font-bold text-2xl">
+                            ${q.factor} × ${q.table} = ?
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                            <div class="bg-white rounded-2xl border-2 border-amber-300 p-3">
+                                <div class="text-xs font-extrabold text-slate-500">5 × ${q.table}</div>
+                                <div class="font-display font-bold text-2xl text-amber-800">${q.part1}</div>
+                            </div>
+                            <div class="bg-white rounded-2xl border-2 border-amber-300 p-3">
+                                <div class="text-xs font-extrabold text-slate-500">${q.splitB} × ${q.table}</div>
+                                <div class="font-display font-bold text-2xl text-amber-800">${q.part2}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-20 h-14 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-2xl shadow-[0_4px_0_#B45309] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM4Array6789(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-5">
+                    <div class="flex flex-wrap items-center justify-center gap-4 bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-slate-700">Baris:</span>
+                            <button onclick="updateArr4('r', -1)" class="btn-3d w-8 h-8 rounded-xl bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                            <span id="arr4-r-lbl" class="font-display font-bold text-lg px-2 text-amber-900">1</span>
+                            <button onclick="updateArr4('r', 1)" class="btn-3d w-8 h-8 rounded-xl bg-amber-500 text-white font-bold cursor-pointer">+</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-slate-700">Kolom:</span>
+                            <button onclick="updateArr4('c', -1)" class="btn-3d w-8 h-8 rounded-xl bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                            <span id="arr4-c-lbl" class="font-display font-bold text-lg px-2 text-amber-900">1</span>
+                            <button onclick="updateArr4('c', 1)" class="btn-3d w-8 h-8 rounded-xl bg-amber-500 text-white font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+                    <div id="arr4-box" class="bg-slate-50 rounded-3xl border-2 border-slate-200 p-4 space-y-1.5"></div>
+                    <button onclick="verifyArr4()" class="btn-3d px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] cursor-pointer">
+                        Periksa Array (${q.targetRows} × ${q.targetCols})
+                    </button>
+                </div>
+            `;
+            redrawArr4();
+        }
+
+        function updateArr4(axis, delta) {
+            if (isQuestionDone) return;
+            if (axis === "r") {
+                const n = arr4Rows + delta;
+                if (n >= 1 && n <= 10) { arr4Rows = n; sfx("pop"); }
+            } else {
+                const n = arr4Cols + delta;
+                if (n >= 1 && n <= 10) { arr4Cols = n; sfx("pop"); }
+            }
+            document.getElementById("arr4-r-lbl").textContent = arr4Rows;
+            document.getElementById("arr4-c-lbl").textContent = arr4Cols;
+            redrawArr4();
+        }
+
+        function redrawArr4() {
+            const box = document.getElementById("arr4-box");
+            let html = "";
+            for (let r = 0; r < arr4Rows; r++) {
+                html += `<div class="flex items-center justify-center gap-2 animate-pop">
+                    ${Array(arr4Cols).fill('<span class="w-5 h-5 rounded-full bg-amber-500 border-2 border-amber-800 inline-block"></span>').join("")}
+                </div>`;
+            }
+            box.innerHTML = html;
+        }
+
+        function verifyArr4() {
+            const q = sessionQuestions[currentQIdx];
+            if (arr4Rows === q.targetRows && arr4Cols === q.targetCols) completeQuestion(q.explanation);
+            else showBanner(false, `Susunanmu ${arr4Rows} × ${arr4Cols}`, `Atur menjadi ${q.targetRows} baris dan ${q.targetCols} kolom.`);
+        }
+
+        function renderM4Missing6789(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50 rounded-3xl border-2 border-amber-200 p-7 font-display font-bold text-3xl text-amber-950">
+                        ${q.isDiv ? `${q.prod} ÷ ? = ${q.table}` : `? × ${q.table} = ${q.prod}`}
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-20 h-14 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-2xl shadow-[0_4px_0_#B45309] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM4Word6789(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50/70 rounded-3xl border-2 border-amber-200 p-5 font-display font-bold text-xl text-amber-950">
+                        (${q.boxes} × ${q.perBox}) − ${q.sold} = ?
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-20 h-14 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-2xl shadow-[0_4px_0_#B45309] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 5: PANJANG ---
+        function renderM5ConvLen(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-teal-50/80 rounded-3xl border-2 border-teal-200 p-6 space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold">${q.unitNote}</span>
+                        <div class="font-display font-bold text-3xl text-teal-950 pt-2">${q.expr} = ? ${q.unitSuffix}</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#115E59] cursor-pointer">${fmtNum(n)} ${q.unitSuffix}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM5AddLen(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-teal-50/80 rounded-3xl border-2 border-teal-200 p-6 font-display font-bold text-2xl text-teal-950">
+                        ${q.m1} m ${q.cm1} cm + ${q.m2} m ${q.cm2} cm = ?
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-4 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-lg shadow-[0_4px_0_#115E59] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM5RouteBar(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-teal-50/70 rounded-3xl border-2 border-teal-200 p-5">
+                        <svg viewBox="0 0 420 95" class="w-full h-24 mx-auto select-none">
+                            <line x1="45" y1="45" x2="375" y2="45" stroke="#0D9488" stroke-width="5" stroke-dasharray="6 4"/>
+                            <circle cx="45" cy="45" r="12" fill="#4F46E5"/>
+                            <text x="45" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#1E293B">Rumah</text>
+                            <circle cx="220" cy="45" r="12" fill="#F59E0B"/>
+                            <text x="220" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#1E293B">Sekolah</text>
+                            <circle cx="375" cy="45" r="12" fill="#E11D48"/>
+                            <text x="375" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#1E293B">Perpustakaan</text>
+                            <text x="132" y="30" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0F766E">${fmtNum(q.d1)} m</text>
+                            <text x="298" y="30" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0F766E">${fmtNum(q.d2)} m</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#115E59] cursor-pointer">${fmtNum(n)} m</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 6: MASSA DAN BERAT ---
+        function renderM6AnalogScale(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-emerald-50/70 rounded-3xl border-2 border-emerald-200 p-4">
+                        ${buildAnalogWeighingScaleSVG(q.totalGrams, 5)}
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-lg shadow-[0_4px_0_#065F46] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM6BalanceScale(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-5">
+                    <div class="bg-emerald-50/70 rounded-3xl border-2 border-emerald-200 p-4">
+                        <div id="bal-svg-slot">${buildBalanceScaleSVG(q.itemLabel, [], -10)}</div>
+                        <div class="mt-2 flex items-center justify-center gap-3">
+                            <span class="text-xs font-extrabold text-slate-600">Beban Piring Kanan:</span>
+                            <span id="bal-weight-lbl" class="font-display font-bold text-base px-3 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-900">0 g</span>
+                            <button onclick="clearBalanceWeights()" class="text-xs font-extrabold text-rose-600 hover:underline cursor-pointer">↺ Kosongkan</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.weights.map(w => `
+                            <button onclick="addBalanceWeight(${w})" class="btn-3d px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-bold text-base shadow-[0_3px_0_#B45309] cursor-pointer">
+                                + ${w >= 1000 ? `${w / 1000} kg (1.000 g)` : `${w} g`}
+                            </button>
+                        `).join("")}
+                    </div>
+
+                    <button onclick="verifyBalanceScale()" class="btn-3d px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] cursor-pointer">
+                        Periksa Keseimbangan Neraca
+                    </button>
+                </div>
+            `;
+        }
+
+        function addBalanceWeight(w) {
+            const q = sessionQuestions[currentQIdx];
+            if (isQuestionDone || balWeightsList.length >= 9) return;
+            sfx("pop");
+            balWeightsList.push(w);
+            balTotalGrams += w;
+            const diff = balTotalGrams - q.targetGrams;
+            const tilt = diff === 0 ? 0 : (diff < 0 ? -8 : 8);
+            document.getElementById("bal-svg-slot").innerHTML = buildBalanceScaleSVG(q.itemLabel, balWeightsList, tilt);
+            document.getElementById("bal-weight-lbl").textContent = `${fmtNum(balTotalGrams)} g`;
+        }
+
+        function clearBalanceWeights() {
+            const q = sessionQuestions[currentQIdx];
+            if (isQuestionDone) return;
+            sfx("click");
+            balWeightsList = [];
+            balTotalGrams = 0;
+            document.getElementById("bal-svg-slot").innerHTML = buildBalanceScaleSVG(q.itemLabel, [], -10);
+            document.getElementById("bal-weight-lbl").textContent = "0 g";
+        }
+
+        function verifyBalanceScale() {
+            const q = sessionQuestions[currentQIdx];
+            if (balTotalGrams === q.targetGrams) completeQuestion(q.explanation);
+            else showBanner(false, `Beban piring kanan masih ${fmtNum(balTotalGrams)} g`, `Tambahkan anak timbangan hingga tepat ${fmtNum(q.targetGrams)} g agar neraca datar.`);
+        }
+
+        function renderM6MassBar(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-emerald-50/70 rounded-2xl border-2 border-emerald-200 p-5 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-20 font-extrabold text-xs text-slate-700">Semangka</span>
+                            <div class="w-3/5 h-10 rounded-xl bg-emerald-600 text-white font-display font-bold flex items-center justify-center">${fmtNum(q.m1)} g</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-20 font-extrabold text-xs text-slate-700">Melon</span>
+                            <div class="flex w-4/5 h-10">
+                                <div class="w-3/4 rounded-l-xl bg-emerald-500 text-white font-display font-bold flex items-center justify-center">${fmtNum(q.m1)} g</div>
+                                <div class="w-1/4 rounded-r-xl bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center">+${q.diff} g</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#065F46] cursor-pointer">${fmtNum(n)} g</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- HELPER VERIFIKASI ---
+        function checkDirectNum(val, target, useFormat = false) {
+            if (isQuestionDone) return;
+            const q = sessionQuestions[currentQIdx];
+            if (val === target) completeQuestion(q.explanation);
+            else showBanner(false, `Bukan ${useFormat ? fmtNum(val) : val}`, "Periksa kembali langkah perhitungan atau gunakan tombol Bantuan.");
+        }
+
+        function checkDirectStr(val, target) {
+            if (isQuestionDone) return;
+            const q = sessionQuestions[currentQIdx];
+            if (val === target) completeQuestion(q.explanation);
+            else showBanner(false, `Pilihan "${val}" belum tepat`, "Amati diagram visual di atas atau klik tombol Bantuan.");
+        }
+
+        // ============================================================================
+        // HINTS, UMPAN BALIK, & RINGKASAN MODUL
+        // ============================================================================
+        function showNextHint() {
+            const q = sessionQuestions[currentQIdx];
+            if (hintsRevealedCount >= q.hints.length) return;
+
+            hintsRevealedCount++;
+            sfx("hint");
+            document.getElementById("hint-btn-label").textContent = `Bantuan (${hintsRevealedCount}/${q.hints.length})`;
+            if (hintsRevealedCount >= q.hints.length) {
+                const btn = document.getElementById("hint-trigger-btn");
+                btn.disabled = true;
+                btn.classList.add("opacity-50");
+            }
+
+            const box = document.getElementById("hints-list-container");
+            box.classList.remove("hidden");
+            const el = document.createElement("div");
+            el.className = "animate-pop p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5 font-semibold";
+            el.innerHTML = `
+                <span class="px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 font-extrabold text-[11px] shrink-0">Hint ${hintsRevealedCount}</span>
+                <span>${q.hints[hintsRevealedCount - 1]}</span>
+            `;
+            box.appendChild(el);
+        }
+
+        function showBanner(ok, heading, desc) {
+            const banner = document.getElementById("feedback-banner");
+            const icon = document.getElementById("feedback-badge-icon");
+            const hEl = document.getElementById("feedback-heading");
+            const dEl = document.getElementById("feedback-desc");
+
+            banner.classList.remove("hidden", "animate-shake", "bg-emerald-50", "border-emerald-300", "text-emerald-950", "bg-amber-50", "border-amber-300", "text-amber-950");
+
+            if (ok) {
+                banner.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950");
+                icon.className = "w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0";
+                icon.innerHTML = SVG_ASSETS.check;
+                hEl.className = "font-bold text-base sm:text-lg text-emerald-800";
+            } else {
+                sfx("error");
+                void banner.offsetWidth;
+                banner.classList.add("bg-amber-50", "border-amber-300", "text-amber-950", "animate-shake");
+                icon.className = "w-11 h-11 rounded-2xl bg-amber-100 flex items-center justify-center shrink-0";
+                icon.innerHTML = SVG_ASSETS.alert;
+                hEl.className = "font-bold text-base sm:text-lg text-amber-900";
+            }
+            hEl.textContent = heading;
+            dEl.textContent = desc;
+            banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function completeQuestion(explanation) {
+            isQuestionDone = true;
+            sfx("success");
+            triggerConfetti();
+
+            sessionScore++;
+            sessionResults[currentQIdx] = true;
+            document.getElementById("bar-score-label").textContent = `Benar: ${sessionScore} / 10`;
+
+            const dots = document.getElementById("question-dots-row").children;
+            if (dots[currentQIdx]) {
+                dots[currentQIdx].className = "h-7 rounded-xl flex items-center justify-center text-xs font-extrabold bg-emerald-500 text-white";
+            }
+
+            showBanner(true, "Hebat! Jawabanmu Benar!", explanation);
+
+            const nextBtn = document.getElementById("next-q-btn");
+            nextBtn.classList.remove("hidden");
+            document.getElementById("next-q-btn-text").textContent = currentQIdx + 1 < 10 ? "Soal Berikutnya" : "Lihat Ringkasan Modul";
+        }
+
+        function advanceQuestion() {
+            if (currentQIdx + 1 < 10) {
+                currentQIdx++;
+                renderQuestion();
+            } else {
+                openModuleSummary();
+            }
+        }
+
+        function openModuleSummary() {
+            sfx("success");
+            triggerConfetti();
+
+            const mod = MODULES_INT1[activeModuleIdx];
+            let stars = 1;
+            let tier = "Bagus! Terus berlatih agar semakin mahir.";
+            if (sessionScore >= 9) {
+                stars = 3;
+                tier = "Sempurna! Kamu meraih 3 Bintang Emas!";
+            } else if (sessionScore >= 6) {
+                stars = 2;
+                tier = "Hebat! Kamu meraih 2 Bintang!";
+            }
+
+            const prev = starsByModule[mod.id] || 0;
+            if (stars > prev) {
+                starsByModule[mod.id] = stars;
+                saveStarsToStorage();
+            }
+            updateGlobalStars();
+
+            document.getElementById("gameplay-view").classList.add("hidden");
+            document.getElementById("module-summary-view").classList.remove("hidden");
+            document.getElementById("summary-module-title").textContent = `Modul ${mod.id}: ${mod.title}`;
+            document.getElementById("summary-stars-row").innerHTML = renderStarsSVG(stars, 3, "w-10 h-10");
+            document.getElementById("summary-score-val").textContent = `${sessionScore} / 10`;
+            document.getElementById("summary-tier-badge").textContent = tier;
+        }
+
+        window.onload = function () {
+            initStudentProfileFromUrl();
+            document.getElementById("audio-icon-slot").innerHTML = SVG_ICONS.soundOn;
+            showHomeMap();
+        };
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Math — Intermediate 1 (Kelas 3 SD)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #F8FAFC;
+            --indigo-primary: #4F46E5;
+            --teal-secondary: #0D9488;
+            --amber-accent: #F59E0B;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(circle at 10% 12%, rgba(79, 70, 229, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 18%, rgba(13, 148, 136, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+            letter-spacing: 0.01em;
+        }
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25) !important;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.65); opacity: 0; }
+            75% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+        .module-card {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+        }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- =========================================================
+             TOP NAVIGATION HEADER
+             ========================================================= -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border-2 border-indigo-100 p-3.5 sm:p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button onclick="showHomeMap()" title="Kembali ke Peta Petualangan" class="btn-3d w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-[0_3px_0_#312E81] shrink-0 cursor-pointer">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 9.5V20h5v-6h4v6h5V9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 id="header-main-title" class="text-lg sm:text-2xl font-bold text-slate-800">Singapore Math — Intermediate 1</h1>
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Kelas 3 SD</span>
+                    </div>
+                    <p id="header-subtitle" class="text-xs sm:text-sm text-slate-500 font-semibold">Eksplorasi Visual CPA (Concrete • Pictorial • Abstract)</p>
+                </div>
+            </div>
+
             <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap ml-auto">
                 <div id="nav-progress-pill" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 font-extrabold text-xs sm:text-sm">
                     <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
