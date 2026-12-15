@@ -61,9 +61,7 @@
 
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- =========================================================
-         MODAL 1: PENGATURAN PROFIL PEMAIN
-         ========================================================= -->
+    <!-- MODAL 1: PENGATURAN PROFIL PEMAIN -->
     <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl border-2 border-indigo-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl animate-pop my-auto">
             <div class="flex items-center justify-between mb-4">
@@ -79,7 +77,6 @@
             </div>
 
             <div class="space-y-4">
-                <!-- Input Nama -->
                 <div>
                     <label for="input-player-name" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
                         Nama Lengkap / Panggilan
@@ -88,7 +85,6 @@
                     <p id="profile-name-error" class="hidden text-xs font-bold text-rose-600 mt-1">Silakan masukkan namamu terlebih dahulu ya!</p>
                 </div>
 
-                <!-- Pilihan Kelas -->
                 <div>
                     <label for="input-player-grade" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">
                         Jenjang Kelas
@@ -103,14 +99,11 @@
                     </select>
                 </div>
 
-                <!-- Pilihan 6 Avatar SVG -->
                 <div>
                     <span class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
                         Pilih Karakter Avatar
                     </span>
-                    <div id="avatar-picker-grid" class="grid grid-cols-3 gap-2.5">
-                        <!-- 6 Avatar dirender lewat JS -->
-                    </div>
+                    <div id="avatar-picker-grid" class="grid grid-cols-3 gap-2.5"></div>
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-3">
@@ -125,15 +118,12 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         VIEW UTAMA: PORTAL BERANDA 12 LEVEL
-         ========================================================= -->
+    <!-- VIEW UTAMA: PORTAL BERANDA 12 LEVEL -->
     <div id="hub-main-view" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
 
         <!-- TOP HEADER & PROFIL PEMAIN -->
         <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border-2 border-indigo-100 p-4 sm:p-5">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <!-- Branding Portal -->
                 <div class="flex items-center gap-3.5">
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-900 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
                         <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3">
@@ -209,7 +199,6 @@
                 </div>
             </div>
 
-            <!-- Decorative Geometric Illustration -->
             <svg class="hidden lg:block w-60 h-44 absolute right-6 bottom-2 opacity-20 pointer-events-none" viewBox="0 0 240 160">
                 <rect x="20" y="30" width="55" height="24" rx="5" fill="none" stroke="white" stroke-width="3"/>
                 <rect x="80" y="30" width="38" height="24" rx="5" fill="white" fill-opacity="0.3" stroke="white" stroke-width="3"/>
@@ -220,11 +209,8 @@
         </div>
 
         <!-- GRID 12 KARTU LEVEL -->
-        <main id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            <!-- Dirender secara dinamis via JS -->
-        </main>
+        <main id="levels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></main>
 
-        <!-- FOOTER -->
         <footer class="text-center text-xs font-bold text-slate-400 pt-2 pb-6">
             Portal Petualangan Singapore Math • 12 Level Pembelajaran Interaktif (Basic 1–4, Intermediate 1–4, Advance 1–4)
         </footer>
@@ -320,7 +306,7 @@
 
         /**
          * ============================================================================
-         * 2. DATA LENGKAP 12 LEVEL SINGAPORE MATH DENGAN URL GOOGLE SITES ASLI
+         * 2. DATA LENGKAP 12 LEVEL SINGAPORE MATH (PATH RELATIF GITHUB PAGES)
          * ============================================================================
          */
         const LEVELS_DATA = [
@@ -332,7 +318,7 @@
                 number: 1,
                 title: "Basic 1",
                 gradeRec: "Kelas 1 SD",
-                url: "https://july5ive-oss.github.io/basic1.html",
+                url: "basic1.html",
                 topics: ["Bilangan s.d. 10 & 20", "Ikatan Bilangan (Number Bonds)", "Penjumlahan & Pengurangan Dasar", "Bangun Datar & Pola"],
                 accent: "emerald"
             },
@@ -343,7 +329,7 @@
                 number: 2,
                 title: "Basic 2",
                 gradeRec: "Kelas 1–2 SD",
-                url: "https://july5ive-oss.github.io/basic2.html",
+                url: "basic2.html",
                 topics: ["Bilangan s.d. 40 & 100", "Nilai Tempat Puluhan & Satuan", "Perkalian & Pembagian Awal", "Pengukuran Panjang, Berat & Uang"],
                 accent: "emerald"
             },
@@ -354,7 +340,7 @@
                 number: 3,
                 title: "Basic 3",
                 gradeRec: "Kelas 2 SD",
-                url: "https://july5ive-oss.github.io/basic3.html",
+                url: "basic3.html",
                 topics: ["Bilangan s.d. 1.000", "Penjumlahan & Pengurangan Bersusun", "Bar Model Bagian-Keseluruhan", "Tabel Perkalian 2, 3, 4, 5, 10"],
                 accent: "emerald"
             },
@@ -365,7 +351,7 @@
                 number: 4,
                 title: "Basic 4",
                 gradeRec: "Kelas 2–3 SD",
-                url: "https://july5ive-oss.github.io/basic4.html",
+                url: "basic4.html",
                 topics: ["Uang Rupiah & Kembalian", "Pecahan Dasar (1/2, 1/3, 1/4)", "Membaca Jam & Durasi Waktu", "Volume Cairan & Grafik Gambar"],
                 accent: "emerald"
             },
@@ -378,7 +364,7 @@
                 number: 1,
                 title: "Intermediate 1",
                 gradeRec: "Kelas 3 SD",
-                url: "https://july5ive-oss.github.io/intermediate1.html",
+                url: "intermediate1.html",
                 topics: ["Bilangan s.d. 10.000", "Mental Math & Strategi Berhitung", "Perkalian & Pembagian Bersusun", "Soal Cerita Bar Model 2 Langkah"],
                 accent: "teal"
             },
@@ -389,7 +375,7 @@
                 number: 2,
                 title: "Intermediate 2",
                 gradeRec: "Kelas 3–4 SD",
-                url: "https://july5ive-oss.github.io/intermediate2.html",
+                url: "intermediate2.html",
                 topics: ["Konversi Satuan (km, m, kg, g, L, ml)", "Pecahan Senilai & Penjumlahan Pecahan", "Sudut Siku-Siku & Garis Tegak Lurus", "Luas & Keliling Persegi/Persegi Panjang"],
                 accent: "teal"
             },
@@ -400,7 +386,7 @@
                 number: 3,
                 title: "Intermediate 3",
                 gradeRec: "Kelas 4 SD",
-                url: "https://july5ive-oss.github.io/intermediate3.html",
+                url: "intermediate3.html",
                 topics: ["Bilangan s.d. 100.000 & Pembulatan", "Faktor & Kelipatan (FPB & KPK)", "Perkalian 2 Digit & Pembagian Sisa", "Pecahan Campuran & Pecahan dari Kuantitas"],
                 accent: "teal"
             },
@@ -411,7 +397,7 @@
                 number: 4,
                 title: "Intermediate 4",
                 gradeRec: "Kelas 4–5 SD",
-                url: "https://july5ive-oss.github.io/intermediate4.html",
+                url: "intermediate4.html",
                 topics: ["Desimal (Persepuluhan & Perseratusan)", "Operasi Hitung Desimal", "Luas & Keliling Bangun Gabungan", "Simetri Lipat, Garis & Grafik Batang"],
                 accent: "teal"
             },
@@ -424,7 +410,7 @@
                 number: 1,
                 title: "Advance 1",
                 gradeRec: "Kelas 5 SD",
-                url: "https://july5ive-oss.github.io/advance1.html",
+                url: "advance1.html",
                 topics: ["Bilangan Cacah s.d. 10.000.000", "Aturan Kurung & Urutan Operasi (PEMDAS)", "Perkalian & Pembagian Pecahan", "Luas Segitiga & Perbandingan (Rasio)"],
                 accent: "indigo"
             },
@@ -435,7 +421,7 @@
                 number: 2,
                 title: "Advance 2",
                 gradeRec: "Kelas 5–6 SD",
-                url: "https://july5ive-oss.github.io/advance2.html",
+                url: "advance2.html",
                 topics: ["Desimal Perseribuan & Konversi Metrik", "Volume Tangki Balok & Kenaikan Air", "Rata-Rata, Diagram Garis & Koordinat", "Sudut Segitiga/Segiempat, Persen & Kecepatan"],
                 accent: "indigo"
             },
@@ -446,7 +432,7 @@
                 number: 3,
                 title: "Advance 3",
                 gradeRec: "Kelas 6 SD",
-                url: "https://july5ive-oss.github.io/advance3.html",
+                url: "advance3.html",
                 topics: ["Aljabar & Algebra Tiles", "Bangun Ruang & Jaring-Jaring Kubus", "Perbandingan Berubah (Before-After)", "Persen Terbalik, Kecepatan & Pembagian Pecahan"],
                 accent: "indigo"
             },
@@ -457,7 +443,7 @@
                 number: 4,
                 title: "Advance 4",
                 gradeRec: "Kelas 6 Semester 2",
-                url: "https://july5ive-oss.github.io/advance4.html",
+                url: "advance4.html",
                 topics: ["Keliling, Luas & Daerah Diarsir Lingkaran", "Diagram Lingkaran (Pie Chart & 360°)", "Volume Tangki & Debit Air (Flow Rate)", "Sudut Gabungan Segitiga & Segiempat"],
                 accent: "indigo"
             }
@@ -476,11 +462,10 @@
             grade: "Kelas 1 SD",
             avatarId: "lion"
         };
-        let completedLevels = {}; // { basic1: true, ... }
+        let completedLevels = {};
         let currentFilter = "all";
         let selectedAvatarTemp = "lion";
         let isAudioEnabled = true;
-
 
         function persistProfile() {
             try {
@@ -640,7 +625,7 @@
             sfx("star");
             document.getElementById("profile-modal").classList.add("hidden");
             updateProfileUI();
-	    renderLevelsGrid();
+            renderLevelsGrid();
         }
 
         function updateProfileUI() {
@@ -660,7 +645,7 @@
             document.getElementById("header-progress-bar").style.width = `${Math.round((doneCount / 12) * 100)}%`;
         }
 
-	function loadSavedData() {
+        function loadSavedData() {
             try {
                 const rawProf = localStorage.getItem(PROFILE_STORAGE_KEY);
                 if (rawProf) {
@@ -675,17 +660,18 @@
                 }
             } catch (e) {}
 
-            // TAMBAHKAN INI: Baca parameter profil & ?done=... jika kembali dari sub-halaman
+            // Baca parameter profil & ?done=... jika kembali dari sub-halaman
             const params = new URLSearchParams(window.location.search);
             const incomingName = params.get("name");
             const incomingGrade = params.get("grade");
             const incomingAvatar = params.get("avatar");
             const incomingDone = params.get("done");
             let hasUrlUpdate = false;
+            let newlyCompleted = false;
 
             if (incomingName || incomingGrade || incomingAvatar) {
-                if (incomingName) playerProfile.name = incomingName.trim().slice(0, 28);
-                if (incomingGrade) playerProfile.grade = incomingGrade;
+                if (incomingName && incomingName.trim()) playerProfile.name = incomingName.trim().slice(0, 28);
+                if (incomingGrade && incomingGrade.trim()) playerProfile.grade = incomingGrade.trim();
                 if (incomingAvatar && AVATARS.some(a => a.id === incomingAvatar)) {
                     playerProfile.avatarId = incomingAvatar;
                 }
@@ -694,6 +680,9 @@
             }
 
             if (incomingDone && LEVELS_DATA.some(l => l.id === incomingDone)) {
+                if (!completedLevels[incomingDone]) {
+                    newlyCompleted = true;
+                }
                 completedLevels[incomingDone] = true;
                 persistCompleted();
                 hasUrlUpdate = true;
@@ -704,24 +693,32 @@
                     window.history.replaceState({}, document.title, window.location.pathname);
                 } catch (e) {}
             }
-        }
 
-	function buildLevelUrlWithProfile(baseUrl) {
-            if (!playerProfile.name) return baseUrl;
-            try {
-                const urlObj = new URL(baseUrl);
-                urlObj.searchParams.set("name", playerProfile.name);
-                if (playerProfile.grade) urlObj.searchParams.set("grade", playerProfile.grade);
-                if (playerProfile.avatarId) urlObj.searchParams.set("avatar", playerProfile.avatarId);
-                return urlObj.toString();
-            } catch (e) {
-                return baseUrl;
+            if (newlyCompleted) {
+                setTimeout(() => {
+                    sfx("star");
+                    triggerConfetti();
+                }, 250);
             }
         }
-	function openLevelPage(event, url) {
-            sfx('pop');
-	    if (event) event.preventDefault();
-	    window.location.href = url; // Navigasi di tab yang sama
+
+        function buildLevelUrlWithProfile(basePath) {
+            const urlObj = new URL(basePath, window.location.href);
+            if (playerProfile.name) urlObj.searchParams.set("name", playerProfile.name);
+            if (playerProfile.grade) urlObj.searchParams.set("grade", playerProfile.grade);
+            if (playerProfile.avatarId) urlObj.searchParams.set("avatar", playerProfile.avatarId);
+            return urlObj.toString();
+        }
+
+        function openLevelPage(event, basePath) {
+            sfx("pop");
+            if (event) event.preventDefault();
+
+            // Pastikan profil terbaru tersimpan sebelum pindah halaman
+            persistProfile();
+
+            // Pindah langsung di tab yang sama (1 tab) dengan membawa parameter URL
+            window.location.href = buildLevelUrlWithProfile(basePath);
         }
 
         /**
@@ -793,7 +790,7 @@
             filtered.forEach(lvl => {
                 const st = styles[lvl.accent];
                 const isDone = !!completedLevels[lvl.id];
-		const levelHref = buildLevelUrlWithProfile(lvl.url);
+                const levelHref = buildLevelUrlWithProfile(lvl.url);
 
                 const card = document.createElement("div");
                 card.className = `level-card bg-white rounded-3xl border-2 ${isDone ? "border-amber-300 ring-2 ring-amber-100" : st.border} p-5 shadow-xs flex flex-col justify-between`;
@@ -823,9 +820,9 @@
                     </div>
 
                     <div class="space-y-2">
-                        <a href="${levelHref}" target="_top" rel="noopener noreferrer" onclick="openLevelPage(event, '${levelHref}')" class="btn-3d w-full py-3 px-4 rounded-2xl ${st.btn} text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer no-underline">
+                        <a href="${levelHref}" onclick="openLevelPage(event, '${lvl.url}')" class="btn-3d w-full py-3 px-4 rounded-2xl ${st.btn} text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer no-underline">
                             <span>Mainkan Level</span>
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </a>
                         <button onclick="toggleLevelCompleted('${lvl.id}')" class="w-full py-1.5 rounded-xl text-[11px] font-extrabold text-slate-500 hover:text-indigo-800 hover:bg-slate-50 transition-colors cursor-pointer">
                             ${isDone ? "Batalkan Tanda Selesai" : "✓ Tandai Level Selesai"}
@@ -845,7 +842,6 @@
             updateProfileUI();
             renderLevelsGrid();
 
-            // Jika pemain baru pertama kali membuka portal (belum isi nama), tampilkan modal profil
             if (!playerProfile.name) {
                 openProfileModal(false);
             }
