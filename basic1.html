@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Math Basic 1: Petualangan Matematika</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #f3e8ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Tombol 3D Tactile ramah anak */
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) !important;
+        }
+
+        /* Animasi Pop & Bounce */
+        @keyframes popIn {
+            0% { transform: scale(0.55); opacity: 0; }
+            75% { transform: scale(1.07); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+
+        /* Animasi objek diambil/dicoret pada Pengurangan */
+        .crossed-out {
+            position: relative;
+            opacity: 0.42;
+            transform: scale(0.92);
+            transition: all 0.22s ease;
+        }
+        .crossed-out::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -4px;
+            right: -4px;
+            height: 5px;
+            background-color: #ef4444;
+            border-radius: 999px;
+            transform: rotate(-28deg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+        }
+
+        /* Kanvas Konfeti Perayaan */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .module-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200">
+
+    <!-- Kanvas Konfeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Kontainer Utama -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- HEADER UTAMA -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border-2 border-sky-100 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showAdventureMap()">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-200 shrink-0">
+                    <!-- Ikon SVG Blok CPA -->
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="3" y="3" width="8" height="8" rx="2" fill="rgba(255,255,255,0.35)"/>
+                        <rect x="13" y="3" width="8" height="8" rx="2" fill="rgba(255,255,255,0.2)"/>
+                        <rect x="3" y="13" width="8" height="8" rx="2" fill="rgba(255,255,255,0.2)"/>
+                        <circle cx="17" cy="17" r="4" fill="rgba(255,255,255,0.45)"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">Singapore Math</h1>
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">Basic 1 • Kelas 1 SD</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 font-semibold">Metode Concrete • Pictorial • Abstract (10 Soal Dinamis / Modul)</p>
+                </div>
+            </div>
+
+            <!-- Profil Siswa dari URL, Tombol Home Portal, Bintang Total & Audio -->
+            <div class="flex items-center gap-2.5 ml-auto flex-wrap">
+                <!-- Lencana Profil Siswa -->
+                <div id="student-profile-pill" class="hidden sm:flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-2xl border border-indigo-200">
+                    <div id="student-avatar-slot" class="w-7 h-7 rounded-xl bg-white flex items-center justify-center border border-indigo-200"></div>
+                    <div class="leading-tight">
+                        <div id="student-name-display" class="text-xs font-extrabold text-indigo-900">Siswa</div>
+                        <div id="student-grade-display" class="text-[10px] font-bold text-indigo-600">Kelas 1 SD</div>
+                    </div>
+                </div>
+
+                <!-- Tombol Kembali ke Portal Utama (Membawa name, grade, avatar, done=basic1 & Auto-Close Tab) -->
+                <a id="portal-home-btn" href="https://sites.google.com/view/belajarsingaporemath/full-page-embed" target="_blank" onclick="returnToPortalHome(event)" class="btn-3d px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-[0_2px_0_#3730a3] flex items-center gap-1.5 cursor-pointer no-underline" title="Kembali ke Portal Utama & Simpan Status Selesai">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Home Portal</span>
+                </a>
+
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="Suara Efek" class="btn-3d w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center border border-slate-300 shadow-[0_2px_0_#cbd5e1] cursor-pointer">
+                    <span id="sound-icon-container"></span>
+                </button>
+
+                <button id="back-to-map-btn" onclick="showAdventureMap()" class="hidden btn-3d px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 shadow-[0_2px_0_#cbd5e1] flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Peta Modul</span>
+                </button>
+
+                <div class="flex items-center gap-2 bg-amber-50 px-4 py-2 rounded-2xl border-2 border-amber-200">
+                    <svg class="w-6 h-6 text-amber-400 fill-amber-400 shrink-0" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 leading-none">Total Bintang</div>
+                        <div class="font-display font-extrabold text-lg sm:text-xl text-amber-600 leading-tight">
+                            <span id="total-stars-count">0</span> / 24
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             TAMPILAN 1: PETA BELAJAR 8 MODUL
+             ========================================================= -->
+        <section id="adventure-map-view" class="space-y-6">
+            <div class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 rounded-3xl p-5 sm:p-7 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-2">
+                        Kurikulum Singapore Math Basic 1
+                    </span>
+                    <h2 id="welcome-banner-heading" class="text-2xl sm:text-3xl font-extrabold mb-2">Pilih Modul Petualanganmu!</h2>
+                    <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+                        Setiap modul menghadirkan <strong>10 soal baru yang diacak otomatis</strong> setiap kali dimulai. Kuasai konsep benda nyata, gambar visual, dan simbol angka!
+                    </p>
+                </div>
+                <!-- Dekorasi Geometri SVG Latar -->
+                <svg class="hidden sm:block w-48 h-32 absolute right-6 bottom-2 opacity-20 pointer-events-none" viewBox="0 0 200 120">
+                    <circle cx="40" cy="60" r="28" fill="none" stroke="white" stroke-width="6"/>
+                    <rect x="85" y="32" width="52" height="52" rx="6" fill="none" stroke="white" stroke-width="6"/>
+                    <polygon points="175,30 150,84 200,84" fill="none" stroke="white" stroke-width="6"/>
+                </svg>
+            </div>
+
+            <!-- Grid 8 Modul -->
+            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Dirender melalui JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAMPILAN 2: ARENA PERMAINAN INTERAKTIF (10 SOAL PER MODUL)
+             ========================================================= -->
+        <section id="game-play-view" class="hidden space-y-5">
+
+            <!-- Bar Navigasi Modul, Progress Bar 1-10, Skor Sesi, & Tombol Acak Soal Baru -->
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200/80 p-4 sm:px-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="active-module-icon" class="w-11 h-11 rounded-2xl bg-sky-100 flex items-center justify-center shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="active-module-num" class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Modul 1</span>
+                                <span class="text-slate-300">•</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Pendekatan CPA</span>
+                            </div>
+                            <h2 id="active-module-title" class="text-lg sm:text-xl font-extrabold text-slate-800">Bilangan Lingkup 10</h2>
+                        </div>
+                    </div>
+
+                    <!-- Skor Sesi & Tombol Acak Soal Baru -->
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <div class="flex items-center gap-1.5 bg-emerald-50 px-3.5 py-2 rounded-2xl border border-emerald-200">
+                            <span class="text-xs font-bold text-emerald-800">Benar:</span>
+                            <span id="session-score-text" class="font-display font-extrabold text-base text-emerald-700">0 / 10</span>
+                        </div>
+
+                        <button onclick="regenerateSessionQuestions()" class="btn-3d px-3.5 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm border border-amber-300 shadow-[0_2px_0_#f59e0b] flex items-center gap-1.5 cursor-pointer" title="Buat 10 soal baru dari awal">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4v5h5M20 20v-5h-5M5 9a7 7 0 0112-3l3 3M19 15a7 7 0 01-12 3l-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span>Acak Soal Baru</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indikator Progress Bar & Nomor Soal 1..10 -->
+                <div class="pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+                        <span id="question-progress-label">Soal 1 / 10</span>
+                        <span id="question-percent-label" class="text-sky-600">10%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 mb-2">
+                        <div id="question-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                    <div id="question-step-dots" class="grid grid-cols-10 gap-1.5">
+                        <!-- 10 indikator step -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Pertanyaan & Tombol Bantuan (Hint Bertahap) -->
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200/80 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600">
+                            <span id="question-cpa-badge" class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800">Concrete • Pictorial • Abstract</span>
+                        </div>
+                        <h3 id="question-prompt" class="text-lg sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                            <!-- Pertanyaan -->
+                        </h3>
+                        <p id="question-subprompt" class="text-sm text-slate-500 font-semibold">
+                            <!-- Sub-instruksi -->
+                        </p>
+                    </div>
+
+                    <!-- Tombol Bantuan Bertahap -->
+                    <button id="hint-button" onclick="revealNextHint()" class="btn-3d shrink-0 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-sm shadow-[0_3px_0_#d97706] border border-amber-500/40 cursor-pointer">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.75V17h8v-2.25A7 7 0 0012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span id="hint-button-label">Bantuan (0/3)</span>
+                    </button>
+                </div>
+
+                <!-- Area Hint Bertahap -->
+                <div id="hints-box" class="hidden mt-4 pt-3 border-t-2 border-dashed border-amber-200 space-y-2">
+                    <!-- Isi hint muncul bertahap -->
+                </div>
+            </div>
+
+            <!-- KANVAS INTERAKTIF CPA -->
+            <div id="interactive-stage" class="bg-white rounded-3xl shadow-sm border-2 border-sky-200/90 p-5 sm:p-7">
+                <!-- Dirender secara dinamis -->
+            </div>
+
+            <!-- KOTAK UMPAN BALIK PEDAGOGIS & TOMBOL LANJUT -->
+            <div id="feedback-panel" class="hidden rounded-3xl p-5 border-2 transition-all">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"></div>
+                        <div>
+                            <h4 id="feedback-title" class="font-extrabold text-base sm:text-lg">Hebat Sekali!</h4>
+                            <p id="feedback-message" class="text-sm font-medium leading-relaxed mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button id="next-question-btn" onclick="handleNextStep()" class="hidden btn-3d shrink-0 w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base shadow-[0_4px_0_#047857] flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="next-btn-label">Soal Berikutnya</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             TAMPILAN 3: RINGKASAN AKHIR SESI (SETELAH 10 SOAL)
+             ========================================================= -->
+        <section id="module-complete-view" class="hidden bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-7 sm:p-10 text-center max-w-xl mx-auto">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center shadow-lg shadow-amber-200">
+                <svg class="w-11 h-11 text-amber-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+                10 Soal Selesai!
+            </span>
+            <h2 id="complete-module-title" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">Bilangan Lingkup 10</h2>
+            <p id="complete-review-text" class="text-slate-600 text-sm sm:text-base font-medium mb-6">
+                Luar biasa! Kamu telah menyelesaikan semua tantangan dengan sangat baik.
+            </p>
+
+            <!-- Perolehan Bintang & Skor Sesi -->
+            <div class="bg-amber-50 border-2 border-amber-200 px-6 py-4 rounded-2xl mb-7 space-y-2">
+                <div id="complete-stars-display" class="flex items-center justify-center gap-2">
+                    <!-- 3 Bintang SVG -->
+                </div>
+                <div class="font-display font-extrabold text-xl text-amber-900">
+                    Skor Benar: <span id="complete-score-value">10 / 10</span>
+                </div>
+                <div id="complete-star-tier" class="text-xs font-bold text-amber-700"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
+                <button onclick="regenerateSessionQuestions()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#047857] cursor-pointer">
+                    Main Lagi (10 Soal Baru)
+                </button>
+                <button onclick="showAdventureMap()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#0369a1] cursor-pointer">
+                    Pilih Modul Lain
+                </button>
+                <a id="complete-portal-btn" href="https://sites.google.com/view/belajarsingaporemath/full-page-embed" target="_blank" onclick="returnToPortalHome(event)" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#3730a3] cursor-pointer no-underline">
+                    Selesai & Ke Portal
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * INTEGRASI PORTAL UTAMA (BACA PARAMETER URL & NAVIGASI KEMBALI + AUTO-CLOSE)
+         * ============================================================================
+         */
+        const PORTAL_HOME_URL = "https://sites.google.com/view/belajarsingaporemath/full-page-embed";
+        const CURRENT_LEVEL_ID = "basic1";
+        const PROFILE_STORAGE_KEY = "sm_portal_profile_v1";
+
+        const AVATAR_SVGS = {
+            owl: `<svg class="w-5 h-5" viewBox="0 0 48 48"><rect x="12" y="10" width="24" height="28" rx="12" fill="#6366f1"/><circle cx="19" cy="21" r="4.5" fill="#fff"/><circle cx="29" cy="21" r="4.5" fill="#fff"/><circle cx="19" cy="21" r="2" fill="#0f172a"/><circle cx="29" cy="21" r="2" fill="#0f172a"/><polygon points="22,25 26,25 24,29" fill="#facc15"/></svg>`,
+            fox: `<svg class="w-5 h-5" viewBox="0 0 48 48"><polygon points="10,10 18,22 10,26" fill="#ea580c"/><polygon points="38,10 30,22 38,26" fill="#ea580c"/><polygon points="24,40 10,22 38,22" fill="#f97316"/><circle cx="19" cy="27" r="2" fill="#0f172a"/><circle cx="29" cy="27" r="2" fill="#0f172a"/></svg>`,
+            rabbit: `<svg class="w-5 h-5" viewBox="0 0 48 48"><rect x="16" y="4" width="5" height="16" rx="2.5" fill="#e2e8f0"/><rect x="27" y="4" width="5" height="16" rx="2.5" fill="#e2e8f0"/><circle cx="24" cy="29" r="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="20" cy="27" r="1.8" fill="#0f172a"/><circle cx="28" cy="27" r="1.8" fill="#0f172a"/></svg>`,
+            bear: `<svg class="w-5 h-5" viewBox="0 0 48 48"><circle cx="13" cy="15" r="5" fill="#92400e"/><circle cx="35" cy="15" r="5" fill="#92400e"/><circle cx="24" cy="27" r="13" fill="#b45309"/><circle cx="19" cy="24" r="1.8" fill="#0f172a"/><circle cx="29" cy="24" r="1.8" fill="#0f172a"/></svg>`,
+            frog: `<svg class="w-5 h-5" viewBox="0 0 48 48"><circle cx="16" cy="16" r="5" fill="#22c55e"/><circle cx="32" cy="16" r="5" fill="#22c55e"/><ellipse cx="24" cy="28" rx="15" ry="11" fill="#4ade80"/><circle cx="16" cy="16" r="2" fill="#0f172a"/><circle cx="32" cy="16" r="2" fill="#0f172a"/></svg>`,
+            robot: `<svg class="w-5 h-5" viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="22" rx="6" fill="#0284c7"/><circle cx="19" cy="24" r="3" fill="#fef08a"/><circle cx="29" cy="24" r="3" fill="#fef08a"/><line x1="24" y1="8" x2="24" y2="14" stroke="#0284c7" stroke-width="3"/><circle cx="24" cy="7" r="3" fill="#f43f5e"/></svg>`
+        };
+
+        let studentProfile = {
+            name: "",
+            grade: "Kelas 1 SD",
+            avatar: "owl"
+        };
+
+        function initStudentProfileFromUrl() {
+            // 1. Muat cadangan dari localStorage terlebih dahulu
+            try {
+                const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        studentProfile = { ...studentProfile, ...parsed };
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Prioritaskan parameter dari URL (window.location.search & document.referrer)
+            const readParams = (searchStr) => {
+                if (!searchStr) return;
+                try {
+                    const params = new URLSearchParams(searchStr);
+                    const pName = params.get("name");
+                    const pGrade = params.get("grade");
+                    const pAvatar = params.get("avatar");
+                    if (pName && pName.trim()) studentProfile.name = pName.trim();
+                    if (pGrade && pGrade.trim()) studentProfile.grade = pGrade.trim();
+                    if (pAvatar && pAvatar.trim()) studentProfile.avatar = pAvatar.trim();
+                } catch (e) {}
+            };
+
+            readParams(window.location.search);
+            if (!studentProfile.name && document.referrer) {
+                try {
+                    readParams(new URL(document.referrer).search);
+                } catch (e) {}
+            }
+
+            // Simpan kembali agar sinkron
+            try {
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(studentProfile));
+            } catch (e) {}
+
+            // Tampilkan di UI jika nama tersedia
+            if (studentProfile.name) {
+                const pill = document.getElementById("student-profile-pill");
+                if (pill) {
+                    pill.classList.remove("hidden");
+                    pill.classList.add("flex");
+                }
+                document.getElementById("student-name-display").textContent = studentProfile.name;
+                document.getElementById("student-grade-display").textContent = studentProfile.grade || "Kelas 1 SD";
+                document.getElementById("student-avatar-slot").innerHTML = AVATAR_SVGS[studentProfile.avatar] || AVATAR_SVGS.owl;
+                document.getElementById("welcome-banner-heading").textContent = `Halo ${studentProfile.name}, Pilih Modul Petualanganmu!`;
+            }
+
+            // Perbarui atribut href pada tombol kembali ke Portal
+            const portalUrl = buildPortalReturnUrl();
+            const homeBtn = document.getElementById("portal-home-btn");
+            const completeBtn = document.getElementById("complete-portal-btn");
+            if (homeBtn) homeBtn.href = portalUrl;
+            if (completeBtn) completeBtn.href = portalUrl;
+        }
+
+        function buildPortalReturnUrl() {
+            const url = new URL(PORTAL_HOME_URL);
+            if (studentProfile.name) url.searchParams.set("name", studentProfile.name);
+            if (studentProfile.grade) url.searchParams.set("grade", studentProfile.grade);
+            if (studentProfile.avatar) url.searchParams.set("avatar", studentProfile.avatar);
+            url.searchParams.set("done", CURRENT_LEVEL_ID);
+            return url.toString();
+        }
+
+        function returnToPortalHome(event) {
+            playSound("click");
+            if (event) event.preventDefault();
+
+            const targetUrl = buildPortalReturnUrl();
+
+            // Buka Portal Utama di tab baru dengan membawa name, grade, avatar, dan done=basic1
+            // Catatan: Tanpa 'noopener' agar browser tetap mengizinkan tab sub-halaman ini menutup dirinya sendiri
+            window.open(targetUrl, "_blank");
+
+            // Otomatis tutup tab sub-halaman ini setelah jeda singkat (tanpa mengubah iframe lama sehingga tidak ada pesan error)
+            setTimeout(() => {
+                try {
+                    window.top.close();
+                } catch (e) {}
+                try {
+                    window.close();
+                } catch (e) {}
+            }, 300);
+        }
+
+        /**
+         * ============================================================================
+         * KOLEKSI ILUSTRASI SVG BERSIH (TANPA EMOJI SEBAGAI ILUSTRASI UTAMA)
+         * ============================================================================
+         */
+        const SVG_ASSETS = {
+            // Ikon UI
+            soundOn: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round"/></svg>`,
+            soundOff: `<svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+            checkCircle: `<svg class="w-6 h-6 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            infoCircle: `<svg class="w-6 h-6 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+
+            // Benda Konkret (Concrete Objects) untuk Modul 1 & 4
+            apple: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><path d="M24 14c-6-4-15 0-15 11 0 10 7 17 15 17s15-7 15-17c0-11-9-15-15-11z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><path d="M24 14c0-5 3-8 6-9" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><ellipse cx="29" cy="9" rx="5" ry="2.5" transform="rotate(-25 29 9)" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/></svg>`,
+            orange: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/><circle cx="20" cy="22" r="1.5" fill="#fed7aa"/><circle cx="27" cy="24" r="1.5" fill="#fed7aa"/><path d="M24 11V7" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><ellipse cx="28" cy="8" rx="5" ry="2.5" transform="rotate(-20 28 8)" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/></svg>`,
+            starItem: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><polygon points="24,6 29.5,17.5 42,19 33,27.8 35.2,40 24,34 12.8,40 15,27.8 6,19 18.5,17.5" fill="#facc15" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+            fish: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><path d="M35 24c-5-8-16-10-24-4l-6-5v18l6-5c8 6 19 4 24-4z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="22" r="2" fill="#0f172a"/><path d="M21 18c2 4 2 8 0 12" fill="none" stroke="#0284c7" stroke-width="2"/></svg>`,
+            car: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><path d="M10 26l4-10h20l4 10h4v9H6v-9h4z" fill="#a855f7" stroke="#581c87" stroke-width="2.5" stroke-linejoin="round"/><rect x="15" y="18" width="18" height="7" rx="2" fill="#e9d5ff"/><circle cx="15" cy="35" r="4.5" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="33" cy="35" r="4.5" fill="#334155" stroke="#0f172a" stroke-width="2"/></svg>`,
+            leaf: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><path d="M10 36C10 18 24 10 38 10c0 14-8 28-26 28l-2-2z" fill="#22c55e" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 38L32 16" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+            cookie: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><circle cx="19" cy="19" r="2.2" fill="#451a03"/><circle cx="29" cy="21" r="2" fill="#451a03"/><circle cx="22" cy="29" r="2.3" fill="#451a03"/><circle cx="30" cy="30" r="1.8" fill="#451a03"/></svg>`,
+            balloon: `<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 48 48"><ellipse cx="24" cy="20" rx="12" ry="15" fill="#ec4899" stroke="#9d174d" stroke-width="2.5"/><polygon points="24,35 21,39 27,39" fill="#9d174d"/><path d="M24 39c0 3-2 4-2 6" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"/></svg>`,
+
+            // Karakter & Kendaraan Ordinal (Modul 5) - 10 karakter SVG berbeda
+            ordinalChars: [
+                { name: "Kelinci", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><rect x="16" y="4" width="5" height="16" rx="2.5" fill="#f8fafc" stroke="#475569" stroke-width="2"/><rect x="27" y="4" width="5" height="16" rx="2.5" fill="#f8fafc" stroke="#475569" stroke-width="2"/><circle cx="24" cy="29" r="12" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/><circle cx="20" cy="27" r="1.8" fill="#0f172a"/><circle cx="28" cy="27" r="1.8" fill="#0f172a"/><circle cx="24" cy="31" r="2" fill="#f43f5e"/></svg>` },
+                { name: "Kura-kura", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><path d="M10 30a14 14 0 0128 0H10z" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><circle cx="40" cy="28" r="4.5" fill="#4ade80" stroke="#14532d" stroke-width="2"/><rect x="13" y="30" width="5" height="6" rx="2" fill="#4ade80" stroke="#14532d" stroke-width="2"/><rect x="30" y="30" width="5" height="6" rx="2" fill="#4ade80" stroke="#14532d" stroke-width="2"/></svg>` },
+                { name: "Rubah", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><polygon points="10,10 18,22 10,26" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/><polygon points="38,10 30,22 38,26" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/><polygon points="24,40 10,22 38,22" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/><circle cx="19" cy="27" r="1.8" fill="#0f172a"/><circle cx="29" cy="27" r="1.8" fill="#0f172a"/><circle cx="24" cy="37" r="2.2" fill="#0f172a"/></svg>` },
+                { name: "Beruang", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><circle cx="13" cy="15" r="5" fill="#92400e" stroke="#451a03" stroke-width="2"/><circle cx="35" cy="15" r="5" fill="#92400e" stroke="#451a03" stroke-width="2"/><circle cx="24" cy="27" r="13" fill="#b45309" stroke="#451a03" stroke-width="2.5"/><ellipse cx="24" cy="31" rx="5" ry="4" fill="#fde68a"/><circle cx="19" cy="24" r="1.8" fill="#0f172a"/><circle cx="29" cy="24" r="1.8" fill="#0f172a"/></svg>` },
+                { name: "Katak", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><circle cx="16" cy="16" r="5" fill="#22c55e" stroke="#14532d" stroke-width="2"/><circle cx="32" cy="16" r="5" fill="#22c55e" stroke="#14532d" stroke-width="2"/><ellipse cx="24" cy="28" rx="15" ry="11" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/><circle cx="16" cy="16" r="2" fill="#0f172a"/><circle cx="32" cy="16" r="2" fill="#0f172a"/><path d="M18 31q6 4 12 0" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/></svg>` },
+                { name: "Bebek", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><circle cx="24" cy="24" r="13" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/><polygon points="24,25 35,28 24,31" fill="#f97316" stroke="#9a3412" stroke-width="1.8"/><circle cx="21" cy="20" r="2" fill="#0f172a"/></svg>` },
+                { name: "Kucing", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><polygon points="11,10 13,24 21,18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><polygon points="37,10 35,24 27,18" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><circle cx="24" cy="28" r="12" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/><circle cx="19" cy="26" r="1.8" fill="#0f172a"/><circle cx="29" cy="26" r="1.8" fill="#0f172a"/><polygon points="22,30 26,30 24,32" fill="#f43f5e"/></svg>` },
+                { name: "Burung Hantu", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><rect x="12" y="10" width="24" height="28" rx="12" fill="#6366f1" stroke="#312e81" stroke-width="2.5"/><circle cx="19" cy="21" r="4.5" fill="#ffffff"/><circle cx="29" cy="21" r="4.5" fill="#ffffff"/><circle cx="19" cy="21" r="2" fill="#0f172a"/><circle cx="29" cy="21" r="2" fill="#0f172a"/><polygon points="22,25 26,25 24,29" fill="#facc15"/></svg>` },
+                { name: "Paus", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><path d="M8 28c0-9 8-14 18-14 8 0 14 5 14 14H8z" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/><path d="M8 28l-4-6v10l4-4z" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/><circle cx="32" cy="22" r="2" fill="#ffffff"/></svg>` },
+                { name: "Lebah", svg: `<svg class="w-11 h-11" viewBox="0 0 48 48"><ellipse cx="24" cy="27" rx="13" ry="10" fill="#facc15" stroke="#713f12" stroke-width="2.5"/><line x1="19" y1="18" x2="19" y2="36" stroke="#1e293b" stroke-width="3"/><line x1="27" y1="18" x2="27" y2="36" stroke="#1e293b" stroke-width="3"/><ellipse cx="20" cy="14" rx="5" ry="3.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/><ellipse cx="28" cy="14" rx="5" ry="3.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/></svg>` }
+            ],
+
+            // Ikon Modul 1..8 untuk Peta Petualangan
+            moduleIcons: {
+                1: `<svg class="w-8 h-8 text-rose-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="26" height="16" rx="3"/><line x1="3" y1="16" x2="29" y2="16"/><line x1="8.2" y1="8" x2="8.2" y2="24"/><line x1="13.4" y1="8" x2="13.4" y2="24"/><line x1="18.6" y1="8" x2="18.6" y2="24"/><line x1="23.8" y1="8" x2="23.8" y2="24"/><circle cx="5.6" cy="12" r="1.6" fill="currentColor"/><circle cx="10.8" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg>`,
+                2: `<svg class="w-8 h-8 text-amber-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="7" r="4"/><circle cx="8" cy="24" r="4"/><circle cx="24" cy="24" r="4"/><line x1="14" y1="10.5" x2="9.8" y2="20.5"/><line x1="18" y1="10.5" x2="22.2" y2="20.5"/></svg>`,
+                3: `<svg class="w-8 h-8 text-emerald-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="16" y1="7" x2="16" y2="25" stroke-linecap="round"/><line x1="7" y1="16" x2="25" y2="16" stroke-linecap="round"/></svg>`,
+                4: `<svg class="w-8 h-8 text-sky-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="7" y1="16" x2="25" y2="16" stroke-linecap="round"/></svg>`,
+                5: `<svg class="w-8 h-8 text-purple-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 26V6h14l-3 5 3 5H7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                6: `<svg class="w-8 h-8 text-indigo-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="6" width="10" height="20" rx="2"/><rect x="18" y="14" width="10" height="12" rx="2"/><line x1="4" y1="11" x2="14" y2="11"/><line x1="4" y1="16" x2="14" y2="16"/><line x1="4" y1="21" x2="14" y2="21"/></svg>`,
+                7: `<svg class="w-8 h-8 text-pink-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="16,4 6,20 26,20"/><circle cx="10" cy="25" r="3.5"/><rect x="19" y="21.5" width="7" height="7" rx="1"/></svg>`,
+                8: `<svg class="w-8 h-8 text-teal-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="24" height="10" rx="2"/><line x1="9" y1="11" x2="9" y2="16"/><line x1="14" y1="11" x2="14" y2="18"/><line x1="19" y1="11" x2="19" y2="16"/><line x1="24" y1="11" x2="24" y2="18"/></svg>`
+            },
+
+            // Klip Kertas SVG untuk Modul Panjang
+            paperclip: `<svg class="w-7 h-5" viewBox="0 0 36 20" fill="none" stroke="#0f766e" stroke-width="2.4"><path d="M10 14h17a5 5 0 000-10H8a7 7 0 000 14h18" stroke-linecap="round"/></svg>`
+        };
+
+        /**
+         * ============================================================================
+         * METADATA 8 MODUL KURIKULUM SINGAPORE MATH BASIC 1
+         * ============================================================================
+         */
+        const MODULES_META = [
+            {
+                id: 1,
+                title: "Bilangan Lingkup 10",
+                enTitle: "Numbers to 10",
+                color: "rose",
+                description: "Menghitung benda konkret, mengisi Bingkai Sepuluh (Ten-Frame), membandingkan jumlah, & urutan 1–10."
+            },
+            {
+                id: 2,
+                title: "Ikatan Bilangan",
+                enTitle: "Number Bonds",
+                color: "amber",
+                description: "Menemukan hubungan Keseluruhan (Whole) dan Bagian (Part – Part) dengan Balok Hubung."
+            },
+            {
+                id: 3,
+                title: "Penjumlahan Lingkup 10",
+                enTitle: "Addition within 10",
+                color: "emerald",
+                description: "Menggabungkan dua kelompok di Bingkai Sepuluh, melengkapi persamaan a + b = c & bagian yang hilang."
+            },
+            {
+                id: 4,
+                title: "Pengurangan Lingkup 10",
+                enTitle: "Subtraction within 10",
+                color: "sky",
+                description: "Konsep mengambil keluar (Take Away) dengan mencoret benda konkret dan menghitung selisih pada Ten-Frame."
+            },
+            {
+                id: 5,
+                title: "Bilangan Ordinal",
+                enTitle: "Ordinal Numbers",
+                color: "purple",
+                description: "Menentukan posisi urutan ke-1 hingga ke-10 berdasarkan arah Dari Kiri atau Dari Kanan."
+            },
+            {
+                id: 6,
+                title: "Bilangan Lingkup 20",
+                enTitle: "Numbers to 20",
+                color: "indigo",
+                description: "Nilai tempat 1 Puluhan dan Satuan menggunakan Dua Bingkai Sepuluh (Double Ten-Frame)."
+            },
+            {
+                id: 7,
+                title: "Bentuk Bangun Datar",
+                enTitle: "Shapes",
+                color: "pink",
+                description: "Mengenali segitiga, persegi, lingkaran, persegi panjang dari gambar komposit & teka-teki sifat bangun."
+            },
+            {
+                id: 8,
+                title: "Panjang Benda",
+                enTitle: "Length",
+                color: "teal",
+                description: "Membandingkan panjang dari Garis Start dan mengukur panjang benda dengan satuan klip kertas."
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * PROCEDURAL QUESTION GENERATOR ENGINE (10 SOAL UNIK PER MODUL)
+         * ============================================================================
+         */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateModuleQuestions(moduleId) {
+            const questions = [];
+            let lastSignature = "";
+
+            for (let i = 0; i < 10; i++) {
+                let q = null;
+                let attempts = 0;
+                while (attempts < 25) {
+                    q = createSingleProceduralQuestion(moduleId, i);
+                    if (q.signature !== lastSignature) {
+                        break;
+                    }
+                    attempts++;
+                }
+                lastSignature = q.signature;
+                questions.push(q);
+            }
+            return questions;
+        }
+
+        function createSingleProceduralQuestion(moduleId, stepIndex) {
+            switch (moduleId) {
+                case 1: return genMod1Question(stepIndex);
+                case 2: return genMod2Question(stepIndex);
+                case 3: return genMod3Question(stepIndex);
+                case 4: return genMod4Question(stepIndex);
+                case 5: return genMod5Question(stepIndex);
+                case 6: return genMod6Question(stepIndex);
+                case 7: return genMod7Question(stepIndex);
+                case 8: return genMod8Question(stepIndex);
+            }
+        }
+
+        // --- GENERATOR MODUL 1: BILANGAN LINGKUP 10 ---
+        function genMod1Question(step) {
+            const concreteCatalog = [
+                { key: "apple", name: "apel" },
+                { key: "orange", name: "jeruk" },
+                { key: "starItem", name: "bintang" },
+                { key: "fish", name: "ikan" },
+                { key: "car", name: "mobil mainan" },
+                { key: "leaf", name: "daun" }
+            ];
+            const subtype = step < 5 ? "ten_frame_count" : (step < 8 ? "compare_groups" : "sequence_10");
+
+            if (subtype === "ten_frame_count") {
+                const item = pickRandom(concreteCatalog);
+                const count = step < 2 ? randInt(2, 6) : randInt(5, 10);
+                return {
+                    type: "m1_ten_frame",
+                    signature: `m1_tf_${item.key}_${count}`,
+                    cpaLabel: "Concrete → Pictorial → Abstract",
+                    prompt: `Hitung ada berapa ${item.name} di wadah, lalu isi Bingkai Sepuluh sesuai jumlahnya!`,
+                    subprompt: "Ketuk kotak Bingkai Sepuluh untuk menaruh keping, lalu pilih simbol angka yang tepat.",
+                    itemKey: item.key,
+                    itemName: item.name,
+                    targetCount: count,
+                    hints: [
+                        `Hitung ${item.name} satu per satu dengan teliti dari kiri ke kanan.`,
+                        `Baris atas Bingkai Sepuluh menampung 5 keping. Kamu perlu menaruh total ${count} keping.`,
+                        `Isi ${count} kotak pada Bingkai Sepuluh dan klik tombol angka ${count}.`
+                    ],
+                    explanation: `Terdapat ${count} ${item.name}. Pada Bingkai Sepuluh, ${count} keping mewakili bilangan ${count}.`
+                };
+            } else if (subtype === "compare_groups") {
+                const itemA = concreteCatalog[randInt(0, 2)];
+                const itemB = concreteCatalog[randInt(3, 5)];
+                const countA = randInt(3, 9);
+                let countB = randInt(3, 9);
+                const askMode = pickRandom(["more", "fewer", "equal"]);
+                if (askMode === "equal") {
+                    countB = countA;
+                } else if (countA === countB) {
+                    countB = countA === 9 ? 7 : countA + 1;
+                }
+
+                let correctChoice = "Sama banyak";
+                if (countA > countB) correctChoice = `${itemA.name} lebih banyak`;
+                if (countB > countA) correctChoice = `${itemB.name} lebih banyak`;
+
+                const options = [
+                    `${itemA.name} lebih banyak`,
+                    `${itemB.name} lebih banyak`,
+                    "Sama banyak"
+                ];
+
+                return {
+                    type: "m1_compare",
+                    signature: `m1_cmp_${countA}_${countB}`,
+                    cpaLabel: "Concrete → Pictorial (Perbandingan)",
+                    prompt: `Bandingkan kelompok ${itemA.name} (${countA}) dan kelompok ${itemB.name} (${countB})! Manakah pernyataan yang benar?`,
+                    subprompt: "Pasangkan satu-satu secara visual untuk membandingkan kedua kelompok.",
+                    itemA, itemB, countA, countB,
+                    options,
+                    correctAnswer: correctChoice,
+                    hints: [
+                        `Hitung masing-masing kelompok: ada ${countA} ${itemA.name} dan ${countB} ${itemB.name}.`,
+                        `Bandingkan bilangan ${countA} dan ${countB}. Bilangan yang lebih besar menunjukkan kelompok yang lebih banyak.`,
+                        `Jawaban yang tepat adalah "${correctChoice}".`
+                    ],
+                    explanation: `Ada ${countA} ${itemA.name} dan ${countB} ${itemB.name}, sehingga ${correctChoice.toLowerCase()}.`
+                };
+            } else {
+                const isAscending = Math.random() > 0.4;
+                const start = isAscending ? randInt(1, 6) : randInt(5, 10);
+                const seq = [];
+                for (let k = 0; k < 5; k++) {
+                    seq.push(isAscending ? start + k : start - k);
+                }
+                const missingIdx = randInt(1, 3);
+                const answer = seq[missingIdx];
+                return {
+                    type: "m1_sequence",
+                    signature: `m1_seq_${start}_${isAscending}_${missingIdx}`,
+                    cpaLabel: "Pictorial → Abstract (Urutan Bilangan)",
+                    prompt: `Lengkapi urutan bilangan ${isAscending ? "maju (bertambah 1)" : "mundur (berkurang 1)"} berikut!`,
+                    subprompt: "Perhatikan pola lompatan angka di setiap batu loncatan.",
+                    sequence: seq,
+                    missingIdx,
+                    correctAnswer: answer,
+                    hints: [
+                        `Amati apakah bilangan semakin besar (+1) atau semakin kecil (−1).`,
+                        `Ini adalah urutan ${isAscending ? "maju (+1)" : "mundur (−1)"} dimulai dari ${seq[0]}.`,
+                        `Bilangan yang tepat untuk mengisi kotak kosong adalah ${answer}.`
+                    ],
+                    explanation: `Pola urutan ${isAscending ? "bertambah 1" : "berkurang 1"}: ${seq.join(", ")}. Bilangan yang hilang adalah ${answer}.`
+                };
+            }
+        }
+
+        // --- GENERATOR MODUL 2: IKATAN BILANGAN (NUMBER BONDS) ---
+        function genMod2Question(step) {
+            const whole = step < 4 ? randInt(4, 7) : randInt(6, 10);
+            const partA = randInt(1, whole - 1);
+            const partB = whole - partA;
+            const missing = step % 3 === 2 ? "whole" : (Math.random() > 0.5 ? "partB" : "partA");
+
+            return {
+                type: "m2_number_bond",
+                signature: `m2_nb_${whole}_${partA}_${missing}`,
+                cpaLabel: "Concrete (Cubes) → Pictorial (Number Bond)",
+                prompt: missing === "whole"
+                    ? `Gabungkan bagian ${partA} dan ${partB}! Berapa nilai Keseluruhan (Whole) pada Ikatan Bilangan?`
+                    : `Lengkapi Ikatan Bilangan ${whole}! Jika satu bagiannya ${missing === "partB" ? partA : partB}, berapa bagian lainnya?`,
+                subprompt: "Amati balok hubung dua warna di sebelah kiri untuk membantu menemukan angka yang hilang.",
+                whole, partA, partB, missing,
+                hints: [
+                    `Ingat hubungan Ikatan Bilangan: Bagian 1 + Bagian 2 = Keseluruhan.`,
+                    missing === "whole"
+                        ? `Gabungkan ${partA} balok biru dan ${partB} balok oranye.`
+                        : `Dari ${whole} balok keseluruhan, sudah ada ${missing === "partB" ? partA : partB} balok. Hitung sisanya!`,
+                    `Bilangan yang tepat adalah ${missing === "whole" ? whole : (missing === "partB" ? partB : partA)}.`
+                ],
+                explanation: `Bagian ${partA} dan bagian ${partB} berikatan membentuk keseluruhan ${whole} (${partA} + ${partB} = ${whole}).`
+            };
+        }
+
+        // --- GENERATOR MODUL 3: PENJUMLAHAN LINGKUP 10 ---
+        function genMod3Question(step) {
+            const total = step < 4 ? randInt(4, 7) : randInt(6, 10);
+            const numA = randInt(1, total - 1);
+            const numB = total - numA;
+            const mode = step < 6 ? "find_sum" : "find_missing_part";
+
+            const contexts = [
+                { actorA: "Budi", actorB: "Siti", obj: "kelereng" },
+                { actorA: "Rani", actorB: "Edo", obj: "stiker" },
+                { actorA: "Lani", actorB: "Dayu", obj: "pensil warna" },
+                { actorA: "Ayah", actorB: "Ibu", obj: "kue bolu" }
+            ];
+            const ctx = pickRandom(contexts);
+
+            if (mode === "find_sum") {
+                return {
+                    type: "m3_add_interactive",
+                    signature: `m3_sum_${numA}_${numB}`,
+                    cpaLabel: "Concrete → Pictorial (Ten-Frame) → Abstract",
+                    prompt: `${ctx.actorA} memiliki ${numA} ${ctx.obj}, lalu ${ctx.actorB} memberi ${numB} ${ctx.obj} lagi. Berapa jumlah seluruhnya?`,
+                    subprompt: `Klik tombol "+ Tambah Keping Kuning" sebanyak ${numB} kali ke Bingkai Sepuluh, lalu pilih hasilnya!`,
+                    numA, numB, total,
+                    hints: [
+                        `Sudah ada ${numA} keping merah di Bingkai Sepuluh. Tambahkan ${numB} keping kuning.`,
+                        `Hitung lanjut dari ${Math.max(numA, numB)} sebanyak ${Math.min(numA, numB)} langkah.`,
+                        `Kalimat penjumlahannya adalah ${numA} + ${numB} = ${total}.`
+                    ],
+                    explanation: `${numA} ditambah ${numB} sama dengan ${total} (${numA} + ${numB} = ${total}).`
+                };
+            } else {
+                return {
+                    type: "m3_missing_addend",
+                    signature: `m3_miss_${numA}_${total}`,
+                    cpaLabel: "Pictorial (Ten-Frame) → Abstract",
+                    prompt: `Ada ${numA} keping merah di Bingkai Sepuluh. Berapa keping kuning lagi yang dibutuhkan agar semuanya menjadi ${total}?`,
+                    subprompt: `Lengkapi persamaan: ${numA} + ? = ${total}`,
+                    numA, numB, total,
+                    hints: [
+                        `Lihat kotak yang masih kosong menuju jumlah ${total} pada Bingkai Sepuluh.`,
+                        `Mulai hitung dari ${numA} sampai berhenti di angka ${total}.`,
+                        `${numA} + ${numB} = ${total}, jadi bagian yang hilang adalah ${numB}.`
+                    ],
+                    explanation: `Untuk mencapai ${total} dari ${numA}, diperlukan tambahan ${numB} keping (${numA} + ${numB} = ${total}).`
+                };
+            }
+        }
+
+        // --- GENERATOR MODUL 4: PENGURANGAN LINGKUP 10 ---
+        function genMod4Question(step) {
+            const items = [
+                { key: "cookie", name: "kue kukis" },
+                { key: "balloon", name: "balon" },
+                { key: "apple", name: "apel" },
+                { key: "orange", name: "jeruk" },
+                { key: "starItem", name: "bintang kertas" }
+            ];
+            const item = pickRandom(items);
+            const startTotal = step < 4 ? randInt(5, 8) : randInt(7, 10);
+            const takeAway = randInt(1, startTotal - 1);
+            const remaining = startTotal - takeAway;
+            const subtype = step < 6 ? "take_away_objects" : "ten_frame_subtract";
+
+            return {
+                type: subtype === "take_away_objects" ? "m4_take_away" : "m4_ten_frame_sub",
+                signature: `m4_${subtype}_${startTotal}_${takeAway}_${item.key}`,
+                cpaLabel: "Concrete (Take Away) → Abstract",
+                prompt: subtype === "take_away_objects"
+                    ? `Ada ${startTotal} ${item.name}. Sebanyak ${takeAway} ${item.name} diambil. Berapa sisa ${item.name} sekarang?`
+                    : `Pada Bingkai Sepuluh terdapat ${startTotal} keping. Coret ${takeAway} keping untuk menghitung ${startTotal} − ${takeAway}!`,
+                subprompt: `Klik tepat ${takeAway} objek untuk mencoretnya, lalu pilih bilangan sisanya!`,
+                itemKey: item.key,
+                itemName: item.name,
+                startTotal,
+                takeAway,
+                remaining,
+                hints: [
+                    `Klik pada ${takeAway} gambar hingga muncul tanda silang merah.`,
+                    `Setelah ${takeAway} dicoret dari ${startTotal}, hitung gambar yang tidak dicoret.`,
+                    `${startTotal} − ${takeAway} = ${remaining}.`
+                ],
+                explanation: `Dari ${startTotal} diambil ${takeAway}, tersisa ${remaining} (${startTotal} − ${takeAway} = ${remaining}).`
+            };
+        }
+
+        // --- GENERATOR MODUL 5: BILANGAN ORDINAL ---
+        function genMod5Question(step) {
+            const lineLen = step < 4 ? 6 : (step < 8 ? 8 : 10);
+            const lineup = shuffleArray(SVG_ASSETS.ordinalChars).slice(0, lineLen);
+            const direction = step % 2 === 0 ? "left" : "right";
+            const targetPos = randInt(1, lineLen);
+            const targetIndex = direction === "left" ? targetPos - 1 : lineLen - targetPos;
+            const targetObj = lineup[targetIndex];
+            const askMode = step % 3 === 2 ? "identify_position" : "click_character";
+            const dirText = direction === "left" ? "DARI KIRI" : "DARI KANAN";
+
+            if (askMode === "click_character") {
+                return {
+                    type: "m5_ordinal_click",
+                    signature: `m5_clk_${lineLen}_${direction}_${targetPos}_${targetObj.name}`,
+                    cpaLabel: "Pictorial (Posisi Urutan) → Abstract",
+                    prompt: `Perhatikan arah panah! Klik karakter yang berada di posisi KE-${targetPos} ${dirText}!`,
+                    subprompt: `Mulai hitung ke-1 dari ujung paling ${direction === "left" ? "KIRI" : "KANAN"}.`,
+                    lineup,
+                    direction,
+                    targetPos,
+                    targetIndex,
+                    hints: [
+                        `Perhatikan tanda panah arah: mulai menghitung ke-1 dari ujung paling ${direction === "left" ? "kiri" : "kanan"}.`,
+                        `Hitung urut: ke-1, ke-2... hingga berhenti di urutan ke-${targetPos}.`,
+                        `Karakter di urutan ke-${targetPos} ${dirText.toLowerCase()} adalah ${targetObj.name}.`
+                    ],
+                    explanation: `Menghitung ${dirText.toLowerCase()}, posisi ke-${targetPos} ditempati oleh ${targetObj.name}.`
+                };
+            } else {
+                const choices = shuffleArray(
+                    Array.from({ length: lineLen }, (_, idx) => idx + 1)
+                ).slice(0, 4);
+                if (!choices.includes(targetPos)) choices[0] = targetPos;
+                choices.sort((a, b) => a - b);
+
+                return {
+                    type: "m5_ordinal_number",
+                    signature: `m5_num_${lineLen}_${direction}_${targetPos}_${targetObj.name}`,
+                    cpaLabel: "Pictorial → Abstract (Bilangan Ordinal)",
+                    prompt: `Di posisi urutan KE BERAPA ${targetObj.name} berada jika dihitung ${dirText}?`,
+                    subprompt: `Amati sorotan pada ${targetObj.name}, lalu hitung urutannya ${dirText.toLowerCase()}.`,
+                    lineup,
+                    direction,
+                    targetPos,
+                    targetIndex,
+                    targetName: targetObj.name,
+                    choices,
+                    hints: [
+                        `Mulai hitung ke-1 dari ujung paling ${direction === "left" ? "kiri" : "kanan"} menuju ${targetObj.name}.`,
+                        `Hitung berapa langkah hingga sampai tepat di kartu ${targetObj.name}.`,
+                        `${targetObj.name} berada di urutan ke-${targetPos} ${dirText.toLowerCase()}.`
+                    ],
+                    explanation: `Jika dihitung ${dirText.toLowerCase()}, ${targetObj.name} berada pada posisi ke-${targetPos}.`
+                };
+            }
+        }
+
+        // --- GENERATOR MODUL 6: BILANGAN LINGKUP 20 ---
+        function genMod6Question(step) {
+            const ones = step < 3 ? randInt(1, 5) : randInt(2, 10);
+            const targetNumber = 10 + ones;
+            const mode = step < 5 ? "build_double_tf" : (step < 8 ? "read_double_tf" : "place_value_sentence");
+
+            if (mode === "build_double_tf") {
+                return {
+                    type: "m6_build_20",
+                    signature: `m6_bld_${targetNumber}`,
+                    cpaLabel: "Pictorial (Double Ten-Frame) → Abstract",
+                    prompt: `10 dan ${ones} menjadi berapa? Lengkapi Bingkai Sepuluh kedua agar membentuk bilangan ${targetNumber}!`,
+                    subprompt: `Bingkai pertama sudah berisi 10 (1 Puluhan). Klik kotak di bingkai kanan untuk menambah ${ones} satuan.`,
+                    ones,
+                    targetNumber,
+                    hints: [
+                        `10 (1 puluhan) ditambah ${ones} satuan membentuk bilangan ${targetNumber}.`,
+                        `Klik tepat ${ones} kotak kosong pada Bingkai Sepuluh di sebelah kanan.`,
+                        `Setelah terisi ${ones} keping kuning, klik tombol angka ${targetNumber}.`
+                    ],
+                    explanation: `10 (1 puluhan) dan ${ones} satuan bergabung membentuk bilangan ${targetNumber} (10 + ${ones} = ${targetNumber}).`
+                };
+            } else if (mode === "read_double_tf") {
+                return {
+                    type: "m6_read_20",
+                    signature: `m6_rd_${targetNumber}`,
+                    cpaLabel: "Pictorial → Abstract (10 + Satuan)",
+                    prompt: `Perhatikan Dua Bingkai Sepuluh berikut! Ada 10 keping biru dan ${ones} keping kuning. Bilangan berapakah itu?`,
+                    subprompt: `Hitung cepat: 10 + ${ones} = ?`,
+                    ones,
+                    targetNumber,
+                    hints: [
+                        `Bingkai kiri sudah penuh berisi 10. Lanjutkan menghitung keping kuning di bingkai kanan.`,
+                        `10 ditambah ${ones} satuan sama dengan ${targetNumber}.`,
+                        `Pilih bilangan ${targetNumber}.`
+                    ],
+                    explanation: `10 keping di bingkai pertama dan ${ones} keping di bingkai kedua membentuk bilangan ${targetNumber}.`
+                };
+            } else {
+                return {
+                    type: "m6_place_value",
+                    signature: `m6_pv_${targetNumber}`,
+                    cpaLabel: "Abstract (Nilai Tempat Puluhan & Satuan)",
+                    prompt: `Bilangan ${targetNumber} terdiri dari 1 Puluhan dan berapa Satuan?`,
+                    subprompt: `Perhatikan Dua Bingkai Sepuluh sebagai bantuan nilai tempat.`,
+                    ones,
+                    targetNumber,
+                    hints: [
+                        `1 Puluhan bernilai 10 (bingkai sebelah kiri).`,
+                        `Lihat jumlah keping kuning di bingkai sebelah kanan sebagai nilai Satuannya.`,
+                        `${targetNumber} = 1 puluhan dan ${ones} satuan.`
+                    ],
+                    explanation: `Bilangan ${targetNumber} terdiri dari 1 puluhan (10) dan ${ones} satuan.`
+                };
+            }
+        }
+
+        // --- GENERATOR MODUL 7: BENTUK BANGUN DATAR ---
+        function genMod7Question(step) {
+            const compositeScenes = [
+                {
+                    id: "rocket",
+                    name: "Roket Luar Angkasa",
+                    counts: { Segitiga: 3, Persegi: 0, Lingkaran: 2, "Persegi Panjang": 1 },
+                    svg: `<svg viewBox="0 0 240 210" class="w-56 h-auto mx-auto">
+                        <polygon points="120,14 82,70 158,70" fill="#f43f5e" stroke="#881337" stroke-width="3"/>
+                        <rect x="82" y="70" width="76" height="92" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+                        <circle cx="120" cy="100" r="14" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+                        <circle cx="120" cy="136" r="11" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+                        <polygon points="82,118 46,162 82,162" fill="#fb923c" stroke="#9a3412" stroke-width="3"/>
+                        <polygon points="158,118 194,162 158,162" fill="#fb923c" stroke="#9a3412" stroke-width="3"/>
+                    </svg>`
+                },
+                {
+                    id: "train",
+                    name: "Kereta Api Mainan",
+                    counts: { Segitiga: 1, Persegi: 1, Lingkaran: 4, "Persegi Panjang": 1 },
+                    svg: `<svg viewBox="0 0 280 180" class="w-64 h-auto mx-auto">
+                        <polygon points="65,42 48,70 82,70" fill="#a855f7" stroke="#581c87" stroke-width="3"/>
+                        <rect x="40" y="70" width="110" height="60" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+                        <rect x="150" y="45" width="85" height="85" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
+                        <circle cx="192" cy="76" r="15" fill="#ffffff" stroke="#92400e" stroke-width="3"/>
+                        <circle cx="70" cy="144" r="17" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+                        <circle cx="120" cy="144" r="17" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+                        <circle cx="195" cy="144" r="17" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+                    </svg>`
+                },
+                {
+                    id: "house",
+                    name: "Rumah Taman",
+                    counts: { Segitiga: 1, Persegi: 2, Lingkaran: 1, "Persegi Panjang": 1 },
+                    svg: `<svg viewBox="0 0 250 200" class="w-56 h-auto mx-auto">
+                        <polygon points="125,20 50,82 200,82" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                        <circle cx="125" cy="58" r="11" fill="#fef08a" stroke="#854d0e" stroke-width="2.5"/>
+                        <rect x="65" y="82" width="120" height="95" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+                        <rect x="82" y="102" width="32" height="32" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>
+                        <rect x="135" y="102" width="32" height="32" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>
+                        <rect x="112" y="142" width="26" height="35" fill="#a855f7" stroke="#581c87" stroke-width="2.5"/>
+                    </svg>`
+                },
+                {
+                    id: "robot",
+                    name: "Robot Pintar",
+                    counts: { Segitiga: 2, Persegi: 2, Lingkaran: 3, "Persegi Panjang": 2 },
+                    svg: `<svg viewBox="0 0 240 210" class="w-56 h-auto mx-auto">
+                        <polygon points="120,12 108,32 132,32" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+                        <rect x="90" y="32" width="60" height="50" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+                        <circle cx="108" cy="52" r="7" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+                        <circle cx="132" cy="52" r="7" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+                        <rect x="78" y="86" width="84" height="75" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+                        <circle cx="120" cy="116" r="13" fill="#f43f5e" stroke="#881337" stroke-width="2.5"/>
+                        <polygon points="78,96 52,126 78,126" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+                        <rect x="162" y="96" width="26" height="45" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+                        <rect x="92" y="161" width="18" height="34" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+                        <rect x="130" y="161" width="18" height="34" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+                    </svg>`
+                },
+                {
+                    id: "sailboat",
+                    name: "Perahu Layar",
+                    counts: { Segitiga: 2, Persegi: 0, Lingkaran: 2, "Persegi Panjang": 1 },
+                    svg: `<svg viewBox="0 0 250 195" class="w-56 h-auto mx-auto">
+                        <polygon points="122,22 122,112 62,112" fill="#f43f5e" stroke="#881337" stroke-width="3"/>
+                        <polygon points="130,36 130,112 184,112" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+                        <rect x="55" y="118" width="140" height="44" rx="4" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/>
+                        <circle cx="98" cy="140" r="10" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5"/>
+                        <circle cx="152" cy="140" r="10" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5"/>
+                    </svg>`
+                }
+            ];
+
+            const riddles = [
+                {
+                    name: "Segitiga",
+                    prompt: "Aku memiliki 3 sisi lurus dan 3 titik sudut runcing. Bangun datar apakah aku?",
+                    svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto mx-auto"><polygon points="90,20 30,125 150,125" fill="#fecdd3" stroke="#be123c" stroke-width="4"/></svg>`,
+                    hint2: "Hitung jumlah sudut runcingnya: ada 3 sudut!"
+                },
+                {
+                    name: "Persegi",
+                    prompt: "Aku memiliki 4 sisi yang SAMA PANJANG dan 4 sudut siku-siku. Siapakah aku?",
+                    svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto mx-auto"><rect x="40" y="25" width="100" height="100" fill="#fde68a" stroke="#b45309" stroke-width="4"/><line x1="90" y1="18" x2="90" y2="32" stroke="#b45309" stroke-width="3"/><line x1="90" y1="118" x2="90" y2="132" stroke="#b45309" stroke-width="3"/><line x1="33" y1="75" x2="47" y2="75" stroke="#b45309" stroke-width="3"/><line x1="133" y1="75" x2="147" y2="75" stroke="#b45309" stroke-width="3"/></svg>`,
+                    hint2: "Semua keempat sisinya sama panjang!"
+                },
+                {
+                    name: "Lingkaran",
+                    prompt: "Aku memiliki 1 sisi melengkung penuh dan 0 titik sudut (tidak punya sudut). Siapakah aku?",
+                    svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto mx-auto"><circle cx="90" cy="75" r="50" fill="#bae6fd" stroke="#0369a1" stroke-width="4"/></svg>`,
+                    hint2: "Bentukku bulat sempurna seperti roda dan koin."
+                },
+                {
+                    name: "Persegi Panjang",
+                    prompt: "Aku memiliki 4 sisi dengan 2 pasang sisi berhadapan sama panjang, serta 4 sudut siku-siku. Siapakah aku?",
+                    svg: `<svg viewBox="0 0 200 150" class="w-48 h-auto mx-auto"><rect x="25" y="38" width="150" height="74" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/></svg>`,
+                    hint2: "Bentukku memanjang seperti pintu atau papan tulis."
+                }
+            ];
+
+            if (step < 6) {
+                const scene = pickRandom(compositeScenes);
+                const availableShapes = Object.keys(scene.counts).filter(k => scene.counts[k] > 0);
+                const targetShape = pickRandom(availableShapes);
+                const ans = scene.counts[targetShape];
+                const opts = shuffleArray([0, 1, 2, 3, 4].includes(ans) ? [1, 2, 3, 4] : [ans - 1, ans, ans + 1, ans + 2]);
+
+                return {
+                    type: "m7_count_shapes",
+                    signature: `m7_cnt_${scene.id}_${targetShape}`,
+                    cpaLabel: "Concrete → Pictorial (Identifikasi Bentuk)",
+                    prompt: `Amati gambar ${scene.name} di bawah! Ada berapa banyak bentuk ${targetShape.toUpperCase()}?`,
+                    subprompt: `Hitung semua bagian yang berbentuk ${targetShape.toLowerCase()}, lalu pilih angkanya.`,
+                    svg: scene.svg,
+                    targetShape,
+                    options: opts,
+                    correctAnswer: ans,
+                    hints: [
+                        `Ingat ciri bentuk ${targetShape}: ${targetShape === "Lingkaran" ? "bulat melengkung tanpa sudut" : (targetShape === "Segitiga" ? "memiliki 3 sisi dan 3 sudut" : "memiliki 4 sisi dan 4 sudut")}.`,
+                        `Telusuri gambar ${scene.name} dari bagian atas ke bawah dengan teliti.`,
+                        `Terdapat tepat ${ans} bentuk ${targetShape.toLowerCase()} pada gambar tersebut.`
+                    ],
+                    explanation: `Pada gambar ${scene.name}, ditemukan sebanyak ${ans} bangun datar ${targetShape.toLowerCase()}.`
+                };
+            } else {
+                const riddle = pickRandom(riddles);
+                return {
+                    type: "m7_riddle_shape",
+                    signature: `m7_rdl_${riddle.name}`,
+                    cpaLabel: "Pictorial → Abstract (Sifat Bangun Datar)",
+                    prompt: riddle.prompt,
+                    subprompt: "Amati sisi dan titik sudut pada gambar bangun datar di bawah ini.",
+                    svg: riddle.svg,
+                    options: ["Segitiga", "Persegi", "Lingkaran", "Persegi Panjang"],
+                    correctAnswer: riddle.name,
+                    hints: [
+                        "Hitung jumlah sisi dan titik sudut pada gambar bangun di atas.",
+                        riddle.hint2,
+                        `Nama bangun datar tersebut adalah ${riddle.name}.`
+                    ],
+                    explanation: `Bangun datar dengan ciri tersebut adalah ${riddle.name}.`
+                };
+            }
+        }
+
+        // --- GENERATOR MODUL 8: PANJANG BENDA ---
+        function genMod8Question(step) {
+            const objectsCatalog = [
+                { name: "Pensil Kayu", color: "#f59e0b" },
+                { name: "Kuas Lukis", color: "#3b82f6" },
+                { name: "Krayon Warna", color: "#ef4444" },
+                { name: "Penggaris", color: "#10b981" },
+                { name: "Tongkat Sihir", color: "#8b5cf6" },
+                { name: "Sendok Makan", color: "#06b6d4" }
+            ];
+
+            if (step < 5) {
+                const selected = shuffleArray(objectsCatalog).slice(0, 3);
+                const lengths = shuffleArray([3, 5, 7, 8, 9]).slice(0, 3);
+                const items = selected.map((obj, idx) => ({
+                    label: obj.name,
+                    color: obj.color,
+                    units: lengths[idx]
+                }));
+                const askLongest = step % 2 === 0;
+                const sorted = [...items].sort((a, b) => askLongest ? b.units - a.units : a.units - b.units);
+                const targetItem = sorted[0];
+
+                return {
+                    type: "m8_compare",
+                    signature: `m8_cmp_${askLongest}_${items.map(x => x.label + x.units).join("_")}`,
+                    cpaLabel: "Concrete → Pictorial (Garis Start Sejajar)",
+                    prompt: `Ketiga benda diletakkan sejajar pada Garis Start merah. Benda manakah yang ${askLongest ? "PALING PANJANG" : "PALING PENDEK"}?`,
+                    subprompt: "Semua benda dimulai dari garis start yang sama. Klik batang benda yang sesuai!",
+                    items,
+                    askLongest,
+                    correctAnswer: targetItem.label,
+                    hints: [
+                        "Karena pangkal kiri semua benda sudah sejajar di Garis Start, cukup bandingkan ujung kanannya.",
+                        askLongest
+                            ? "Cari batang yang ujung kanannya menjulur paling jauh ke kanan."
+                            : "Cari batang yang ujung kanannya berhenti paling dekat dengan Garis Start.",
+                        `Benda yang ${askLongest ? "paling panjang" : "paling pendek"} adalah ${targetItem.label}.`
+                    ],
+                    explanation: `Karena dimulai dari Garis Start yang sama, ${targetItem.label} adalah benda yang ${askLongest ? "paling panjang" : "paling pendek"}.`
+                };
+            } else {
+                const obj = pickRandom(objectsCatalog);
+                const targetClips = randInt(3, 8);
+                return {
+                    type: "m8_measure",
+                    signature: `m8_msr_${obj.name}_${targetClips}`,
+                    cpaLabel: "Concrete → Pictorial → Abstract (Satuan Tidak Baku)",
+                    prompt: `Ukur panjang ${obj.name} menggunakan satuan klip kertas! Berapa klip kertas panjangnya?`,
+                    subprompt: "Klik '+ Tambah Klip' hingga barisan klip sejajar dari ujung kiri ke garis putus-putus kanan, lalu pilih angkanya!",
+                    objectName: obj.name,
+                    objectColor: obj.color,
+                    targetClips,
+                    hints: [
+                        "Susun klip kertas tanpa celah dan tidak tumpang tindih mulai dari Garis Start.",
+                        `Tambahkan klip hingga ujung klip terakhir sejajar dengan garis putus-putus di ujung ${obj.name}.`,
+                        `Panjang ${obj.name} sama dengan ${targetClips} klip kertas.`
+                    ],
+                    explanation: `Panjang ${obj.name} sejajar tepat dengan barisan ${targetClips} klip kertas.`
+                };
+            }
+        }
+
+        /**
+         * ============================================================================
+         * STATE PERMAINAN & PENYIMPANAN BINTANG
+         * ============================================================================
+         */
+        let moduleStarsMap = {};
+        let currentModuleIndex = 0;
+        let currentSessionQuestions = [];
+        let currentQuestionIndex = 0;
+        let sessionCorrectCount = 0;
+        let sessionQuestionResults = [];
+        let hintsShown = 0;
+        let questionSolved = false;
+        let soundEnabled = true;
+
+        // State interaksi per tipe soal
+        let tenFrameState = Array(10).fill(false);
+        let selectedNumberChoice = null;
+        let crossedItemsState = [];
+        let placedClipsCount = 0;
+        let addedYellowCounters = 0;
+
+        // ============================================================================
+        // WEB AUDIO API SOUND EFFECTS
+        // ============================================================================
+        let audioCtx = null;
+        function playTone(freq, duration = 0.12, type = "triangle", delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSound(kind) {
+            if (kind === "click") playTone(523.25, 0.08, "sine");
+            if (kind === "toggle") playTone(659.25, 0.09, "triangle");
+            if (kind === "hint") playTone(440, 0.12, "sine");
+            if (kind === "error") playTone(220, 0.18, "sawtooth");
+            if (kind === "success") {
+                playTone(523.25, 0.11, "triangle", 0);
+                playTone(659.25, 0.11, "triangle", 0.09);
+                playTone(783.99, 0.14, "triangle", 0.18);
+                playTone(1046.5, 0.22, "triangle", 0.28);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById("sound-icon-container").innerHTML = soundEnabled ? SVG_ASSETS.soundOn : SVG_ASSETS.soundOff;
+            if (soundEnabled) playSound("click");
+        }
+
+        // ============================================================================
+        // KONFETI PERAYAAN
+        // ============================================================================
+        function launchConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#8b5cf6", "#ef4444"];
+            const particles = [];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 240,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1.2) * 13,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12
+                });
+            }
+
+            let frame = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.45;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 70) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            step();
+        }
+
+        // ============================================================================
+        // NAVIGASI PETA BELAJAR & START SESI BARU
+        // ============================================================================
+        function updateTotalStarsUI() {
+            const sum = Object.values(moduleStarsMap).reduce((acc, v) => acc + v, 0);
+            document.getElementById("total-stars-count").textContent = sum;
+        }
+
+        function renderStarIcons(earned, total = 3, sizeClass = "w-5 h-5") {
+            let html = "";
+            for (let s = 1; s <= total; s++) {
+                if (s <= earned) {
+                    html += `<svg class="${sizeClass} text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+                } else {
+                    html += `<svg class="${sizeClass} text-slate-300 fill-slate-200" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+                }
+            }
+            return html;
+        }
+
+        function showAdventureMap() {
+            playSound("click");
+            document.getElementById("adventure-map-view").classList.remove("hidden");
+            document.getElementById("game-play-view").classList.add("hidden");
+            document.getElementById("module-complete-view").classList.add("hidden");
+            document.getElementById("back-to-map-btn").classList.add("hidden");
+
+            renderModulesGrid();
+            updateTotalStarsUI();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderModulesGrid() {
+            const grid = document.getElementById("modules-grid");
+            grid.innerHTML = "";
+
+            const styles = {
+                rose:    { bg: "bg-rose-50", border: "border-rose-200", badge: "bg-rose-100 text-rose-800", btn: "bg-rose-500 hover:bg-rose-400 shadow-[0_3px_0_#be123c]" },
+                amber:   { bg: "bg-amber-50", border: "border-amber-200", badge: "bg-amber-100 text-amber-800", btn: "bg-amber-500 hover:bg-amber-400 shadow-[0_3px_0_#b45309]" },
+                emerald: { bg: "bg-emerald-50", border: "border-emerald-200", badge: "bg-emerald-100 text-emerald-800", btn: "bg-emerald-500 hover:bg-emerald-400 shadow-[0_3px_0_#047857]" },
+                sky:     { bg: "bg-sky-50", border: "border-sky-200", badge: "bg-sky-100 text-sky-800", btn: "bg-sky-500 hover:bg-sky-400 shadow-[0_3px_0_#0369a1]" },
+                purple:  { bg: "bg-purple-50", border: "border-purple-200", badge: "bg-purple-100 text-purple-800", btn: "bg-purple-500 hover:bg-purple-400 shadow-[0_3px_0_#6d28d9]" },
+                indigo:  { bg: "bg-indigo-50", border: "border-indigo-200", badge: "bg-indigo-100 text-indigo-800", btn: "bg-indigo-500 hover:bg-indigo-400 shadow-[0_3px_0_#4338ca]" },
+                pink:    { bg: "bg-pink-50", border: "border-pink-200", badge: "bg-pink-100 text-pink-800", btn: "bg-pink-500 hover:bg-pink-400 shadow-[0_3px_0_#be185d]" },
+                teal:    { bg: "bg-teal-50", border: "border-teal-200", badge: "bg-teal-100 text-teal-800", btn: "bg-teal-500 hover:bg-teal-400 shadow-[0_3px_0_#0f766e]" }
+            };
+
+            MODULES_META.forEach((mod, idx) => {
+                const st = styles[mod.color];
+                const stars = moduleStarsMap[mod.id] || 0;
+
+                const card = document.createElement("div");
+                card.className = `module-card bg-white rounded-3xl border-2 ${stars === 3 ? "border-amber-300 ring-2 ring-amber-100" : st.border} p-5 shadow-xs flex flex-col justify-between`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${st.badge}">
+                                Modul ${mod.id}
+                            </span>
+                            <div class="flex items-center gap-0.5">${renderStarIcons(stars, 3, "w-5 h-5")}</div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-14 h-14 rounded-2xl ${st.bg} border ${st.border} flex items-center justify-center shrink-0">
+                                ${SVG_ASSETS.moduleIcons[mod.id]}
+                            </div>
+                            <span class="text-[11px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+                                10 Soal Baru Setiap Mulai
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-800 leading-tight">${mod.title}</h3>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2">${mod.enTitle}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${mod.description}</p>
+                    </div>
+                    <button onclick="startModuleSession(${idx})" class="btn-3d w-full py-2.5 px-4 rounded-2xl ${st.btn} text-white font-extrabold text-sm cursor-pointer">
+                        ${stars > 0 ? "Ulangi Modul (10 Soal Baru)" : "Mulai Bermain"}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function startModuleSession(moduleIdx) {
+            playSound("click");
+            currentModuleIndex = moduleIdx;
+            const mod = MODULES_META[moduleIdx];
+
+            currentSessionQuestions = generateModuleQuestions(mod.id);
+            currentQuestionIndex = 0;
+            sessionCorrectCount = 0;
+            sessionQuestionResults = Array(10).fill(null);
+
+            document.getElementById("adventure-map-view").classList.add("hidden");
+            document.getElementById("module-complete-view").classList.add("hidden");
+            document.getElementById("game-play-view").classList.remove("hidden");
+            document.getElementById("back-to-map-btn").classList.remove("hidden");
+
+            loadCurrentQuestion();
+        }
+
+        function regenerateSessionQuestions() {
+            startModuleSession(currentModuleIndex);
+        }
+
+        // ============================================================================
+        // MEMUAT SOAL AKTIF (1..10) & PROGRESS BAR
+        // ============================================================================
+        function loadCurrentQuestion() {
+            const mod = MODULES_META[currentModuleIndex];
+            const q = currentSessionQuestions[currentQuestionIndex];
+
+            hintsShown = 0;
+            questionSolved = false;
+            tenFrameState = Array(10).fill(false);
+            selectedNumberChoice = null;
+            placedClipsCount = 0;
+            addedYellowCounters = 0;
+            if (q.type === "m4_take_away" || q.type === "m4_ten_frame_sub") {
+                crossedItemsState = Array(q.startTotal).fill(false);
+            }
+
+            document.getElementById("active-module-icon").innerHTML = SVG_ASSETS.moduleIcons[mod.id];
+            document.getElementById("active-module-num").textContent = `Modul ${mod.id} • ${mod.enTitle}`;
+            document.getElementById("active-module-title").textContent = mod.title;
+            document.getElementById("session-score-text").textContent = `${sessionCorrectCount} / 10`;
+
+            const qNum = currentQuestionIndex + 1;
+            const pct = qNum * 10;
+            document.getElementById("question-progress-label").textContent = `Soal ${qNum} / 10`;
+            document.getElementById("question-percent-label").textContent = `${pct}%`;
+            document.getElementById("question-progress-bar").style.width = `${pct}%`;
+
+            const dotsWrap = document.getElementById("question-step-dots");
+            dotsWrap.innerHTML = "";
+            for (let idx = 0; idx < 10; idx++) {
+                const res = sessionQuestionResults[idx];
+                const isCurrent = idx === currentQuestionIndex;
+                const pill = document.createElement("div");
+                let cls = "h-7 rounded-xl flex items-center justify-center text-xs font-extrabold transition-all ";
+                if (res === true) {
+                    cls += "bg-emerald-500 text-white shadow-2xs";
+                } else if (isCurrent) {
+                    cls += "bg-sky-600 text-white ring-2 ring-sky-200";
+                } else {
+                    cls += "bg-slate-100 text-slate-400 border border-slate-200";
+                }
+                pill.className = cls;
+                pill.textContent = idx + 1;
+                dotsWrap.appendChild(pill);
+            }
+
+            document.getElementById("question-cpa-badge").textContent = q.cpaLabel;
+            document.getElementById("question-prompt").textContent = q.prompt;
+            document.getElementById("question-subprompt").textContent = q.subprompt;
+
+            const hintBtn = document.getElementById("hint-button");
+            hintBtn.disabled = false;
+            hintBtn.classList.remove("opacity-50");
+            document.getElementById("hint-button-label").textContent = `Bantuan (0/${q.hints.length})`;
+            const hintsBox = document.getElementById("hints-box");
+            hintsBox.innerHTML = "";
+            hintsBox.classList.add("hidden");
+
+            document.getElementById("feedback-panel").classList.add("hidden");
+            document.getElementById("next-question-btn").classList.add("hidden");
+
+            renderQuestionWorkspace(q);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // RENDERER KANVAS CPA UNTUK MASING-MASING TIPE SOAL
+        // ============================================================================
+        function renderQuestionWorkspace(q) {
+            const stage = document.getElementById("interactive-stage");
+            stage.innerHTML = "";
+
+            switch (q.type) {
+                case "m1_ten_frame":
+                    renderM1TenFrame(stage, q);
+                    break;
+                case "m1_compare":
+                    renderM1Compare(stage, q);
+                    break;
+                case "m1_sequence":
+                    renderM1Sequence(stage, q);
+                    break;
+                case "m2_number_bond":
+                    renderM2NumberBond(stage, q);
+                    break;
+                case "m3_add_interactive":
+                    renderM3AddInteractive(stage, q);
+                    break;
+                case "m3_missing_addend":
+                    renderM3MissingAddend(stage, q);
+                    break;
+                case "m4_take_away":
+                    renderM4TakeAway(stage, q);
+                    break;
+                case "m4_ten_frame_sub":
+                    renderM4TenFrameSub(stage, q);
+                    break;
+                case "m5_ordinal_click":
+                    renderM5OrdinalClick(stage, q);
+                    break;
+                case "m5_ordinal_number":
+                    renderM5OrdinalNumber(stage, q);
+                    break;
+                case "m6_build_20":
+                    renderM6Build20(stage, q);
+                    break;
+                case "m6_read_20":
+                    renderM6Read20(stage, q);
+                    break;
+                case "m6_place_value":
+                    renderM6PlaceValue(stage, q);
+                    break;
+                case "m7_count_shapes":
+                case "m7_riddle_shape":
+                    renderM7Shapes(stage, q);
+                    break;
+                case "m8_compare":
+                    renderM8Compare(stage, q);
+                    break;
+                case "m8_measure":
+                    renderM8Measure(stage, q);
+                    break;
+            }
+        }
+
+        // --- MODUL 1A: TEN FRAME COUNT ---
+        function renderM1TenFrame(stage, q) {
+            let objectsHTML = "";
+            for (let i = 0; i < q.targetCount; i++) {
+                objectsHTML += `<div class="animate-pop p-1" style="animation-delay:${i * 35}ms">${SVG_ASSETS[q.itemKey]}</div>`;
+            }
+
+            stage.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-amber-50/80 rounded-2xl border-2 border-amber-200 p-5 text-center">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-3">1. Concrete: Wadah ${q.itemName}</div>
+                        <div class="min-h-[130px] bg-white rounded-2xl border border-amber-200 p-4 flex flex-wrap items-center justify-center gap-2.5 shadow-inner">
+                            ${objectsHTML}
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-5 text-center">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">2. Pictorial: Bingkai Sepuluh</span>
+                            <span id="tf-counter-label" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-600 text-white">0 keping</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2 bg-slate-800 p-2.5 rounded-2xl max-w-[320px] mx-auto shadow-md">
+                            ${Array(10).fill(0).map((_, idx) => `
+                                <button onclick="toggleM1Cell(${idx})" id="m1-tf-${idx}" aria-label="Kotak ${idx + 1}" class="aspect-square rounded-xl bg-white hover:bg-sky-50 flex items-center justify-center cursor-pointer"></button>
+                            `).join("")}
+                        </div>
+                        <p class="text-xs text-sky-800 font-semibold mt-2.5">Ketuk kotak di atas untuk menaruh / menghapus keping</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t-2 border-slate-100 text-center">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-3">3. Abstract: Pilih Simbol Bilangan</div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+                        ${[1,2,3,4,5,6,7,8,9,10].map(n => `
+                            <button onclick="selectChoiceNum(${n})" id="choice-btn-${n}" class="choice-num-btn btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-slate-300 font-display font-extrabold text-xl text-slate-700 shadow-[0_3px_0_#cbd5e1] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                    <button onclick="verifyM1TenFrame()" class="btn-3d px-8 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-base shadow-[0_4px_0_#0369a1] cursor-pointer">
+                        Periksa Jawaban
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleM1Cell(idx) {
+            if (questionSolved) return;
+            tenFrameState[idx] = !tenFrameState[idx];
+            playSound("toggle");
+            const cell = document.getElementById(`m1-tf-${idx}`);
+            cell.innerHTML = tenFrameState[idx]
+                ? `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 border-2 border-rose-700 animate-pop"></span>`
+                : "";
+            document.getElementById("tf-counter-label").textContent = `${tenFrameState.filter(Boolean).length} keping`;
+        }
+
+        function selectChoiceNum(n) {
+            if (questionSolved) return;
+            playSound("click");
+            selectedNumberChoice = n;
+            document.querySelectorAll(".choice-num-btn").forEach(b => {
+                b.className = "choice-num-btn btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-slate-300 font-display font-extrabold text-xl text-slate-700 shadow-[0_3px_0_#cbd5e1] cursor-pointer";
+            });
+            const active = document.getElementById(`choice-btn-${n}`);
+            if (active) {
+                active.className = "choice-num-btn btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-600 border-2 border-indigo-700 font-display font-extrabold text-xl text-white shadow-[0_3px_0_#312e81] scale-105 cursor-pointer";
+            }
+        }
+
+        function verifyM1TenFrame() {
+            const q = currentSessionQuestions[currentQuestionIndex];
+            const filled = tenFrameState.filter(Boolean).length;
+            if (filled !== q.targetCount) {
+                showFeedback(false, "Cek Bingkai Sepuluh-nya!", `Pastikan Bingkai Sepuluh berisi tepat ${q.targetCount} keping (saat ini ada ${filled} keping).`);
+                return;
+            }
+            if (selectedNumberChoice !== q.targetCount) {
+                showFeedback(false, "Bingkai sudah pas! Pilih simbol angkanya.", `Sekarang klik tombol angka ${q.targetCount} di bawah.`);
+                return;
+            }
+            markQuestionSuccess(q.explanation);
+        }
+
+        // --- MODUL 1B: COMPARE TWO GROUPS ---
+        function renderM1Compare(stage, q) {
+            stage.innerHTML = `
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-rose-50/80 rounded-2xl border-2 border-rose-200 p-4 text-center">
+                            <div class="text-xs font-extrabold uppercase text-rose-800 mb-2">Kelompok ${q.itemA.name}</div>
+                            <div class="min-h-[110px] bg-white rounded-xl border border-rose-200 p-3 flex flex-wrap items-center justify-center gap-2">
+                                ${Array(q.countA).fill(0).map(() => SVG_ASSETS[q.itemA.key]).join("")}
+                            </div>
+                        </div>
+                        <div class="bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-4 text-center">
+                            <div class="text-xs font-extrabold uppercase text-sky-800 mb-2">Kelompok ${q.itemB.name}</div>
+                            <div class="min-h-[110px] bg-white rounded-xl border border-sky-200 p-3 flex flex-wrap items-center justify-center gap-2">
+                                ${Array(q.countB).fill(0).map(() => SVG_ASSETS[q.itemB.key]).join("")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="verifyDirectChoice('${opt}')" class="btn-3d py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-[0_3px_0_#3730a3] capitalize cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 1C: NUMBER SEQUENCE ---
+        function renderM1Sequence(stage, q) {
+            const choices = shuffleArray([q.correctAnswer, q.correctAnswer + 1, Math.max(1, q.correctAnswer - 1), Math.min(10, q.correctAnswer + 2)]);
+            const uniqueChoices = [...new Set(choices)];
+            while (uniqueChoices.length < 4) {
+                const candidate = randInt(1, 10);
+                if (!uniqueChoices.includes(candidate)) uniqueChoices.push(candidate);
+            }
+            uniqueChoices.sort((a, b) => a - b);
+
+            stage.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-6">
+                    <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap py-4">
+                        ${q.sequence.map((num, idx) => idx === q.missingIdx
+                            ? `<div id="seq-missing-slot" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 border-3 border-dashed border-amber-500 flex items-center justify-center font-display font-extrabold text-2xl text-amber-800">?</div>`
+                            : `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sky-500 border-2 border-sky-700 shadow-[0_3px_0_#0369a1] flex items-center justify-center font-display font-extrabold text-2xl text-white">${num}</div>`
+                        ).join("")}
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${uniqueChoices.map(c => `
+                            <button onclick="verifySequenceChoice(${c})" class="btn-3d w-14 h-14 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-extrabold text-xl shadow-[0_3px_0_#d97706] cursor-pointer">${c}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function verifySequenceChoice(val) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (val === q.correctAnswer) {
+                const slot = document.getElementById("seq-missing-slot");
+                slot.textContent = val;
+                slot.className = "w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center font-display font-extrabold text-2xl animate-pop";
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Bukan ${val}`, "Amati selisih antar bilangan di sebelahnya (+1 atau −1).");
+            }
+        }
+
+        // --- MODUL 2: NUMBER BONDS ---
+        function renderM2NumberBond(stage, q) {
+            const blueCount = q.missing === "partA" ? 0 : q.partA;
+            const orangeCount = q.missing === "partB" ? 0 : q.partB;
+
+            stage.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-50 rounded-2xl border-2 border-slate-200 p-5 text-center">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-3">Balok Hubung (Connecting Cubes)</div>
+                        <div id="nb-cubes-track" class="flex items-center justify-center gap-1 flex-wrap py-4 min-h-[72px]">
+                            ${Array(blueCount).fill(0).map(() => `<div class="w-8 h-9 rounded-xl bg-sky-500 border-2 border-sky-700 shadow-[0_2px_0_#0369a1] flex items-center justify-center text-white font-bold text-xs">1</div>`).join("")}
+                            ${Array(orangeCount).fill(0).map(() => `<div class="w-8 h-9 rounded-xl bg-amber-400 border-2 border-amber-600 shadow-[0_2px_0_#b45309] flex items-center justify-center text-amber-950 font-bold text-xs">1</div>`).join("")}
+                        </div>
+                        <div class="flex items-center justify-center gap-4 text-xs font-extrabold mt-2">
+                            <span class="flex items-center gap-1.5 text-sky-700"><span class="w-3.5 h-3.5 rounded bg-sky-500 inline-block"></span> Bagian 1 (${q.missing === "partA" ? "?" : q.partA})</span>
+                            <span class="flex items-center gap-1.5 text-amber-700"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Bagian 2 (${q.missing === "partB" ? "?" : q.partB})</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/70 rounded-2xl border-2 border-amber-200 p-5 flex flex-col items-center">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-2">Diagram Ikatan Bilangan</div>
+                        <svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-auto select-none">
+                            <line x1="130" y1="45" x2="65" y2="140" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="130" y1="45" x2="195" y2="140" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+
+                            <circle cx="130" cy="45" r="34" fill="${q.missing === "whole" ? "#fef08a" : "#ffffff"}" stroke="${q.missing === "whole" ? "#eab308" : "#475569"}" stroke-width="4"/>
+                            <text x="130" y="53" text-anchor="middle" font-family="Nunito" font-size="24" font-weight="800" fill="#1e293b" id="nb-whole-val">
+                                ${q.missing === "whole" ? "?" : q.whole}
+                            </text>
+                            <text x="130" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">KESELURUHAN</text>
+
+                            <circle cx="65" cy="140" r="30" fill="${q.missing === "partA" ? "#fef08a" : "#e0f2fe"}" stroke="${q.missing === "partA" ? "#eab308" : "#0284c7"}" stroke-width="4"/>
+                            <text x="65" y="148" text-anchor="middle" font-family="Nunito" font-size="22" font-weight="800" fill="#0369a1" id="nb-parta-val">
+                                ${q.missing === "partA" ? "?" : q.partA}
+                            </text>
+
+                            <circle cx="195" cy="140" r="30" fill="${q.missing === "partB" ? "#fef08a" : "#fef3c7"}" stroke="${q.missing === "partB" ? "#eab308" : "#d97706"}" stroke-width="4"/>
+                            <text x="195" y="148" text-anchor="middle" font-family="Nunito" font-size="22" font-weight="800" fill="#92400e" id="nb-partb-val">
+                                ${q.missing === "partB" ? "?" : q.partB}
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t-2 border-slate-100 text-center">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Klik bilangan yang tepat untuk melengkapi diagram:</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        ${[1,2,3,4,5,6,7,8,9,10].map(num => `
+                            <button onclick="verifyM2Choice(${num})" class="btn-3d w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-amber-300 hover:bg-amber-400 font-display font-extrabold text-xl text-slate-800 shadow-[0_3px_0_#f59e0b] cursor-pointer">${num}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function verifyM2Choice(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            const target = q[q.missing];
+
+            const track = document.getElementById("nb-cubes-track");
+            const displayA = q.missing === "partA" ? chosen : q.partA;
+            const displayB = q.missing === "partB" ? chosen : q.partB;
+            track.innerHTML =
+                Array(displayA).fill(0).map(() => `<div class="w-8 h-9 rounded-xl bg-sky-500 border-2 border-sky-700 flex items-center justify-center text-white font-bold text-xs animate-pop">1</div>`).join("") +
+                Array(displayB).fill(0).map(() => `<div class="w-8 h-9 rounded-xl bg-amber-400 border-2 border-amber-600 flex items-center justify-center text-amber-950 font-bold text-xs animate-pop">1</div>`).join("");
+
+            if (chosen === target) {
+                if (q.missing === "whole") document.getElementById("nb-whole-val").textContent = chosen;
+                if (q.missing === "partA") document.getElementById("nb-parta-val").textContent = chosen;
+                if (q.missing === "partB") document.getElementById("nb-partb-val").textContent = chosen;
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Belum tepat untuk ${chosen}`, `Perhatikan panjang balok hubung sekarang (${displayA + displayB} balok) dibandingkan keseluruhan ${q.whole}.`);
+            }
+        }
+
+        // --- MODUL 3A: ADDITION INTERACTIVE TEN-FRAME ---
+        function renderM3AddInteractive(stage, q) {
+            stage.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-5 text-center">
+                    <div class="bg-emerald-50/80 rounded-2xl border-2 border-emerald-200 p-5">
+                        <div class="flex items-center justify-center gap-4 text-xs font-extrabold mb-3">
+                            <span class="flex items-center gap-1.5 text-rose-700"><span class="w-3.5 h-3.5 rounded-full bg-rose-500 inline-block"></span> Kelompok 1 (${q.numA})</span>
+                            <span class="flex items-center gap-1.5 text-amber-700"><span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block"></span> Kelompok 2 (<span id="m3-yellow-count">0</span> / ${q.numB})</span>
+                        </div>
+                        <div id="m3-tf-grid" class="grid grid-cols-5 gap-2 bg-slate-800 p-2.5 rounded-2xl max-w-[330px] mx-auto shadow-md">
+                            ${Array(10).fill(0).map((_, i) => `
+                                <div class="aspect-square rounded-xl bg-white flex items-center justify-center">
+                                    ${i < q.numA ? `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-rose-500 border-2 border-rose-700"></span>` : ""}
+                                </div>
+                            `).join("")}
+                        </div>
+                        <div class="mt-4 flex items-center justify-center gap-2">
+                            <button onclick="addYellowCounterM3(-1)" class="btn-3d px-3 py-2 rounded-xl bg-white border border-slate-300 font-bold text-xs text-slate-700 shadow-[0_2px_0_#cbd5e1] cursor-pointer">− Kurangi</button>
+                            <button onclick="addYellowCounterM3(1)" class="btn-3d px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm shadow-[0_2px_0_#d97706] cursor-pointer">+ Tambah Keping Kuning</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-indigo-100 p-4 inline-flex items-center justify-center gap-3 font-display text-2xl sm:text-3xl font-extrabold">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800">${q.numA}</span>
+                        <span class="text-slate-400">+</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-800">${q.numB}</span>
+                        <span class="text-slate-400">=</span>
+                        <span id="m3-sum-box" class="w-14 h-12 rounded-xl bg-indigo-100 border-2 border-dashed border-indigo-400 text-indigo-700 flex items-center justify-center">?</span>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Pilih Hasil Penjumlahannya:</p>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            ${[2,3,4,5,6,7,8,9,10].map(n => `
+                                <button onclick="verifyM3Sum(${n})" class="btn-3d w-12 h-12 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-display font-extrabold text-xl shadow-[0_3px_0_#047857] cursor-pointer">${n}</button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addYellowCounterM3(delta) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            const next = addedYellowCounters + delta;
+            if (next >= 0 && q.numA + next <= 10) {
+                addedYellowCounters = next;
+                playSound("toggle");
+                document.getElementById("m3-yellow-count").textContent = addedYellowCounters;
+                const grid = document.getElementById("m3-tf-grid");
+                grid.innerHTML = Array(10).fill(0).map((_, i) => {
+                    let token = "";
+                    if (i < q.numA) {
+                        token = `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-rose-500 border-2 border-rose-700"></span>`;
+                    } else if (i < q.numA + addedYellowCounters) {
+                        token = `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 border-2 border-amber-600 animate-pop"></span>`;
+                    }
+                    return `<div class="aspect-square rounded-xl bg-white flex items-center justify-center">${token}</div>`;
+                }).join("");
+            }
+        }
+
+        function verifyM3Sum(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (addedYellowCounters !== q.numB) {
+                showFeedback(false, "Tambahkan dulu keping kuningnya!", `Klik '+ Tambah Keping Kuning' sebanyak ${q.numB} kali pada Bingkai Sepuluh.`);
+                return;
+            }
+            if (chosen === q.total) {
+                const box = document.getElementById("m3-sum-box");
+                box.textContent = chosen;
+                box.className = "w-14 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center";
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Hasilnya bukan ${chosen}`, `Hitung seluruh keping merah (${q.numA}) dan kuning (${q.numB}) di Bingkai Sepuluh.`);
+            }
+        }
+
+        // --- MODUL 3B: MISSING ADDEND ---
+        function renderM3MissingAddend(stage, q) {
+            stage.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6 text-center">
+                    <div class="bg-indigo-50/70 rounded-2xl border-2 border-indigo-200 p-5">
+                        <div class="grid grid-cols-5 gap-2 bg-slate-800 p-2.5 rounded-2xl max-w-[330px] mx-auto shadow-md">
+                            ${Array(10).fill(0).map((_, i) => {
+                                let inner = "";
+                                if (i < q.numA) {
+                                    inner = `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-rose-500 border-2 border-rose-700"></span>`;
+                                } else if (i < q.total) {
+                                    inner = `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-dashed border-amber-400 bg-amber-50"></span>`;
+                                }
+                                return `<div class="aspect-square rounded-xl bg-white flex items-center justify-center">${inner}</div>`;
+                            }).join("")}
+                        </div>
+                        <p class="text-xs font-bold text-indigo-800 mt-3">Lingkaran putus-putus menunjukkan keping tambahan untuk mencapai ${q.total}</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 inline-flex items-center justify-center gap-3 font-display text-2xl sm:text-3xl font-extrabold">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800">${q.numA}</span>
+                        <span class="text-slate-400">+</span>
+                        <span id="m3-miss-box" class="w-14 h-12 rounded-xl bg-amber-100 border-2 border-dashed border-amber-500 text-amber-800 flex items-center justify-center">?</span>
+                        <span class="text-slate-400">=</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-indigo-100 text-indigo-800">${q.total}</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        ${[1,2,3,4,5,6,7,8,9].map(n => `
+                            <button onclick="verifyM3Missing(${n})" class="btn-3d w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-extrabold text-xl shadow-[0_3px_0_#3730a3] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function verifyM3Missing(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (chosen === q.numB) {
+                const box = document.getElementById("m3-miss-box");
+                box.textContent = chosen;
+                box.className = "w-14 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center";
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Bukan ${chosen}`, `Hitung ada berapa lingkaran putus-putus kuning di Bingkai Sepuluh.`);
+            }
+        }
+
+        // --- MODUL 4A: SUBTRACTION TAKE AWAY OBJECTS ---
+        function renderM4TakeAway(stage, q) {
+            stage.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6 text-center">
+                    <div class="bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Langkah 1: Coret ${q.takeAway} ${q.itemName}</span>
+                            <span id="m4-cross-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Dicoret: 0 / ${q.takeAway}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-3 py-2">
+                            ${Array(q.startTotal).fill(0).map((_, idx) => `
+                                <button onclick="toggleM4Cross(${idx})" id="m4-obj-${idx}" class="w-15 h-15 sm:w-16 sm:h-16 p-2 rounded-2xl bg-white border-2 border-sky-200 hover:border-rose-400 flex items-center justify-center shadow-2xs cursor-pointer transition-all">
+                                    ${SVG_ASSETS[q.itemKey]}
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 inline-flex items-center justify-center gap-3 font-display text-2xl sm:text-3xl font-extrabold">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-800">${q.startTotal}</span>
+                        <span class="text-rose-500">−</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800">${q.takeAway}</span>
+                        <span class="text-slate-400">=</span>
+                        <span id="m4-rem-box" class="w-14 h-12 rounded-xl bg-amber-100 border-2 border-dashed border-amber-400 text-amber-800 flex items-center justify-center">?</span>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Langkah 2: Pilih Sisa yang Tidak Dicoret:</p>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            ${[1,2,3,4,5,6,7,8,9].map(n => `
+                                <button onclick="verifyM4Remainder(${n})" class="btn-3d w-12 h-12 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-display font-extrabold text-xl shadow-[0_3px_0_#0369a1] cursor-pointer">${n}</button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 4B: TEN FRAME SUBTRACTION ---
+        function renderM4TenFrameSub(stage, q) {
+            stage.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6 text-center">
+                    <div class="bg-sky-50/80 rounded-2xl border-2 border-sky-200 p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">Coret ${q.takeAway} Keping</span>
+                            <span id="m4-cross-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800">Dicoret: 0 / ${q.takeAway}</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2 bg-slate-800 p-2.5 rounded-2xl max-w-[330px] mx-auto shadow-md">
+                            ${Array(10).fill(0).map((_, idx) => {
+                                if (idx < q.startTotal) {
+                                    return `<button onclick="toggleM4Cross(${idx})" id="m4-obj-${idx}" class="aspect-square rounded-xl bg-white flex items-center justify-center cursor-pointer">
+                                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-sky-500 border-2 border-sky-700"></span>
+                                    </button>`;
+                                }
+                                return `<div class="aspect-square rounded-xl bg-white/90"></div>`;
+                            }).join("")}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 inline-flex items-center justify-center gap-3 font-display text-2xl sm:text-3xl font-extrabold">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-800">${q.startTotal}</span>
+                        <span class="text-rose-500">−</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800">${q.takeAway}</span>
+                        <span class="text-slate-400">=</span>
+                        <span id="m4-rem-box" class="w-14 h-12 rounded-xl bg-amber-100 border-2 border-dashed border-amber-400 text-amber-800 flex items-center justify-center">?</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        ${[1,2,3,4,5,6,7,8,9].map(n => `
+                            <button onclick="verifyM4Remainder(${n})" class="btn-3d w-12 h-12 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-display font-extrabold text-xl shadow-[0_3px_0_#0369a1] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleM4Cross(idx) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            crossedItemsState[idx] = !crossedItemsState[idx];
+            playSound("toggle");
+            const el = document.getElementById(`m4-obj-${idx}`);
+            if (crossedItemsState[idx]) el.classList.add("crossed-out", "border-rose-400", "bg-rose-50");
+            else el.classList.remove("crossed-out", "border-rose-400", "bg-rose-50");
+
+            const count = crossedItemsState.filter(Boolean).length;
+            document.getElementById("m4-cross-badge").textContent = `Dicoret: ${count} / ${q.takeAway}`;
+        }
+
+        function verifyM4Remainder(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            const crossed = crossedItemsState.filter(Boolean).length;
+            if (crossed !== q.takeAway) {
+                showFeedback(false, "Coret dulu sesuai jumlah pengurang!", `Klik tepat ${q.takeAway} objek hingga muncul tanda silang merah (saat ini baru ${crossed}).`);
+                return;
+            }
+            if (chosen === q.remaining) {
+                const box = document.getElementById("m4-rem-box");
+                box.textContent = chosen;
+                box.className = "w-14 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center";
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Sisa bukan ${chosen}`, "Hitung kembali benda yang tidak dicoret!");
+            }
+        }
+
+        // --- MODUL 5: BILANGAN ORDINAL ---
+        function renderM5OrdinalClick(stage, q) {
+            const isLeft = q.direction === "left";
+            stage.innerHTML = `
+                <div class="space-y-6 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full ${isLeft ? "bg-purple-100 text-purple-900 border-purple-300" : "bg-rose-100 text-rose-900 border-rose-300"} border font-extrabold text-xs sm:text-sm">
+                        ${isLeft
+                            ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg><span>MULAI KE-1 DARI KIRI</span>`
+                            : `<span>MULAI KE-1 DARI KANAN</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 19l-7-7 7-7" stroke-linecap="round"/></svg>`
+                        }
+                    </div>
+
+                    <div class="bg-slate-50 rounded-3xl border-2 border-slate-200 p-4 overflow-x-auto">
+                        <div class="flex items-center justify-center gap-2 min-w-[460px]">
+                            ${q.lineup.map((item, idx) => `
+                                <button onclick="verifyM5Click(${idx})" id="m5-card-${idx}" class="btn-3d flex-1 min-w-[68px] max-w-[92px] bg-white hover:bg-purple-50 border-2 border-slate-300 hover:border-purple-400 rounded-2xl p-2.5 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#cbd5e1] cursor-pointer">
+                                    ${item.svg}
+                                    <span class="text-[11px] font-extrabold text-slate-700 truncate w-full">${item.name}</span>
+                                    <span id="m5-tag-${idx}" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-600 text-white"></span>
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function verifyM5Click(idx) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            const len = q.lineup.length;
+            const actualPos = q.direction === "left" ? idx + 1 : len - idx;
+
+            if (actualPos === q.targetPos) {
+                const card = document.getElementById(`m5-card-${idx}`);
+                const tag = document.getElementById(`m5-tag-${idx}`);
+                card.className = "flex-1 min-w-[68px] max-w-[92px] bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-2.5 flex flex-col items-center gap-1.5 scale-105";
+                tag.textContent = `Ke-${actualPos}`;
+                tag.classList.remove("hidden");
+                markQuestionSuccess(q.explanation);
+            } else {
+                const dirLabel = q.direction === "left" ? "dari kiri" : "dari kanan";
+                showFeedback(false, `Itu urutan ke-${actualPos} ${dirLabel}`, `Kamu memilih ${q.lineup[idx].name} (ke-${actualPos} ${dirLabel}). Coba cari urutan ke-${q.targetPos} ${dirLabel}!`);
+            }
+        }
+
+        function renderM5OrdinalNumber(stage, q) {
+            const isLeft = q.direction === "left";
+            stage.innerHTML = `
+                <div class="space-y-6 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full ${isLeft ? "bg-purple-100 text-purple-900 border-purple-300" : "bg-rose-100 text-rose-900 border-rose-300"} border font-extrabold text-xs sm:text-sm">
+                        <span>Hitung ${isLeft ? "DARI KIRI ke kanan" : "DARI KANAN ke kiri"}</span>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-3xl border-2 border-slate-200 p-4 overflow-x-auto">
+                        <div class="flex items-center justify-center gap-2 min-w-[460px]">
+                            ${q.lineup.map((item, idx) => {
+                                const isTarget = idx === q.targetIndex;
+                                return `<div class="flex-1 min-w-[68px] max-w-[92px] ${isTarget ? "bg-amber-100 border-3 border-amber-500 ring-2 ring-amber-200 scale-105" : "bg-white border-2 border-slate-200"} rounded-2xl p-2.5 flex flex-col items-center gap-1.5">
+                                    ${item.svg}
+                                    <span class="text-[11px] font-extrabold ${isTarget ? "text-amber-900" : "text-slate-600"} truncate w-full">${item.name}</span>
+                                </div>`;
+                            }).join("")}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(pos => `
+                            <button onclick="verifyM5NumberChoice(${pos})" class="btn-3d px-5 py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-display font-extrabold text-lg shadow-[0_3px_0_#581c87] cursor-pointer">
+                                Ke-${pos}
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function verifyM5NumberChoice(pos) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (pos === q.targetPos) {
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Bukan urutan ke-${pos}`, `Hitung mulai dari ujung ${q.direction === "left" ? "kiri" : "kanan"} hingga sampai ke ${q.targetName}.`);
+            }
+        }
+
+        // --- MODUL 6: BILANGAN LINGKUP 20 ---
+        function renderM6Build20(stage, q) {
+            stage.innerHTML = `
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+                        <div class="bg-indigo-50 rounded-2xl border-2 border-indigo-200 p-4 text-center">
+                            <div class="text-xs font-extrabold uppercase text-indigo-800 mb-2">1 Puluhan = 10</div>
+                            <div class="grid grid-cols-5 gap-1.5 bg-slate-800 p-2 rounded-xl max-w-[240px] mx-auto">
+                                ${Array(10).fill(0).map(() => `<div class="aspect-square rounded-lg bg-white flex items-center justify-center"><span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-indigo-500 border-2 border-indigo-700"></span></div>`).join("")}
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 rounded-2xl border-2 border-amber-200 p-4 text-center">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold uppercase text-amber-800">Satuan (Klik Kotak)</span>
+                                <span id="m6-ones-badge" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-amber-950">0 satuan</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-1.5 bg-slate-800 p-2 rounded-xl max-w-[240px] mx-auto">
+                                ${Array(10).fill(0).map((_, j) => `<button onclick="toggleM6Ones(${j})" id="m6-cell-${j}" class="aspect-square rounded-lg bg-white hover:bg-amber-50 flex items-center justify-center cursor-pointer"></button>`).join("")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t-2 border-slate-100 text-center">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Pilih Bilangan yang Terbentuk:</p>
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                            ${[11,12,13,14,15,16,17,18,19,20].map(n => `
+                                <button onclick="selectChoiceNum(${n})" id="choice-btn-${n}" class="choice-num-btn btn-3d w-12 h-12 rounded-2xl bg-white border-2 border-slate-300 font-display font-extrabold text-lg text-slate-700 shadow-[0_3px_0_#cbd5e1] cursor-pointer">${n}</button>
+                            `).join("")}
+                        </div>
+                        <button onclick="verifyM6Build()" class="btn-3d px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-[0_4px_0_#4338ca] cursor-pointer">
+                            Periksa Bilangan
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleM6Ones(idx) {
+            if (questionSolved) return;
+            tenFrameState[idx] = !tenFrameState[idx];
+            playSound("toggle");
+            const cell = document.getElementById(`m6-cell-${idx}`);
+            cell.innerHTML = tenFrameState[idx]
+                ? `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-400 border-2 border-amber-600 animate-pop"></span>`
+                : "";
+            document.getElementById("m6-ones-badge").textContent = `${tenFrameState.filter(Boolean).length} satuan`;
+        }
+
+        function verifyM6Build() {
+            const q = currentSessionQuestions[currentQuestionIndex];
+            const ones = tenFrameState.filter(Boolean).length;
+            if (ones !== q.ones) {
+                showFeedback(false, "Cek Bingkai Satuan di sebelah kanan!", `Taruh tepat ${q.ones} satuan di bingkai kanan (saat ini baru ${ones} satuan).`);
+                return;
+            }
+            if (selectedNumberChoice !== q.targetNumber) {
+                showFeedback(false, "Bingkai sudah tepat! Pilih angkanya.", `10 dan ${q.ones} satuan adalah ${q.targetNumber}. Klik angka ${q.targetNumber}!`);
+                return;
+            }
+            markQuestionSuccess(q.explanation);
+        }
+
+        function renderM6Read20(stage, q) {
+            stage.innerHTML = `
+                <div class="space-y-6 text-center">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+                        <div class="bg-indigo-50 rounded-2xl border-2 border-indigo-200 p-4">
+                            <div class="text-xs font-extrabold uppercase text-indigo-800 mb-2">10 (1 Puluhan)</div>
+                            <div class="grid grid-cols-5 gap-1.5 bg-slate-800 p-2 rounded-xl max-w-[240px] mx-auto">
+                                ${Array(10).fill(0).map(() => `<div class="aspect-square rounded-lg bg-white flex items-center justify-center"><span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-indigo-500 border-2 border-indigo-700"></span></div>`).join("")}
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 rounded-2xl border-2 border-amber-200 p-4">
+                            <div class="text-xs font-extrabold uppercase text-amber-800 mb-2">${q.ones} Satuan</div>
+                            <div class="grid grid-cols-5 gap-1.5 bg-slate-800 p-2 rounded-xl max-w-[240px] mx-auto">
+                                ${Array(10).fill(0).map((_, j) => `<div class="aspect-square rounded-lg bg-white flex items-center justify-center">${j < q.ones ? `<span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-400 border-2 border-amber-600"></span>` : ""}</div>`).join("")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        ${[11,12,13,14,15,16,17,18,19,20].map(n => `
+                            <button onclick="verifyDirectNumber(${n}, ${q.targetNumber})" class="btn-3d w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-extrabold text-lg shadow-[0_3px_0_#3730a3] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM6PlaceValue(stage, q) {
+            stage.innerHTML = `
+                <div class="space-y-6 text-center max-w-2xl mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-indigo-50 rounded-2xl border-2 border-indigo-200 p-4">
+                            <div class="text-xs font-extrabold uppercase text-indigo-800 mb-2">1 Puluhan = 10</div>
+                            <div class="grid grid-cols-5 gap-1.5 bg-slate-800 p-2 rounded-xl max-w-[220px] mx-auto">
+                                ${Array(10).fill(0).map(() => `<div class="aspect-square rounded-lg bg-white flex items-center justify-center"><span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-indigo-500"></span></div>`).join("")}
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 rounded-2xl border-2 border-amber-200 p-4">
+                            <div class="text-xs font-extrabold uppercase text-amber-800 mb-2">? Satuan</div>
+                            <div class="grid grid-cols-5 gap-1.5 bg-slate-800 p-2 rounded-xl max-w-[220px] mx-auto">
+                                ${Array(10).fill(0).map((_, j) => `<div class="aspect-square rounded-lg bg-white flex items-center justify-center">${j < q.ones ? `<span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-400"></span>` : ""}</div>`).join("")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 inline-flex items-center justify-center gap-2 font-display text-xl sm:text-2xl font-extrabold flex-wrap">
+                        <span class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-900">${q.targetNumber}</span>
+                        <span>=</span>
+                        <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-800">1 Puluhan</span>
+                        <span>dan</span>
+                        <span id="m6-pv-slot" class="w-12 h-11 rounded-xl bg-amber-100 border-2 border-dashed border-amber-500 text-amber-900 flex items-center justify-center">?</span>
+                        <span>Satuan</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        ${[1,2,3,4,5,6,7,8,9,10].map(n => `
+                            <button onclick="verifyM6PlaceValue(${n})" class="btn-3d w-12 h-12 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-extrabold text-lg shadow-[0_3px_0_#d97706] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function verifyM6PlaceValue(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (chosen === q.ones) {
+                const slot = document.getElementById("m6-pv-slot");
+                slot.textContent = chosen;
+                slot.className = "w-12 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center";
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Bukan ${chosen} satuan`, "Hitung keping kuning pada Bingkai Sepuluh sebelah kanan.");
+            }
+        }
+
+        // --- MODUL 7: BENTUK BANGUN DATAR ---
+        function renderM7Shapes(stage, q) {
+            stage.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-6">
+                    <div class="bg-pink-50/70 rounded-2xl border-2 border-pink-200 p-5">
+                        ${q.svg}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="verifyDirectChoice('${opt}')" class="btn-3d py-3.5 px-4 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-display font-extrabold text-base sm:text-lg shadow-[0_3px_0_#be185d] cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 8A: LENGTH COMPARE ---
+        function renderM8Compare(stage, q) {
+            stage.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-5">
+                    <div class="bg-teal-50/70 rounded-2xl border-2 border-teal-200 p-5 sm:p-6">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-rose-600 mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-rose-100 border border-rose-300">GARIS START</span>
+                            <span class="text-slate-500">Semua benda sejajar di garis merah</span>
+                        </div>
+                        <div class="relative border-l-4 border-rose-500 pl-3 space-y-4 py-2">
+                            ${q.items.map(item => `
+                                <button onclick="verifyDirectChoice('${item.label}')" class="btn-3d w-full text-left group flex items-center gap-3 bg-white/90 hover:bg-white p-2 rounded-xl border border-slate-200 cursor-pointer">
+                                    <div style="width: ${item.units * 10}%; background-color: ${item.color};" class="h-9 rounded-r-full flex items-center px-3 text-white font-extrabold text-xs sm:text-sm shadow-2xs group-hover:brightness-110">
+                                        ${item.label}
+                                    </div>
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 8B: LENGTH MEASURE WITH PAPERCLIPS ---
+        function renderM8Measure(stage, q) {
+            const unitPx = window.innerWidth < 640 ? 36 : 48;
+            const objWidth = q.targetClips * unitPx;
+
+            stage.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="bg-teal-50/80 rounded-2xl border-2 border-teal-200 p-5 overflow-x-auto">
+                        <div class="min-w-[360px]">
+                            <div class="relative border-l-4 border-rose-500 pl-2 py-3 space-y-4">
+                                <div style="width: ${objWidth}px; background-color: ${q.objectColor};" class="h-12 rounded-2xl border-2 border-slate-800/20 flex items-center px-3 text-white font-extrabold text-xs sm:text-sm shadow-xs relative">
+                                    <span class="truncate">${q.objectName}</span>
+                                    <div class="absolute right-[-2px] top-0 bottom-[-56px] border-r-2 border-dashed border-rose-500 pointer-events-none"></div>
+                                </div>
+
+                                <div id="m8-clips-track" class="flex items-center min-h-[40px]"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-teal-200">
+                            <span id="m8-clips-label" class="text-sm font-extrabold text-teal-900">Jumlah Klip: 0 klip kertas</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateM8Clips(-1)" class="btn-3d px-3.5 py-2 rounded-xl bg-white border border-slate-300 font-bold text-sm text-slate-700 shadow-[0_2px_0_#cbd5e1] cursor-pointer">− Kurangi</button>
+                                <button onclick="updateM8Clips(1)" class="btn-3d px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-sm shadow-[0_2px_0_#0f766e] cursor-pointer">+ Tambah Klip</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Jadi, berapa klip kertas panjang ${q.objectName}?</p>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            ${[2,3,4,5,6,7,8,9].map(n => `
+                                <button onclick="verifyM8Measure(${n})" class="btn-3d w-12 h-12 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-extrabold text-xl shadow-[0_3px_0_#0f766e] cursor-pointer">${n}</button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateM8Clips(delta) {
+            if (questionSolved) return;
+            const next = placedClipsCount + delta;
+            if (next >= 0 && next <= 9) {
+                placedClipsCount = next;
+                playSound("toggle");
+                const unitPx = window.innerWidth < 640 ? 36 : 48;
+                const track = document.getElementById("m8-clips-track");
+                track.innerHTML = Array(placedClipsCount).fill(0).map(() => `
+                    <div style="width:${unitPx}px" class="h-9 rounded-lg bg-white border-2 border-teal-500 flex items-center justify-center animate-pop shrink-0">
+                        ${SVG_ASSETS.paperclip}
+                    </div>
+                `).join("");
+                document.getElementById("m8-clips-label").textContent = `Jumlah Klip: ${placedClipsCount} klip kertas`;
+            }
+        }
+
+        function verifyM8Measure(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (placedClipsCount !== q.targetClips) {
+                showFeedback(false, "Sejajarkan dulu klip kertasnya!", `Tambahkan atau kurangi klip hingga ujung klip terakhir sejajar garis putus-putus merah (saat ini ada ${placedClipsCount} klip).`);
+                return;
+            }
+            if (chosen === q.targetClips) {
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Bukan ${chosen} klip`, `Hitung barisan klip kertas yang sudah sejajar di bawah ${q.objectName}.`);
+            }
+        }
+
+        // --- HELPER VERIFIKASI UMUM ---
+        function verifyDirectChoice(chosen) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (String(chosen) === String(q.correctAnswer)) {
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Belum tepat untuk "${chosen}"`, "Coba amati kembali gambar dan petunjuk pada soal.");
+            }
+        }
+
+        function verifyDirectNumber(chosen, target) {
+            if (questionSolved) return;
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (chosen === target) {
+                markQuestionSuccess(q.explanation);
+            } else {
+                showFeedback(false, `Bukan ${chosen}`, "Hitung kembali jumlah satuan di sebelah kanan angka 10.");
+            }
+        }
+
+        // ============================================================================
+        // HINT BERTAHAP, UMPAN BALIK, & RINGKASAN AKHIR 10 SOAL
+        // ============================================================================
+        function revealNextHint() {
+            const q = currentSessionQuestions[currentQuestionIndex];
+            if (hintsShown >= q.hints.length) return;
+
+            hintsShown++;
+            playSound("hint");
+
+            document.getElementById("hint-button-label").textContent = `Bantuan (${hintsShown}/${q.hints.length})`;
+            if (hintsShown >= q.hints.length) {
+                const btn = document.getElementById("hint-button");
+                btn.disabled = true;
+                btn.classList.add("opacity-50");
+            }
+
+            const box = document.getElementById("hints-box");
+            box.classList.remove("hidden");
+
+            const item = document.createElement("div");
+            item.className = "animate-pop p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5";
+            item.innerHTML = `
+                <span class="px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 font-extrabold text-[11px] shrink-0">Petunjuk ${hintsShown}</span>
+                <span>${q.hints[hintsShown - 1]}</span>
+            `;
+            box.appendChild(item);
+        }
+
+        function showFeedback(isSuccess, title, message) {
+            const panel = document.getElementById("feedback-panel");
+            const iconBox = document.getElementById("feedback-icon");
+            const titleEl = document.getElementById("feedback-title");
+            const msgEl = document.getElementById("feedback-message");
+
+            panel.classList.remove("hidden", "animate-shake", "bg-emerald-50", "border-emerald-300", "text-emerald-950", "bg-amber-50", "border-amber-300", "text-amber-950");
+
+            if (isSuccess) {
+                panel.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950");
+                iconBox.className = "w-10 h-10 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0";
+                iconBox.innerHTML = SVG_ASSETS.checkCircle;
+                titleEl.className = "font-extrabold text-base sm:text-lg text-emerald-800";
+            } else {
+                playSound("error");
+                void panel.offsetWidth;
+                panel.classList.add("bg-amber-50", "border-amber-300", "text-amber-950", "animate-shake");
+                iconBox.className = "w-10 h-10 rounded-2xl bg-amber-100 flex items-center justify-center shrink-0";
+                iconBox.innerHTML = SVG_ASSETS.infoCircle;
+                titleEl.className = "font-extrabold text-base sm:text-lg text-amber-900";
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function markQuestionSuccess(explanation) {
+            questionSolved = true;
+            playSound("success");
+            launchConfetti();
+
+            sessionCorrectCount++;
+            sessionQuestionResults[currentQuestionIndex] = true;
+            document.getElementById("session-score-text").textContent = `${sessionCorrectCount} / 10`;
+
+            const dots = document.getElementById("question-step-dots").children;
+            if (dots[currentQuestionIndex]) {
+                dots[currentQuestionIndex].className = "h-7 rounded-xl flex items-center justify-center text-xs font-extrabold bg-emerald-500 text-white";
+            }
+
+            showFeedback(true, "Hebat! Jawabanmu Benar!", explanation);
+
+            const nextBtn = document.getElementById("next-question-btn");
+            nextBtn.classList.remove("hidden");
+            document.getElementById("next-btn-label").textContent =
+                currentQuestionIndex + 1 < 10 ? "Soal Berikutnya" : "Lihat Ringkasan Hasil";
+        }
+
+        function handleNextStep() {
+            if (currentQuestionIndex + 1 < 10) {
+                currentQuestionIndex++;
+                loadCurrentQuestion();
+            } else {
+                finishModuleSession();
+            }
+        }
+
+        function finishModuleSession() {
+            playSound("success");
+            launchConfetti();
+
+            const mod = MODULES_META[currentModuleIndex];
+            let earnedStars = 1;
+            let tierText = "Bagus! Terus berlatih agar makin mahir.";
+            if (sessionCorrectCount >= 9) {
+                earnedStars = 3;
+                tierText = "Sempurna! Kamu meraih 3 Bintang Emas!";
+            } else if (sessionCorrectCount >= 6) {
+                earnedStars = 2;
+                tierText = "Hebat! Kamu meraih 2 Bintang!";
+            }
+
+            const prevBest = moduleStarsMap[mod.id] || 0;
+            if (earnedStars > prevBest) {
+                moduleStarsMap[mod.id] = earnedStars;
+            }
+            updateTotalStarsUI();
+
+            document.getElementById("game-play-view").classList.add("hidden");
+            document.getElementById("module-complete-view").classList.remove("hidden");
+            document.getElementById("complete-module-title").textContent = `Modul ${mod.id}: ${mod.title}`;
+            document.getElementById("complete-stars-display").innerHTML = renderStarIcons(earnedStars, 3, "w-10 h-10");
+            document.getElementById("complete-score-value").textContent = `${sessionCorrectCount} / 10`;
+            document.getElementById("complete-star-tier").textContent = tierText;
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function () {
+            document.getElementById("sound-icon-container").innerHTML = SVG_ASSETS.soundOn;
+            initStudentProfileFromUrl();
+            showAdventureMap();
+        };
+    </script>
+</body>
+</html>
