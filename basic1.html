@@ -124,8 +124,9 @@
                     </div>
                 </div>
 
-                <!-- Tombol Kembali ke Portal Utama (Membawa name, grade, avatar, done=basic1 & Auto-Close Tab) -->
-                <a id="portal-home-btn" href="https://sites.google.com/view/belajarsingaporemath/full-page-embed" target="_blank" onclick="returnToPortalHome(event)" class="btn-3d px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-[0_2px_0_#3730a3] flex items-center gap-1.5 cursor-pointer no-underline" title="Kembali ke Portal Utama & Simpan Status Selesai">
+            	<!-- Menghapus target="_blank" agar tetap berada di tab yang sama -->
+            	<a id="portal-home-btn" href="index.html" onclick="returnToPortalHome(event)" class="btn-3d px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-[0_2px_0_#3730a3] flex items-center gap-1.5 cursor-pointer no-underline" title="Kembali ke Portal Utama & Simpan Status Selesai">
+
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span>Home Portal</span>
                 </a>
@@ -315,7 +316,9 @@
                 <button onclick="showAdventureMap()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#0369a1] cursor-pointer">
                     Pilih Modul Lain
                 </button>
-                <a id="complete-portal-btn" href="https://sites.google.com/view/belajarsingaporemath/full-page-embed" target="_blank" onclick="returnToPortalHome(event)" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#3730a3] cursor-pointer no-underline">
+                <!-- Menghapus target="_blank" agar tetap berada di tab yang sama -->
+<a id="complete-portal-btn" href="index.html" onclick="returnToPortalHome(event)" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#3730a3] cursor-pointer no-underline">
+
                     Selesai & Ke Portal
                 </a>
             </div>
@@ -329,7 +332,7 @@
          * INTEGRASI PORTAL UTAMA (BACA PARAMETER URL & NAVIGASI KEMBALI + AUTO-CLOSE)
          * ============================================================================
          */
-        const PORTAL_HOME_URL = "https://sites.google.com/view/belajarsingaporemath/full-page-embed";
+        const PORTAL_HOME_URL = "index.html";
         const CURRENT_LEVEL_ID = "basic1";
         const PROFILE_STORAGE_KEY = "sm_portal_profile_v1";
 
@@ -417,24 +420,13 @@
         }
 
         function returnToPortalHome(event) {
-            playSound("click");
-            if (event) event.preventDefault();
+	    playSound("click");
+	    if (event) event.preventDefault();
 
-            const targetUrl = buildPortalReturnUrl();
-
-            // Buka Portal Utama di tab baru dengan membawa name, grade, avatar, dan done=basic1
-            // Catatan: Tanpa 'noopener' agar browser tetap mengizinkan tab sub-halaman ini menutup dirinya sendiri
-            window.open(targetUrl, "_blank");
-
-            // Otomatis tutup tab sub-halaman ini setelah jeda singkat (tanpa mengubah iframe lama sehingga tidak ada pesan error)
-            setTimeout(() => {
-                try {
-                    window.top.close();
-                } catch (e) {}
-                try {
-                    window.close();
-                } catch (e) {}
-            }, 300);
+	    const targetUrl = buildPortalReturnUrl();
+    
+	    // Redirect langsung di tab yang sama tanpa membuka jendela/tab baru
+	    window.location.href = targetUrl;
         }
 
         /**
