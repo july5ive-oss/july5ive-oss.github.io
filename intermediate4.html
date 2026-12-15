@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Math — Intermediate 4 (Kelas 4 Semester 2 SD)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #FAF9F6;
+            --primary-indigo: #4338CA;
+            --secondary-teal: #0D9488;
+            --accent-amber: #F59E0B;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(67, 56, 202, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 92% 18%, rgba(13, 148, 136, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1E293B;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+            letter-spacing: 0.01em;
+        }
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25) !important;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.65); opacity: 0; }
+            75% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+        .module-card {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+        }
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- =========================================================
+             TOP NAVIGATION HEADER
+             ========================================================= -->
+        <header class="bg-white/95 backdrop-blur-md rounded-3xl shadow-sm border-2 border-indigo-100 p-3.5 sm:p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button onclick="showHomeMap()" title="Kembali ke Peta Petualangan" class="btn-3d w-12 h-12 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white flex items-center justify-center shadow-[0_3px_0_#312E81] shrink-0 cursor-pointer">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 9.5V20h5v-6h4v6h5V9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 id="header-main-title" class="text-lg sm:text-2xl font-bold text-slate-800">Singapore Math — Intermediate 4</h1>
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Kelas 4 Semester 2</span>
+                    </div>
+                    <p id="header-subtitle" class="text-xs sm:text-sm text-slate-500 font-semibold">Kelas 4 Semester 2 • 5 Modul Interaktif CPA</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap ml-auto">
+                <div id="nav-progress-pill" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 font-extrabold text-xs sm:text-sm">
+                    <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+                    <span id="nav-progress-text">Soal 1 / 10</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 font-extrabold text-xs sm:text-sm">
+                    <svg class="w-4 h-4 text-amber-500 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span id="nav-score-text">0 / 15 Bintang</span>
+                </div>
+
+                <button id="nav-reshuffle-btn" onclick="resetCurrentModuleSession()" class="hidden btn-3d items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-[0_3px_0_#115E59] cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4v5h5M20 20v-5h-5M5 9a7 7 0 0112-3l3 3M19 15a7 7 0 01-12 3l-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Acak Soal Baru</span>
+                </button>
+
+                <button onclick="toggleAudio()" title="Suara Efek" class="btn-3d w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 flex items-center justify-center shadow-[0_2px_0_#CBD5E1] cursor-pointer">
+                    <span id="audio-icon-slot"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             VIEW 1: HOME HUB (5 MODUL INTERMEDIATE 4)
+             ========================================================= -->
+        <main id="home-map-view" class="space-y-6">
+            <div class="bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 rounded-3xl p-6 sm:p-7 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-2">
+                        Kurikulum Singapore Math — Intermediate 4
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-2">Peta Petualangan Matematika Kelas 4 Sem 2</h2>
+                    <p class="text-indigo-50 text-sm sm:text-base font-semibold leading-relaxed mb-4">
+                        Kuasai 5 konsep lanjutan: Empat Operasi pada Bilangan Desimal, Geometri (Busur Derajat, Sudut, & Simetri Lipat), Luas & Keliling Bangun Gabungan L, Diagram Batang & Garis, serta Volume Kubus & Balok 3D!
+                    </p>
+                    <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3 max-w-md border border-white/25">
+                        <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+                            <span>Progres Penguasaan Modul</span>
+                            <span id="hub-mastery-label">0 / 5 Modul Selesai</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-indigo-950/40 rounded-full overflow-hidden">
+                            <div id="hub-mastery-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <svg class="hidden sm:block w-56 h-40 absolute right-6 bottom-2 opacity-20 pointer-events-none" viewBox="0 0 220 140">
+                    <!-- Busur derajat -->
+                    <path d="M 20 80 A 35 35 0 0 1 90 80 Z" fill="none" stroke="white" stroke-width="4"/>
+                    <line x1="55" y1="80" x2="78" y2="55" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Kubus Isometrik -->
+                    <polygon points="150,25 185,42 185,82 150,100 115,82 115,42" fill="none" stroke="white" stroke-width="4"/>
+                    <polyline points="115,42 150,60 185,42" fill="none" stroke="white" stroke-width="3"/>
+                    <line x1="150" y1="60" x2="150" y2="100" stroke="white" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- 5 Kartu Modul dirender via JS -->
+            </div>
+        </main>
+
+        <!-- =========================================================
+             VIEW 2: ARENA PERMAINAN INTERAKTIF (10 SOAL PER MODUL)
+             ========================================================= -->
+        <section id="gameplay-view" class="hidden space-y-5">
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-slate-200/80 p-4 sm:px-6">
+                <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-2">
+                    <span id="bar-progress-label">Progres Sesi: Soal 1 dari 10</span>
+                    <span id="bar-score-label" class="text-emerald-600">Benar: 0 / 10</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200 mb-2.5">
+                    <div id="bar-progress-fill" class="h-full bg-gradient-to-r from-indigo-600 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <div id="question-dots-row" class="grid grid-cols-10 gap-1.5"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border-2 border-indigo-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <span id="q-cpa-tag" class="inline-block px-3 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold uppercase tracking-wider">
+                            Concrete • Pictorial • Abstract
+                        </span>
+                        <h3 id="q-prompt-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug"></h3>
+                        <p id="q-subprompt-text" class="text-xs sm:text-sm text-slate-500 font-semibold"></p>
+                    </div>
+
+                    <button id="hint-trigger-btn" onclick="showNextHint()" class="btn-3d shrink-0 self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-sm shadow-[0_3px_0_#D97706] border border-amber-500/40 cursor-pointer">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.75V17h8v-2.25A7 7 0 0012 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="hint-btn-label">Bantuan (0/3)</span>
+                    </button>
+                </div>
+
+                <div id="hints-list-container" class="hidden mt-4 pt-3 border-t-2 border-dashed border-amber-200 space-y-2"></div>
+            </div>
+
+            <div id="workspace-canvas" class="bg-white rounded-3xl shadow-sm border-2 border-teal-200/90 p-5 sm:p-7"></div>
+
+            <div id="feedback-banner" class="hidden rounded-3xl p-5 border-2 transition-all">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-badge-icon" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"></div>
+                        <div>
+                            <h4 id="feedback-heading" class="font-bold text-base sm:text-lg">Tepat Sekali!</h4>
+                            <p id="feedback-desc" class="text-sm font-semibold leading-relaxed mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button id="next-q-btn" onclick="advanceQuestion()" class="hidden btn-3d shrink-0 w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="next-q-btn-text">Soal Berikutnya</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: RINGKASAN MODUL
+             ========================================================= -->
+        <section id="module-summary-view" class="hidden bg-white rounded-3xl shadow-lg border-2 border-amber-200 p-7 sm:p-10 text-center max-w-xl mx-auto">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-indigo-700 to-teal-500 flex items-center justify-center shadow-lg shadow-indigo-200">
+                <svg class="w-11 h-11 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-extrabold uppercase tracking-wider mb-2">
+                Ringkasan Modul Selesai
+            </span>
+            <h2 id="summary-module-title" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Empat Operasi pada Bilangan Desimal</h2>
+            <p class="text-slate-600 text-sm sm:text-base font-semibold mb-6">
+                Luar biasa! Kamu telah menyelesaikan 10 tantangan pada modul ini.
+            </p>
+
+            <div class="bg-amber-50 border-2 border-amber-200 px-6 py-5 rounded-3xl mb-7 space-y-2">
+                <div id="summary-stars-row" class="flex items-center justify-center gap-2"></div>
+                <div class="font-display font-bold text-2xl text-amber-900">
+                    Skor Sesi: <span id="summary-score-val">10 / 10</span>
+                </div>
+                <div id="summary-tier-badge" class="text-xs font-extrabold text-amber-700"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="resetCurrentModuleSession()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-base shadow-[0_4px_0_#312E81] cursor-pointer">
+                    Ulangi Modul (10 Soal Baru)
+                </button>
+                <button onclick="showHomeMap()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-base shadow-[0_4px_0_#115E59] cursor-pointer">
+                    Kembali ke Peta
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * HELPER FORMAT BILANGAN & DESIMAL INDONESIA + KOLEKSI GRAFIK SVG BERSIH
+         * ============================================================================
+         */
+        function fmtNum(n) {
+            return n.toLocaleString("id-ID");
+        }
+        function fmtDec(n, places = null) {
+            if (places !== null) {
+                return Number(n).toFixed(places).replace(".", ",");
+            }
+            return String(n).replace(".", ",");
+        }
+        function fmtRp(n) {
+            return "Rp" + n.toLocaleString("id-ID");
+        }
+        const NAMES_ID = ["Andi", "Budi", "Citra", "Dina", "Edo", "Farah", "Gilang", "Hana", "Indra", "Kiki"];
+
+        const SVG_ASSETS = {
+            soundOn: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round"/></svg>`,
+            soundOff: `<svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+            check: `<svg class="w-6 h-6 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            alert: `<svg class="w-6 h-6 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+
+            moduleIcons: {
+                1: `<svg class="w-7 h-7 text-indigo-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="6" width="24" height="20" rx="4"/><text x="16" y="20" text-anchor="middle" font-family="Fredoka" font-size="11" font-weight="700" fill="currentColor" stroke="none">0,25</text></svg>`,
+                2: `<svg class="w-7 h-7 text-rose-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 23 A 12 12 0 0 1 28 23 Z"/><line x1="16" y1="23" x2="23" y2="14" stroke-linecap="round"/></svg>`,
+                3: `<svg class="w-7 h-7 text-teal-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 6h10v10h10v10H6V6z" fill="currentColor" fill-opacity="0.2"/></svg>`,
+                4: `<svg class="w-7 h-7 text-blue-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="5,23 12,15 19,18 27,8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15" r="2.5" fill="currentColor"/><circle cx="19" cy="18" r="2.5" fill="currentColor"/><circle cx="27" cy="8" r="2.5" fill="currentColor"/></svg>`,
+                5: `<svg class="w-7 h-7 text-amber-600" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="16,4 27,10 27,22 16,28 5,22 5,10" fill="currentColor" fill-opacity="0.18"/><polyline points="5,10 16,16 27,10"/><line x1="16" y1="16" x2="16" y2="28"/></svg>`
+            }
+        };
+
+        /**
+         * ============================================================================
+         * CUSTOM SVG MANIPULATIVES:
+         * 1) 180° Protractor (Busur Derajat)
+         * 2) 8x6 Line Symmetry Grid Builder
+         * 3) Composite Rectilinear L-Shape Diagram
+         * 4) Scaled Line Graph & Grouped Bar Graph
+         * 5) 3D Isometric Stacked Unit Cubes & Cuboid Tank
+         * ============================================================================
+         */
+
+        // 1. Custom 180° Protractor SVG (Busur Derajat)
+        function buildProtractorSVG(angleDeg, interactive = false) {
+            const cx = 200, cy = 185, rOuter = 148, rInner = 112;
+            let ticks = "";
+            for (let deg = 0; deg <= 180; deg += 5) {
+                const rad = (180 - deg) * Math.PI / 180;
+                const isMajor = deg % 10 === 0;
+                const rStart = isMajor ? rOuter - 16 : rOuter - 9;
+                const x1 = cx + rStart * Math.cos(rad);
+                const y1 = cy - rStart * Math.sin(rad);
+                const x2 = cx + rOuter * Math.cos(rad);
+                const y2 = cy - rOuter * Math.sin(rad);
+
+                ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? "#1E293B" : "#64748B"}" stroke-width="${isMajor ? 2 : 1.1}"/>`;
+
+                if (deg % 20 === 0) {
+                    const lx = cx + (rOuter - 28) * Math.cos(rad);
+                    const ly = cy - (rOuter - 28) * Math.sin(rad) + 4;
+                    ticks += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="Fredoka" font-size="10.5" font-weight="700" fill="#1E293B">${deg}°</text>`;
+                }
+            }
+
+            const rayRad = (180 - angleDeg) * Math.PI / 180;
+            const rx = cx + (rOuter + 12) * Math.cos(rayRad);
+            const ry = cy - (rOuter + 12) * Math.sin(rayRad);
+
+            // Angle arc
+            const rArc = 42;
+            const ax = cx + rArc * Math.cos(rayRad);
+            const ay = cy - rArc * Math.sin(rayRad);
+
+            return `
+                <svg viewBox="0 0 400 212" class="w-full max-w-lg mx-auto select-none">
+                    <!-- Badan Busur Derajat Transparan -->
+                    <path d="M ${cx - rOuter} ${cy} A ${rOuter} ${rOuter} 0 0 1 ${cx + rOuter} ${cy} Z" fill="#E0E7FF" fill-opacity="0.55" stroke="#4338CA" stroke-width="3"/>
+                    <path d="M ${cx - rInner} ${cy} A ${rInner} ${rInner} 0 0 1 ${cx + rInner} ${cy}" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+                    ${ticks}
+                    <!-- Busur Sudut Oranye -->
+                    ${angleDeg > 0 ? `<path d="M ${cx + rArc} ${cy} A ${rArc} ${rArc} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#F59E0B" stroke-width="4.5"/>` : ""}
+                    <!-- Kaki Sudut Dasar (0°) -->
+                    <line x1="${cx}" y1="${cy}" x2="${cx + rOuter + 14}" y2="${cy}" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Kaki Sudut Kedua -->
+                    <line x1="${cx}" y1="${cy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="${cx}" cy="${cy}" r="6.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+            `;
+        }
+
+        // 2. Custom 8x6 Line Symmetry Grid SVG (Left half = target, Right half = interactive mirror)
+        function buildSymmetryGridSVG(leftCellsSet, rightCellsSet) {
+            const rows = 6, cols = 8, cell = 38, pad = 16;
+            const w = cols * cell + pad * 2;
+            const h = rows * cell + pad * 2;
+            const midX = pad + 4 * cell;
+
+            let cellsHtml = "";
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const x = pad + c * cell;
+                    const y = pad + r * cell;
+                    const isLeft = c < 4;
+                    const key = `${r},${c}`;
+                    if (isLeft) {
+                        const filled = leftCellsSet.has(key);
+                        cellsHtml += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${filled ? "#4338CA" : "#FFFFFF"}" stroke="#94A3B8" stroke-width="1.3"/>`;
+                    } else {
+                        const filled = rightCellsSet.has(key);
+                        cellsHtml += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${filled ? "#0D9488" : "#F8FAFC"}" stroke="#94A3B8" stroke-width="1.3" onclick="toggleSymmetryCell(${r}, ${c})" style="cursor:pointer"/>`;
+                    }
+                }
+            }
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-[340px] mx-auto select-none">
+                    ${cellsHtml}
+                    <!-- Garis Simetri Lipat Vertikal Merah Putus-putus -->
+                    <line x1="${midX}" y1="${pad - 8}" x2="${midX}" y2="${pad + rows * cell + 8}" stroke="#E11D48" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"/>
+                    <text x="${midX}" y="${h - 2}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#BE123C">Sumbu Simetri Lipat</text>
+                </svg>
+            `;
+        }
+
+        // 3. Custom L-Shape Composite Figure SVG
+        function buildLShapeSVG(topW, leftH, rightH, bottomW, showSplit = false, labels = {}) {
+            // Normalized coordinates for crisp L-shape
+            const x0 = 70, y0 = 30;
+            const scale = 14;
+            const W = Math.min(240, bottomW * scale);
+            const H = Math.min(165, leftH * scale);
+            const wTop = Math.max(55, Math.min(W - 55, topW * scale));
+            const hRight = Math.max(45, Math.min(H - 45, rightH * scale));
+            const yStep = y0 + (H - hRight);
+
+            return `
+                <svg viewBox="0 0 380 230" class="w-full max-w-md mx-auto select-none">
+                    <!-- Bangun L -->
+                    <polygon points="${x0},${y0} ${x0 + wTop},${y0} ${x0 + wTop},${yStep} ${x0 + W},${yStep} ${x0 + W},${y0 + H} ${x0},${y0 + H}"
+                             fill="#CCFBF1" stroke="#0F766E" stroke-width="3.5" stroke-linejoin="round"/>
+                    ${showSplit ? `<line x1="${x0 + wTop}" y1="${yStep}" x2="${x0 + wTop}" y2="${y0 + H}" stroke="#E11D48" stroke-width="3" stroke-dasharray="5 4"/>` : ""}
+
+                    <!-- Label Sisi Atas -->
+                    <text x="${x0 + wTop / 2}" y="${y0 - 8}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0F172A">${labels.top || `${topW} cm`}</text>
+                    <!-- Label Sisi Kiri -->
+                    <text x="${x0 - 10}" y="${y0 + H / 2 + 4}" text-anchor="end" font-family="Fredoka" font-size="13" font-weight="700" fill="#0F172A">${labels.left || `${leftH} cm`}</text>
+                    <!-- Label Sisi Kanan Bawah -->
+                    <text x="${x0 + W + 10}" y="${yStep + hRight / 2 + 4}" text-anchor="start" font-family="Fredoka" font-size="13" font-weight="700" fill="#0F172A">${labels.right || `${rightH} cm`}</text>
+                    <!-- Label Sisi Bawah -->
+                    <text x="${x0 + W / 2}" y="${y0 + H + 20}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0F172A">${labels.bottom || `${bottomW} cm`}</text>
+                    <!-- Label Sisi Mendatar Tengah -->
+                    ${labels.midH ? `<text x="${x0 + wTop + (W - wTop) / 2}" y="${yStep - 7}" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#E11D48">${labels.midH}</text>` : ""}
+                    <!-- Label Sisi Tegak Tengah -->
+                    ${labels.midV ? `<text x="${x0 + wTop + 8}" y="${y0 + (H - hRight) / 2 + 4}" text-anchor="start" font-family="Fredoka" font-size="13" font-weight="700" fill="#E11D48">${labels.midV}</text>` : ""}
+                </svg>
+            `;
+        }
+
+        // 4. Custom Line Graph SVG (Diagram Garis)
+        function buildLineGraphSVG(title, yLabel, minVal, maxVal, stepVal, points) {
+            const left = 56, right = 425, top = 36, bottom = 185;
+            const chartW = right - left, chartH = bottom - top;
+
+            let gridLines = "";
+            for (let v = minVal; v <= maxVal; v += stepVal) {
+                const y = bottom - ((v - minVal) / (maxVal - minVal)) * chartH;
+                gridLines += `
+                    <line x1="${left}" y1="${y.toFixed(1)}" x2="${right}" y2="${y.toFixed(1)}" stroke="${v === minVal ? "#334155" : "#CBD5E1"}" stroke-width="${v === minVal ? 2.5 : 1.2}" ${v === minVal ? "" : 'stroke-dasharray="3 3"'}/>
+                    <text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Fredoka" font-size="11" font-weight="700" fill="#334155">${v}</text>
+                `;
+            }
+
+            const slotW = chartW / (points.length - 1);
+            const coords = points.map((p, idx) => ({
+                x: left + idx * slotW,
+                y: bottom - ((p.val - minVal) / (maxVal - minVal)) * chartH,
+                label: p.label,
+                val: p.val
+            }));
+
+            const polyStr = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+            const dotsHtml = coords.map(c => `
+                <line x1="${c.x.toFixed(1)}" y1="${top}" x2="${c.x.toFixed(1)}" y2="${bottom}" stroke="#E2E8F0" stroke-width="1"/>
+                <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="${c.x.toFixed(1)}" y="${bottom + 18}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#1E293B">${c.label}</text>
+            `).join("");
+
+            return `
+                <svg viewBox="0 0 455 215" class="w-full max-w-xl mx-auto select-none">
+                    <text x="235" y="18" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#1E293B">${title}</text>
+                    <text x="14" y="112" text-anchor="middle" transform="rotate(-90 14 112)" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#475569">${yLabel}</text>
+                    ${gridLines}
+                    <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="#334155" stroke-width="2.5"/>
+                    ${dotsHtml}
+                    <polyline points="${polyStr}" fill="none" stroke="#2563EB" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            `;
+        }
+
+        // 5. Custom Grouped Bar Graph SVG (Diagram Batang Ganda)
+        function buildGroupedBarGraphSVG(title, yLabel, maxVal, stepVal, groups, legendA, legendB) {
+            const left = 54, right = 425, top = 46, bottom = 185;
+            const chartW = right - left, chartH = bottom - top;
+
+            let gridLines = "";
+            for (let v = 0; v <= maxVal; v += stepVal) {
+                const y = bottom - (v / maxVal) * chartH;
+                gridLines += `
+                    <line x1="${left}" y1="${y.toFixed(1)}" x2="${right}" y2="${y.toFixed(1)}" stroke="${v === 0 ? "#334155" : "#CBD5E1"}" stroke-width="${v === 0 ? 2.5 : 1.2}" ${v === 0 ? "" : 'stroke-dasharray="3 3"'}/>
+                    <text x="${left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Fredoka" font-size="11" font-weight="700" fill="#334155">${v}</text>
+                `;
+            }
+
+            const slotW = chartW / groups.length;
+            const barW = Math.min(24, slotW * 0.28);
+            let barsHtml = "";
+            groups.forEach((g, idx) => {
+                const cx = left + idx * slotW + slotW / 2;
+                const hA = (g.valA / maxVal) * chartH;
+                const hB = (g.valB / maxVal) * chartH;
+                barsHtml += `
+                    <rect x="${(cx - barW - 2).toFixed(1)}" y="${(bottom - hA).toFixed(1)}" width="${barW}" height="${hA.toFixed(1)}" rx="3" fill="#4338CA" stroke="#1E293B" stroke-width="1.4"/>
+                    <rect x="${(cx + 2).toFixed(1)}" y="${(bottom - hB).toFixed(1)}" width="${barW}" height="${hB.toFixed(1)}" rx="3" fill="#0D9488" stroke="#1E293B" stroke-width="1.4"/>
+                    <text x="${cx.toFixed(1)}" y="${bottom + 18}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#1E293B">${g.name}</text>
+                `;
+            });
+
+            return `
+                <svg viewBox="0 0 450 218" class="w-full max-w-xl mx-auto select-none">
+                    <text x="235" y="17" text-anchor="middle" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#1E293B">${title}</text>
+                    <!-- Legenda -->
+                    <rect x="135" y="25" width="12" height="12" rx="3" fill="#4338CA"/>
+                    <text x="151" y="35" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#1E293B">${legendA}</text>
+                    <rect x="245" y="25" width="12" height="12" rx="3" fill="#0D9488"/>
+                    <text x="261" y="35" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#1E293B">${legendB}</text>
+
+                    <text x="14" y="116" text-anchor="middle" transform="rotate(-90 14 116)" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#475569">${yLabel}</text>
+                    ${gridLines}
+                    <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="#334155" stroke-width="2.5"/>
+                    ${barsHtml}
+                </svg>
+            `;
+        }
+
+        // 6. Custom 3D Isometric Stacked Unit Cubes SVG (Volume in cm³)
+        function buildIsometricCubeStackSVG(heightGrid) {
+            // heightGrid[x][y] = number of cubes stacked at (x, y)
+            // Sort back-to-front (x + y ascending) for proper painter's algorithm occlusion
+            const ox = 180, oy = 165;
+            const dx = 28, dy = 15, dz = 30;
+            const cubes = [];
+            for (let x = 0; x < heightGrid.length; x++) {
+                for (let y = 0; y < heightGrid[x].length; y++) {
+                    const h = heightGrid[x][y];
+                    for (let z = 0; z < h; z++) {
+                        cubes.push({ x, y, z });
+                    }
+                }
+            }
+            cubes.sort((a, b) => (a.x + a.y - b.x - b.y) || (a.z - b.z));
+
+            let polygons = "";
+            cubes.forEach(({ x, y, z }) => {
+                const cx = ox + (x - y) * dx;
+                const cy = oy + (x + y) * dy - z * dz;
+
+                const topPts = `${cx},${cy - dz} ${cx + dx},${cy - dz + dy} ${cx},${cy - dz + 2 * dy} ${cx - dx},${cy - dz + dy}`;
+                const leftPts = `${cx - dx},${cy - dz + dy} ${cx},${cy - dz + 2 * dy} ${cx},${cy + 2 * dy} ${cx - dx},${cy + dy}`;
+                const rightPts = `${cx},${cy - dz + 2 * dy} ${cx + dx},${cy - dz + dy} ${cx + dx},${cy + dy} ${cx},${cy + 2 * dy}`;
+
+                polygons += `
+                    <polygon points="${leftPts}" fill="#D97706" stroke="#78350F" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polygon points="${rightPts}" fill="#F59E0B" stroke="#78350F" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polygon points="${topPts}" fill="#FDE68A" stroke="#78350F" stroke-width="1.6" stroke-linejoin="round"/>
+                `;
+            });
+
+            return `
+                <svg viewBox="0 0 360 220" class="w-full max-w-md h-52 mx-auto select-none">
+                    ${polygons}
+                    <text x="180" y="212" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#78350F">1 kubus satuan = 1 cm³ (Perhatikan kubus yang tersembunyi di lapisan bawah!)</text>
+                </svg>
+            `;
+        }
+
+        // 7. Custom 3D Isometric Cuboid / Water Tank SVG
+        function buildIsometricCuboidSVG(pLabel, lLabel, tLabel, waterRatio = 0) {
+            // Isometric cuboid vertices
+            const x0 = 110, y0 = 145;
+            const w = 120, dX = 52, dY = -30, h = 85;
+
+            const pBL = [x0, y0];
+            const pBR = [x0 + w, y0];
+            const pTR = [x0 + w, y0 - h];
+            const pTL = [x0, y0 - h];
+
+            const bBL = [x0 + dX, y0 + dY];
+            const bBR = [x0 + w + dX, y0 + dY];
+            const bTR = [x0 + w + dX, y0 - h + dY];
+            const bTL = [x0 + dX, y0 - h + dY];
+
+            let waterSvg = "";
+            if (waterRatio > 0) {
+                const wh = h * waterRatio;
+                const wTL = [x0, y0 - wh];
+                const wTR = [x0 + w, y0 - wh];
+                const wbTL = [x0 + dX, y0 - wh + dY];
+                const wbTR = [x0 + w + dX, y0 - wh + dY];
+
+                waterSvg = `
+                    <polygon points="${pBL} ${pBR} ${wTR} ${wTL}" fill="#38BDF8" fill-opacity="0.45"/>
+                    <polygon points="${pBR} ${bBR} ${wbTR} ${wTR}" fill="#0284C7" fill-opacity="0.45"/>
+                    <polygon points="${wTL} ${wTR} ${wbTR} ${wbTL}" fill="#7DD3FC" fill-opacity="0.65" stroke="#0284C7" stroke-width="1.8"/>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 360 195" class="w-full max-w-md h-48 mx-auto select-none">
+                    <!-- Garis belakang tersembunyi -->
+                    <line x1="${pBL[0]}" y1="${pBL[1]}" x2="${bBL[0]}" y2="${bBL[1]}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="${bBL[0]}" y1="${bBL[1]}" x2="${bBR[0]}" y2="${bBR[1]}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="${bBL[0]}" y1="${bBL[1]}" x2="${bTL[0]}" y2="${bTL[1]}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+
+                    ${waterSvg}
+
+                    <!-- Sisi luar Balok / Tangki -->
+                    <polygon points="${pBL} ${pBR} ${pTR} ${pTL}" fill="${waterRatio > 0 ? "none" : "#FEF3C7"}" fill-opacity="0.5" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                    <polygon points="${pTL} ${pTR} ${bTR} ${bTL}" fill="${waterRatio > 0 ? "none" : "#FDE68A"}" fill-opacity="0.5" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+                    <polygon points="${pBR} ${bBR} ${bTR} ${pTR}" fill="${waterRatio > 0 ? "none" : "#F59E0B"}" fill-opacity="0.35" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+
+                    <!-- Label Dimensi -->
+                    <text x="${x0 + w / 2}" y="${y0 + 22}" text-anchor="middle" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#1E293B">${pLabel}</text>
+                    <text x="${x0 + w + dX / 2 + 24}" y="${y0 + dY / 2 + 12}" text-anchor="start" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#0F766E">${lLabel}</text>
+                    <text x="${x0 - 12}" y="${y0 - h / 2 + 4}" text-anchor="end" font-family="Fredoka" font-size="13.5" font-weight="700" fill="#4338CA">${tLabel}</text>
+                </svg>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * METADATA 5 MODUL KURIKULUM SINGAPORE MATH INTERMEDIATE 4 (KELAS 4 SEM 2)
+         * ============================================================================
+         */
+        const MODULES_INT4 = [
+            {
+                id: 1,
+                title: "Empat Operasi pada Bilangan Desimal",
+                enTitle: "Four Operations on Decimals & Bar Models",
+                accent: "indigo",
+                description: "Penjumlahan & pengurangan desimal bersusun (sejajar koma), perkalian & pembagian desimal dengan 1 angka, pergeseran koma ×10/÷10, & Bar Model."
+            },
+            {
+                id: 2,
+                title: "Geometri",
+                enTitle: "Protractor Angles, Triangles, Quadrilaterals & Symmetry",
+                accent: "rose",
+                description: "Membaca & mengatur Busur Derajat 180°, sudut pada garis lurus (180°) & satu titik (360°), sifat segitiga & segi empat, serta Simetri Lipat Grid."
+            },
+            {
+                id: 3,
+                title: "Luas dan Keliling",
+                enTitle: "Composite Rectilinear Figures, Squares & Rectangles",
+                accent: "teal",
+                description: "Menentukan sisi yang hilang & luas bangun gabungan berbentuk L, hubungan luas & keliling persegi, serta soal cerita bingkai/jalan setapak."
+            },
+            {
+                id: 4,
+                title: "Diagram Batang dan Garis",
+                enTitle: "Line Graphs & Grouped Bar Graphs Analysis",
+                accent: "blue",
+                description: "Membaca Diagram Garis (perubahan tren & kenaikan tertinggi antar selang waktu) serta Diagram Batang Ganda perbandingan dua kelompok."
+            },
+            {
+                id: 5,
+                title: "Volume",
+                enTitle: "Unit Cubes, Cuboids, Conversions & Liquid Tanks",
+                accent: "amber",
+                description: "Menghitung tumpukan kubus satuan 3D (termasuk lapisan tersembunyi), volume balok & kubus, mencari tinggi balok, & tangki air terisi sebagian."
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * PROCEDURAL QUESTION GENERATOR ENGINE (10 SOAL UNIK PER MODUL = 50 DINAMIS)
+         * ============================================================================
+         */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        function pickOne(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+        function shuffle(arr) {
+            const c = [...arr];
+            for (let i = c.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [c[i], c[j]] = [c[j], c[i]];
+            }
+            return c;
+        }
+        function uniqueNumericChoices(correct, candidates, minVal = 1, maxVal = 99999) {
+            const set = new Set([correct]);
+            for (const c of candidates) {
+                if (c >= minVal && c <= maxVal && c !== correct) set.add(c);
+                if (set.size === 4) break;
+            }
+            while (set.size < 4) {
+                const delta = pickOne([-20, -10, -5, -4, -2, -1, 1, 2, 4, 5, 10, 20]);
+                const cand = correct + delta;
+                if (cand >= minVal && cand <= maxVal) set.add(cand);
+            }
+            return Array.from(set).sort((a, b) => a - b);
+        }
+
+        function generate10QuestionsForModule(moduleId) {
+            const list = [];
+            let lastSig = "";
+            for (let i = 0; i < 10; i++) {
+                let q = null;
+                let guard = 0;
+                while (guard < 40) {
+                    q = createModuleQuestion(moduleId, i);
+                    if (q.signature !== lastSig) break;
+                    guard++;
+                }
+                lastSig = q.signature;
+                list.push(q);
+            }
+            return list;
+        }
+
+        function createModuleQuestion(modId, step) {
+            switch (modId) {
+                case 1: return genMod1DecimalOps(step);
+                case 2: return genMod2Geometry(step);
+                case 3: return genMod3AreaPerim(step);
+                case 4: return genMod4Graphs(step);
+                case 5: return genMod5Volume(step);
+            }
+        }
+
+        // --- MODUL 1: EMPAT OPERASI PADA BILANGAN DESIMAL ---
+        function genMod1DecimalOps(step) {
+            const subtype = step < 3 ? "dec_col_addsub" : (step < 6 ? "dec_mul_div_1d" : (step < 8 ? "dec_shift_10" : "dec_bar_word"));
+
+            if (subtype === "dec_col_addsub") {
+                const isAdd = step % 2 === 0;
+                if (isAdd) {
+                    const a = +(randInt(11, 24) + randInt(35, 89) / 100).toFixed(2);
+                    const b = +(randInt(5, 14) + randInt(25, 85) / 100).toFixed(2);
+                    const ans = +(a + b).toFixed(2);
+                    const opts = shuffle([
+                        fmtDec(ans, 2),
+                        fmtDec(+(ans + 0.1).toFixed(2), 2),
+                        fmtDec(+(ans - 0.1).toFixed(2), 2),
+                        fmtDec(+(ans + 1).toFixed(2), 2)
+                    ]);
+                    return {
+                        type: "m1_dec_col",
+                        signature: `m1_ca_${a}_${b}`,
+                        cpaTag: "Pictorial (Penjumlahan Desimal Bersusun)",
+                        prompt: `Hitunglah hasil penjumlahan bersusun: ${fmtDec(a, 2)} + ${fmtDec(b, 2)} = ?`,
+                        subprompt: "Sejajarkan tanda koma desimal pada kolom Satuan, Persepuluhan, dan Perseratusan.",
+                        isAdd: true, topStr: fmtDec(a, 2), botStr: fmtDec(b, 2), answer: fmtDec(ans, 2), options: opts,
+                        hints: [
+                            `Perseratusan: jumlahkan dua angka paling kanan dan simpan jika ≥ 10.`,
+                            `Pastikan tanda koma hasil berada lurus di bawah tanda koma soal.`,
+                            `${fmtDec(a, 2)} + ${fmtDec(b, 2)} = ${fmtDec(ans, 2)}.`
+                        ],
+                        explanation: `${fmtDec(a, 2)} + ${fmtDec(b, 2)} = ${fmtDec(ans, 2)}.`
+                    };
+                } else {
+                    const a = randInt(15, 25);
+                    const b = +(randInt(4, 12) + randInt(24, 88) / 100).toFixed(2);
+                    const ans = +(a - b).toFixed(2);
+                    const opts = shuffle([
+                        fmtDec(ans, 2),
+                        fmtDec(+(ans + 0.1).toFixed(2), 2),
+                        fmtDec(+(ans - 0.1).toFixed(2), 2),
+                        fmtDec(+(ans + 1).toFixed(2), 2)
+                    ]);
+                    return {
+                        type: "m1_dec_col",
+                        signature: `m1_cs_${a}_${b}`,
+                        cpaTag: "Pictorial (Pengurangan Desimal Meminjam Lintas Nol)",
+                        prompt: `Hitunglah hasil pengurangan bersusun: ${fmtDec(a, 2)} − ${fmtDec(b, 2)} = ?`,
+                        subprompt: `Tuliskan ${a} sebagai ${fmtDec(a, 2)} agar memiliki 2 angka di belakang koma.`,
+                        isAdd: false, topStr: fmtDec(a, 2), botStr: fmtDec(b, 2), answer: fmtDec(ans, 2), options: opts,
+                        hints: [
+                            `Pinjam 1 dari Satuan menjadi 10 Persepuluhan, lalu pinjam 1 ke Perseratusan.`,
+                            `Kurangkan mulai dari kolom paling kanan (Perseratusan).`,
+                            `${fmtDec(a, 2)} − ${fmtDec(b, 2)} = ${fmtDec(ans, 2)}.`
+                        ],
+                        explanation: `${fmtDec(a, 2)} − ${fmtDec(b, 2)} = ${fmtDec(ans, 2)}.`
+                    };
+                }
+            } else if (subtype === "dec_mul_div_1d") {
+                const isMul = step % 2 === 0;
+                if (isMul) {
+                    const a = +(randInt(2, 6) + randInt(15, 75) / 100).toFixed(2);
+                    const m = pickOne([3, 4, 5]);
+                    const ans = +(a * m).toFixed(2);
+                    const opts = shuffle([
+                        fmtDec(ans, 2),
+                        fmtDec(+(ans + 0.2).toFixed(2), 2),
+                        fmtDec(+(ans * 10).toFixed(1), 1),
+                        fmtDec(+(ans - 0.4).toFixed(2), 2)
+                    ]);
+                    return {
+                        type: "m1_dec_op_box",
+                        signature: `m1_mul_${a}_${m}`,
+                        cpaTag: "Pictorial → Abstract (Perkalian Desimal)",
+                        prompt: `Hitung hasil perkalian desimal: ${fmtDec(a, 2)} × ${m} = ?`,
+                        subprompt: "Kalikan seperti bilangan bulat, lalu letakkan 2 angka di belakang koma!",
+                        expr: `${fmtDec(a, 2)} × ${m} = ?`,
+                        answer: fmtDec(ans, 2), options: opts,
+                        hints: [
+                            `Hitung ${Math.round(a * 100)} × ${m} = ${Math.round(ans * 100)}.`,
+                            `Karena ${fmtDec(a, 2)} memiliki 2 angka di belakang koma, geser koma 2 langkah ke kiri.`,
+                            `Hasilnya adalah ${fmtDec(ans, 2)}.`
+                        ],
+                        explanation: `${fmtDec(a, 2)} × ${m} = ${fmtDec(ans, 2)}.`
+                    };
+                } else {
+                    const div = pickOne([3, 4, 5]);
+                    const quot = +(randInt(2, 5) + randInt(15, 85) / 100).toFixed(2);
+                    const dividend = +(quot * div).toFixed(2);
+                    const opts = shuffle([
+                        fmtDec(quot, 2),
+                        fmtDec(+(quot + 0.1).toFixed(2), 2),
+                        fmtDec(+(quot - 0.1).toFixed(2), 2),
+                        fmtDec(+(quot * 10).toFixed(1), 1)
+                    ]);
+                    return {
+                        type: "m1_dec_op_box",
+                        signature: `m1_div_${dividend}_${div}`,
+                        cpaTag: "Pictorial → Abstract (Pembagian Desimal)",
+                        prompt: `Hitung hasil pembagian desimal: ${fmtDec(dividend, 2)} ÷ ${div} = ?`,
+                        subprompt: "Bagi dari Satuan ke Persepuluhan dan Perseratusan dengan koma sejajar.",
+                        expr: `${fmtDec(dividend, 2)} ÷ ${div} = ?`,
+                        answer: fmtDec(quot, 2), options: opts,
+                        hints: [
+                            `Bagi ${Math.round(dividend * 100)} ÷ ${div} = ${Math.round(quot * 100)}.`,
+                            `Letakkan tanda koma sejajar dengan bilangan yang dibagi (2 tempat desimal).`,
+                            `Hasil pembagiannya adalah ${fmtDec(quot, 2)}.`
+                        ],
+                        explanation: `${fmtDec(dividend, 2)} ÷ ${div} = ${fmtDec(quot, 2)}.`
+                    };
+                }
+            } else if (subtype === "dec_shift_10") {
+                const isMul = step % 2 === 0;
+                const factor = pickOne([10, 100]);
+                const base = +(randInt(2, 8) + randInt(14, 89) / 100).toFixed(2);
+                const ans = isMul ? +(base * factor).toFixed(2) : +(base / 10).toFixed(3);
+                const usedFactor = isMul ? factor : 10;
+                const ansStr = fmtDec(ans);
+                const opts = shuffle([
+                    ansStr,
+                    fmtDec(isMul ? +(base * (factor === 10 ? 100 : 10)).toFixed(2) : +(base / 100).toFixed(4)),
+                    fmtDec(base),
+                    fmtDec(isMul ? +(base / 10).toFixed(3) : +(base * 10).toFixed(2))
+                ]);
+
+                return {
+                    type: "m1_dec_shift",
+                    signature: `m1_sh_${isMul}_${base}_${usedFactor}`,
+                    cpaTag: "Pictorial (Diagram Pergeseran Koma Nilai Tempat)",
+                    prompt: isMul
+                        ? `Hitunglah: ${fmtDec(base, 2)} × ${usedFactor} = ?`
+                        : `Hitunglah: ${fmtDec(base, 2)} ÷ ${usedFactor} = ?`,
+                    subprompt: isMul
+                        ? `Perkalian dengan ${usedFactor} menggeser tanda koma ke KANAN sebanyak ${usedFactor === 10 ? 1 : 2} langkah!`
+                        : `Pembagian dengan ${usedFactor} menggeser tanda koma ke KIRI sebanyak 1 langkah!`,
+                    isMul, baseStr: fmtDec(base, 2), factor: usedFactor, answer: ansStr, options: opts,
+                    hints: [
+                        isMul
+                            ? `Geser koma pada ${fmtDec(base, 2)} ke kanan ${usedFactor === 10 ? "1 tempat" : "2 tempat"}.`
+                            : `Geser koma pada ${fmtDec(base, 2)} ke kiri 1 tempat (tambahkan 0 di depan koma).`,
+                        `Perhatikan perpindahan nilai tempat setiap angka.`,
+                        `Hasilnya adalah ${ansStr}.`
+                    ],
+                    explanation: isMul
+                        ? `${fmtDec(base, 2)} × ${usedFactor} = ${ansStr}.`
+                        : `${fmtDec(base, 2)} ÷ ${usedFactor} = ${ansStr}.`
+                };
+            } else {
+                const n1 = pickOne(NAMES_ID);
+                const total = 20.00;
+                const itemA = +(randInt(4, 7) + 0.50).toFixed(2);
+                const qtyA = 2;
+                const spent = +(itemA * qtyA).toFixed(2);
+                const rem = +(total - spent).toFixed(2);
+                const opts = shuffle([
+                    fmtDec(rem, 2),
+                    fmtDec(spent, 2),
+                    fmtDec(+(rem + 1.5).toFixed(2), 2),
+                    fmtDec(+(total - itemA).toFixed(2), 2)
+                ]);
+
+                return {
+                    type: "m1_dec_bar",
+                    signature: `m1_db_${itemA}`,
+                    cpaTag: "Pictorial (Bar Model Desimal 2 Langkah)",
+                    prompt: `${n1} memiliki ${fmtDec(total, 2)} liter air. Ia mengisi ${qtyA} botol, masing-masing berisi ${fmtDec(itemA, 2)} liter. Berapa LITER air yang TERSISA?`,
+                    subprompt: "Langkah 1: Hitung total air di kedua botol. Langkah 2: Kurangkan dari 20,00 liter!",
+                    total, qtyA, itemA, spent, answer: fmtDec(rem, 2), options: opts,
+                    hints: [
+                        `Langkah 1: Air di 2 botol = 2 × ${fmtDec(itemA, 2)} = ${fmtDec(spent, 2)} liter.`,
+                        `Langkah 2: Sisa air = ${fmtDec(total, 2)} − ${fmtDec(spent, 2)}.`,
+                        `Sisa air adalah ${fmtDec(rem, 2)} liter.`
+                    ],
+                    explanation: `Total di botol = 2 × ${fmtDec(itemA, 2)} = ${fmtDec(spent, 2)} L. Sisa = ${fmtDec(total, 2)} − ${fmtDec(spent, 2)} = ${fmtDec(rem, 2)} L.`
+                };
+            }
+        }
+
+        // --- MODUL 2: GEOMETRI (PROTRACTOR, ANGLES, SHAPES, SYMMETRY) ---
+        function genMod2Geometry(step) {
+            const subtype = step < 3 ? "protractor_read_set" : (step < 6 ? "unknown_angle_180_360" : (step < 8 ? "symmetry_builder" : "tri_quad_props"));
+
+            if (subtype === "protractor_read_set") {
+                const targetDeg = pickOne([35, 50, 65, 90, 115, 130, 145]);
+                const isInteractive = step % 2 === 1;
+                if (isInteractive) {
+                    return {
+                        type: "m2_protractor_build",
+                        signature: `m2_pb_${targetDeg}`,
+                        cpaTag: "Concrete Interactive (Busur Derajat 180°)",
+                        prompt: `Putar kaki sudut merah pada Busur Derajat di bawah hingga membentuk sudut ${targetDeg}°!`,
+                        subprompt: "Gunakan tombol +10°, +5°, dan −5° untuk mengatur besar sudut.",
+                        targetDeg,
+                        hints: [
+                            `Sudut ${targetDeg}° termasuk ${targetDeg < 90 ? "sudut lancip (< 90°)" : (targetDeg === 90 ? "sudut siku-siku (90°)" : "sudut tumpul (> 90°)")}.`,
+                            `Gunakan tombol +10° dan +5° hingga kaki sudut merah menunjuk tepat ke angka ${targetDeg}° pada busur.`,
+                            `Setelah tepat ${targetDeg}°, klik 'Periksa Besar Sudut'.`
+                        ],
+                        explanation: `Sudut yang terbentuk tepat ${targetDeg}° pada skala busur derajat.`
+                    };
+                } else {
+                    const choices = uniqueNumericChoices(targetDeg, [180 - targetDeg, targetDeg + 10, Math.max(10, targetDeg - 10), 90], 10, 175);
+                    return {
+                        type: "m2_protractor_read",
+                        signature: `m2_pr_${targetDeg}`,
+                        cpaTag: "Pictorial (Membaca Busur Derajat 180°)",
+                        prompt: `Perhatikan busur derajat di bawah! Berapakah besar sudut yang ditunjukkan oleh garis merah (diukur dari 0° di sebelah kanan)?`,
+                        subprompt: "Baca angka skala mulai dari 0° di sebelah kanan menuju garis merah.",
+                        targetDeg, answer: targetDeg, choices,
+                        hints: [
+                            `Kaki sudut dasar berada di 0° (sebelah kanan).`,
+                            `Ikuti skala dari kanan ke kiri menuju garis merah: menunjuk tepat di ${targetDeg}°.`,
+                            `Besar sudut tersebut adalah ${targetDeg}°.`
+                        ],
+                        explanation: `Garis merah menunjuk tepat pada skala ${targetDeg}°.`
+                    };
+                }
+            } else if (subtype === "unknown_angle_180_360") {
+                const isStraight = step % 2 === 0;
+                if (isStraight) {
+                    const known = pickOne([45, 55, 65, 72, 115, 128]);
+                    const ans = 180 - known;
+                    const choices = uniqueNumericChoices(ans, [90 - Math.min(80, known), 360 - known, ans + 10, Math.max(10, ans - 10)], 15, 170);
+                    return {
+                        type: "m2_angle_line",
+                        signature: `m2_al_${known}`,
+                        cpaTag: "Pictorial → Abstract (Sudut pada Garis Lurus = 180°)",
+                        prompt: `Jumlah sudut pada garis lurus adalah 180°. Jika salah satu sudut besarnya ${known}°, berapakah besar sudut x?`,
+                        subprompt: "x = 180° − sudut yang diketahui.",
+                        known, answer: ans, choices,
+                        hints: [
+                            `Sudut lurus memiliki besar total 180°.`,
+                            `Hitung x = 180° − ${known}°.`,
+                            `Besar sudut x adalah ${ans}°.`
+                        ],
+                        explanation: `x = 180° − ${known}° = ${ans}°.`
+                    };
+                } else {
+                    const a = pickOne([110, 125, 140]);
+                    const b = pickOne([95, 115, 130]);
+                    const ans = 360 - (a + b);
+                    const choices = uniqueNumericChoices(ans, [180 - ans, ans + 15, Math.max(15, ans - 15), a + b], 20, 200);
+                    return {
+                        type: "m2_angle_point",
+                        signature: `m2_ap_${a}_${b}`,
+                        cpaTag: "Pictorial → Abstract (Sudut di Sekeliling Titik = 360°)",
+                        prompt: `Jumlah sudut di sekeliling satu titik adalah 360°. Jika dua sudutnya adalah ${a}° dan ${b}°, berapakah besar sudut y?`,
+                        subprompt: "y = 360° − (jumlah dua sudut lainnya).",
+                        a, b, answer: ans, choices,
+                        hints: [
+                            `Jumlah dua sudut yang diketahui = ${a}° + ${b}° = ${a + b}°.`,
+                            `Kurangkan dari satu putaran penuh (360°): 360° − ${a + b}°.`,
+                            `Besar sudut y adalah ${ans}°.`
+                        ],
+                        explanation: `y = 360° − (${a}° + ${b}°) = 360° − ${a + b}° = ${ans}°.`
+                    };
+                }
+            } else if (subtype === "symmetry_builder") {
+                const patterns = [
+                    ["0,3", "1,2", "1,3", "2,1", "2,2", "2,3", "3,2", "3,3", "4,3"],
+                    ["1,1", "1,2", "2,2", "2,3", "3,2", "3,3", "4,1", "4,2"],
+                    ["0,2", "0,3", "1,3", "2,1", "2,2", "2,3", "3,3", "4,2", "4,3"]
+                ];
+                const leftArr = patterns[step % patterns.length];
+                const expectedRight = leftArr.map(coord => {
+                    const [r, c] = coord.split(",").map(Number);
+                    return `${r},${7 - c}`;
+                });
+
+                return {
+                    type: "m2_symmetry_grid",
+                    signature: `m2_sym_${step}`,
+                    cpaTag: "Concrete Interactive (Simetri Lipat pada Grid 8×6)",
+                    prompt: `Klik petak di sebelah KANAN garis merah untuk mencerminkan pola biru di sebelah kiri secara simetris!`,
+                    subprompt: "Jarak setiap petak toska di kanan ke garis merah harus sama dengan jarak petak biru di kiri.",
+                    leftArr, expectedRight,
+                    hints: [
+                        `Amati setiap baris dari atas ke bawah: petak tepat di sebelah kiri garis merah dicerminkan ke petak tepat di sebelah kanan garis merah.`,
+                        `Pastikan jumlah petak yang diwarnai di sisi kanan (${leftArr.length} petak) sama banyak dan simetris dengan sisi kiri.`,
+                        `Klik petak yang salah untuk menghapus warnanya, lalu tekan 'Periksa Simetri'.`
+                    ],
+                    explanation: `Pola kanan merupakan pencerminan sempurna dari ${leftArr.length} petak di sisi kiri terhadap sumbu simetri.`
+                };
+            } else {
+                const props = [
+                    {
+                        q: "Sebuah segitiga sama kaki memiliki sudut puncak 40°. Berapa besar masing-masing dari kedua sudut alasnya yang sama besar?",
+                        sub: "Jumlah ketiga sudut dalam segitiga selalu 180°.",
+                        ans: 70, choices: [40, 70, 80, 140],
+                        h1: "Jumlah ketiga sudut segitiga = 180°. Sisa untuk dua sudut alas = 180° − 40° = 140°.",
+                        h2: "Karena segitiga sama kaki memiliki 2 sudut alas sama besar, bagi 140° ÷ 2 = 70°.",
+                        exp: "(180° − 40°) ÷ 2 = 140° ÷ 2 = 70°."
+                    },
+                    {
+                        q: "Sebuah belah ketupat memiliki keliling 52 cm. Berapakah panjang setiap sisinya?",
+                        sub: "Belah ketupat memiliki 4 sisi yang sama panjang.",
+                        ans: 13, choices: [12, 13, 14, 26],
+                        h1: "Keempat sisi belah ketupat sama panjang.",
+                        h2: "Panjang 1 sisi = 52 cm ÷ 4 = 13 cm.",
+                        exp: "52 cm ÷ 4 = 13 cm."
+                    }
+                ];
+                const p = props[step % props.length];
+                return {
+                    type: "m2_shape_prop",
+                    signature: `m2_sp_${p.ans}`,
+                    cpaTag: "Abstract (Sifat Segitiga & Segi Empat)",
+                    prompt: p.q, subprompt: p.sub, answer: p.ans, choices: p.choices,
+                    hints: [p.h1, p.h2, `Jawabannya adalah ${p.ans}.`],
+                    explanation: p.exp
+                };
+            }
+        }
+
+        // --- MODUL 3: LUAS DAN KELILING (COMPOSITE L-SHAPES, SQUARES, BORDERS) ---
+        function genMod3AreaPerim(step) {
+            const subtype = step < 3 ? "l_missing_side" : (step < 6 ? "l_total_area" : (step < 8 ? "square_rel" : "border_frame"));
+
+            if (subtype === "l_missing_side") {
+                const bottomW = randInt(12, 18);
+                const topW = randInt(5, 8);
+                const leftH = randInt(10, 15);
+                const rightH = randInt(4, 7);
+                const askHorizontal = step % 2 === 0;
+                const ans = askHorizontal ? (bottomW - topW) : (leftH - rightH);
+                const choices = uniqueNumericChoices(ans, [bottomW + topW, leftH + rightH, ans + 2, Math.max(2, ans - 2)], 2, 30);
+
+                return {
+                    type: "m3_l_shape",
+                    signature: `m3_lm_${bottomW}_${topW}_${leftH}_${rightH}_${askHorizontal}`,
+                    cpaTag: "Pictorial (Menentukan Panjang Sisi Hilang pada Bangun L)",
+                    prompt: askHorizontal
+                        ? `Perhatikan bangun gabungan berbentuk L di bawah! Berapakah panjang sisi mendatar x (dalam cm)?`
+                        : `Perhatikan bangun gabungan berbentuk L di bawah! Berapakah panjang sisi tegak y (dalam cm)?`,
+                    subprompt: askHorizontal
+                        ? "Jumlah dua sisi mendatar di atas sama dengan sisi mendatar paling bawah."
+                        : "Jumlah dua sisi tegak di kanan sama dengan sisi tegak paling kiri.",
+                    topW, leftH, rightH, bottomW, showSplit: false,
+                    labels: {
+                        top: `${topW} cm`, left: `${leftH} cm`, right: `${rightH} cm`, bottom: `${bottomW} cm`,
+                        midH: askHorizontal ? "x = ?" : `${bottomW - topW} cm`,
+                        midV: askHorizontal ? `${leftH - rightH} cm` : "y = ?"
+                    },
+                    answer: ans, choices,
+                    hints: [
+                        askHorizontal
+                            ? `Sisi bawah (${bottomW} cm) = ${topW} cm + x.`
+                            : `Sisi kiri (${leftH} cm) = y + ${rightH} cm.`,
+                        askHorizontal
+                            ? `x = ${bottomW} − ${topW} = ${ans} cm.`
+                            : `y = ${leftH} − ${rightH} = ${ans} cm.`,
+                        `Jawabannya adalah ${ans} cm.`
+                    ],
+                    explanation: askHorizontal
+                        ? `x = ${bottomW} cm − ${topW} cm = ${ans} cm.`
+                        : `y = ${leftH} cm − ${rightH} cm = ${ans} cm.`
+                };
+            } else if (subtype === "l_total_area") {
+                const bottomW = randInt(10, 14);
+                const topW = randInt(4, 6);
+                const leftH = randInt(8, 12);
+                const rightH = randInt(4, 6);
+                // Split vertically into Left Rect (topW * leftH) + Right Rect ((bottomW - topW) * rightH)
+                const area1 = topW * leftH;
+                const area2 = (bottomW - topW) * rightH;
+                const totalArea = area1 + area2;
+                const choices = uniqueNumericChoices(totalArea, [bottomW * leftH, area1, totalArea + 10, totalArea - 10], 30, 180);
+
+                return {
+                    type: "m3_l_shape",
+                    signature: `m3_la_${bottomW}_${topW}_${leftH}_${rightH}`,
+                    cpaTag: "Pictorial (Luas Bangun Gabungan Berbentuk L)",
+                    prompt: `Hitunglah LUAS TOTAL bangun gabungan berbentuk L di bawah ini (dalam cm²)!`,
+                    subprompt: "Bagi bangun L menjadi 2 persegi panjang (ikuti garis putus-putus merah), lalu jumlahkan luas keduanya!",
+                    topW, leftH, rightH, bottomW, showSplit: true,
+                    labels: {
+                        top: `${topW} cm`, left: `${leftH} cm`, right: `${rightH} cm`, bottom: `${bottomW} cm`,
+                        midH: `${bottomW - topW} cm`, midV: ""
+                    },
+                    answer: totalArea, choices,
+                    hints: [
+                        `Persegi panjang kiri = ${topW} cm × ${leftH} cm = ${area1} cm².`,
+                        `Persegi panjang kanan = (${bottomW} − ${topW}) cm × ${rightH} cm = ${bottomW - topW} × ${rightH} = ${area2} cm².`,
+                        `Luas Total = ${area1} + ${area2} = ${totalArea} cm².`
+                    ],
+                    explanation: `Luas Kiri (${topW} × ${leftH} = ${area1}) + Luas Kanan (${bottomW - topW} × ${rightH} = ${area2}) = ${totalArea} cm².`
+                };
+            } else if (subtype === "square_rel") {
+                const side = pickOne([6, 7, 8, 9, 12]);
+                const perim = side * 4;
+                const area = side * side;
+                const givenPerim = step % 2 === 0;
+                const ans = givenPerim ? area : perim;
+                const unit = givenPerim ? "cm²" : "cm";
+                const choices = uniqueNumericChoices(ans, [side, perim, area, ans + 8], 12, 160);
+
+                return {
+                    type: "m3_square_rel",
+                    signature: `m3_sq_${side}_${givenPerim}`,
+                    cpaTag: "Pictorial → Abstract (Hubungan Luas & Keliling Persegi)",
+                    prompt: givenPerim
+                        ? `Sebuah persegi memiliki KELILING ${perim} cm. Berapakah LUAS persegi tersebut?`
+                        : `Sebuah persegi memiliki LUAS ${area} cm². Berapakah KELILING persegi tersebut?`,
+                    subprompt: "Langkah 1: Temukan panjang 1 sisi persegi terlebih dahulu!",
+                    side, perim, area, givenPerim, unit, answer: ans, choices,
+                    hints: [
+                        givenPerim
+                            ? `Panjang 1 sisi = Keliling ÷ 4 = ${perim} ÷ 4 = ${side} cm.`
+                            : `Cari bilangan yang jika dikalikan dirinya sendiri = ${area}: ${side} × ${side} = ${area}, maka sisi = ${side} cm.`,
+                        givenPerim
+                            ? `Luas persegi = sisi × sisi = ${side} × ${side} = ${area} cm².`
+                            : `Keliling persegi = 4 × sisi = 4 × ${side} = ${perim} cm.`,
+                        `Jawabannya adalah ${ans} ${unit}.`
+                    ],
+                    explanation: givenPerim
+                        ? `Sisi = ${perim} ÷ 4 = ${side} cm, maka Luas = ${side} × ${side} = ${area} cm².`
+                        : `Sisi = ${side} cm (karena ${side}×${side}=${area}), maka Keliling = 4 × ${side} = ${perim} cm.`
+                };
+            } else {
+                const innerP = randInt(8, 12);
+                const innerL = randInt(5, 7);
+                const border = 1;
+                const outerP = innerP + 2 * border;
+                const outerL = innerL + 2 * border;
+                const pathArea = outerP * outerL - innerP * innerL;
+                const choices = uniqueNumericChoices(pathArea, [innerP * innerL, outerP * outerL, pathArea + 4, pathArea - 4], 15, 120);
+
+                return {
+                    type: "m3_border_frame",
+                    signature: `m3_bf_${innerP}_${innerL}`,
+                    cpaTag: "Pictorial (Luas Jalan Setapak / Bingkai)",
+                    prompt: `Sebuah taman berukuran ${innerP} m × ${innerL} m dikelilingi jalan setapak selebar 1 m di sekeliling luarnya. Berapakah LUAS jalan setapak tersebut (dalam m²)?`,
+                    subprompt: "Luas jalan setapak = Luas persegi panjang luar − Luas taman di dalam!",
+                    innerP, innerL, outerP, outerL, answer: pathArea, choices,
+                    hints: [
+                        `Ukuran luar (termasuk jalan setapak selebar 1 m di kiri & kanan, atas & bawah) = (${innerP} + 2) m × (${innerL} + 2) m = ${outerP} m × ${outerL} m.`,
+                        `Luas luar = ${outerP} × ${outerL} = ${outerP * outerL} m², dan Luas taman dalam = ${innerP} × ${innerL} = ${innerP * innerL} m².`,
+                        `Luas jalan setapak = ${outerP * outerL} − ${innerP * innerL} = ${pathArea} m².`
+                    ],
+                    explanation: `Luas luar (${outerP} × ${outerL} = ${outerP * outerL} m²) − Luas dalam (${innerP} × ${innerL} = ${innerP * innerL} m²) = ${pathArea} m².`
+                };
+            }
+        }
+
+        // --- MODUL 4: DIAGRAM BATANG DAN GARIS ---
+        function genMod4Graphs(step) {
+            const useLineGraph = step < 6;
+
+            if (useLineGraph) {
+                const scenarios = [
+                    {
+                        title: "Diagram Garis Ketinggian Air Tangki",
+                        yLabel: "Tinggi Air (cm)",
+                        labels: ["08.00", "09.00", "10.00", "11.00", "12.00"],
+                        vals: [20, 35, 65, 55, 80]
+                    },
+                    {
+                        title: "Diagram Garis Penjualan Tiket Museum",
+                        yLabel: "Jumlah Tiket",
+                        labels: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"],
+                        vals: [30, 45, 40, 75, 90]
+                    },
+                    {
+                        title: "Diagram Garis Pertumbuhan Tinggi Tanaman",
+                        yLabel: "Tinggi (cm)",
+                        labels: ["Minggu 1", "Minggu 2", "Minggu 3", "Minggu 4", "Minggu 5"],
+                        vals: [15, 25, 50, 60, 85]
+                    }
+                ];
+                const sc = scenarios[step % scenarios.length];
+                const pts = sc.labels.map((label, i) => ({ label, val: sc.vals[i] }));
+
+                if (step % 3 === 0) {
+                    const idx = randInt(1, 3);
+                    const ans = pts[idx].val;
+                    const choices = uniqueNumericChoices(ans, [ans + 10, Math.max(5, ans - 10), pts[idx - 1].val, pts[idx + 1].val], 5, 100);
+                    return {
+                        type: "m4_line_graph",
+                        signature: `m4_lg_rd_${sc.title}_${idx}`,
+                        cpaTag: "Pictorial (Membaca Titik pada Diagram Garis)",
+                        prompt: `Perhatikan diagram garis di bawah! Berapakah nilai yang ditunjukkan pada "${pts[idx].label}"?`,
+                        subprompt: "Tarik garis mendatar dari titik biru di atas kategori tersebut ke sumbu angka di kiri.",
+                        title: sc.title, yLabel: sc.yLabel, minVal: 0, maxVal: 100, stepVal: 20, points: pts,
+                        answer: ans, choices,
+                        hints: [
+                            `Temukan "${pts[idx].label}" pada sumbu mendatar di bagian bawah.`,
+                            `Titik biru berada tepat di antara garis ${ans - 5} dan ${ans + 5} (skala 20, tengah = 10).`,
+                            `Nilainya adalah ${ans}.`
+                        ],
+                        explanation: `Pada ${pts[idx].label}, titik data menunjukkan nilai ${ans}.`
+                    };
+                } else {
+                    // Kenaikan terbesar antar dua selang waktu berturutan
+                    let maxInc = 0, bestInterval = "";
+                    const intervalOpts = [];
+                    for (let i = 0; i < pts.length - 1; i++) {
+                        const diff = pts[i + 1].val - pts[i].val;
+                        const label = `${pts[i].label} → ${pts[i + 1].label}`;
+                        intervalOpts.push(label);
+                        if (diff > maxInc) {
+                            maxInc = diff;
+                            bestInterval = label;
+                        }
+                    }
+                    return {
+                        type: "m4_line_slope",
+                        signature: `m4_lg_sl_${sc.title}`,
+                        cpaTag: "Pictorial (Menganalisis Kenaikan Terbesar / Kemiringan Garis)",
+                        prompt: `Pada selang waktu manakah terjadi KENAIKAN TERBESAR pada diagram garis di bawah?`,
+                        subprompt: "Amati segmen garis yang menanjak paling curam ke atas!",
+                        title: sc.title, yLabel: sc.yLabel, minVal: 0, maxVal: 100, stepVal: 20, points: pts,
+                        answer: bestInterval, options: intervalOpts,
+                        hints: [
+                            `Segmen garis yang menanjak paling curam menunjukkan kenaikan nilai paling besar.`,
+                            `Pada selang ${bestInterval}, nilainya melonjak sebesar ${maxInc}.`,
+                            `Jadi jawabannya adalah ${bestInterval}.`
+                        ],
+                        explanation: `Selang ${bestInterval} mengalami kenaikan paling besar yaitu sebesar ${maxInc}.`
+                    };
+                }
+            } else {
+                const groups = [
+                    { name: "Kelas 4A", valA: 18, valB: 22 },
+                    { name: "Kelas 4B", valA: 24, valB: 20 },
+                    { name: "Kelas 4C", valA: 16, valB: 24 },
+                    { name: "Kelas 4D", valA: 20, valB: 18 }
+                ];
+                const g = groups[step % groups.length];
+                const total = g.valA + g.valB;
+                const choices = uniqueNumericChoices(total, [g.valA, g.valB, Math.abs(g.valA - g.valB), total + 4], 10, 60);
+
+                return {
+                    type: "m4_grouped_bar",
+                    signature: `m4_gb_${g.name}`,
+                    cpaTag: "Pictorial (Diagram Batang Ganda)",
+                    prompt: `Perhatikan Diagram Batang Ganda di bawah! Berapakah JUMLAH seluruh siswa (Laki-laki + Perempuan) di "${g.name}"?`,
+                    subprompt: "Baca tinggi batang biru (Laki-laki) dan batang toska (Perempuan), lalu jumlahkan!",
+                    title: "Diagram Jumlah Siswa Kelas 4", yLabel: "Jumlah Siswa", maxVal: 30, stepVal: 5,
+                    groups, legendA: "Laki-laki", legendB: "Perempuan",
+                    answer: total, choices,
+                    hints: [
+                        `Di ${g.name}: Siswa Laki-laki = ${g.valA} orang, dan Siswa Perempuan = ${g.valB} orang.`,
+                        `Jumlahkan keduanya: ${g.valA} + ${g.valB}.`,
+                        `Total siswa di ${g.name} adalah ${total} orang.`
+                    ],
+                    explanation: `${g.name}: ${g.valA} (Laki-laki) + ${g.valB} (Perempuan) = ${total} siswa.`
+                };
+            }
+        }
+
+        // --- MODUL 5: VOLUME (UNIT CUBES, CUBOIDS, CONVERSIONS, LIQUID TANKS) ---
+        function genMod5Volume(step) {
+            const subtype = step < 3 ? "count_unit_cubes" : (step < 6 ? "cuboid_volume" : (step < 8 ? "find_height_cuboid" : "water_tank_partial"));
+
+            if (subtype === "count_unit_cubes") {
+                const stacks = [
+                    { grid: [[2, 1], [1, 1]], total: 5 },
+                    { grid: [[3, 2], [1, 1]], total: 7 },
+                    { grid: [[3, 2, 1], [2, 1, 1]], total: 10 },
+                    { grid: [[2, 2], [2, 1]], total: 7 }
+                ];
+                const st = stacks[step % stacks.length];
+                const choices = uniqueNumericChoices(st.total, [st.total - 1, st.total + 1, st.total + 2, Math.max(3, st.total - 2)], 3, 18);
+
+                return {
+                    type: "m5_unit_cubes",
+                    signature: `m5_uc_${step}_${st.total}`,
+                    cpaTag: "Pictorial (Menghitung Kubus Satuan 3D 1 cm³)",
+                    prompt: `Bangun ruang di bawah tersusun dari kubus-kubus satuan berukuran 1 cm³. Berapakah VOLUME seluruh bangun tersebut (dalam cm³)?`,
+                    subprompt: "Hitung jumlah kubus pada setiap kolom vertikal — jangan lupakan kubus yang tersembunyi menopang lapisan atas!",
+                    heightGrid: st.grid, answer: st.total, choices,
+                    hints: [
+                        `Hitung tinggi tumpukan kubus pada setiap kolom dari belakang ke depan.`,
+                        `Ingat: setiap kubus di lantai 2 atau 3 pasti ditopang oleh kubus di bawahnya.`,
+                        `Total seluruh kubus satuan adalah ${st.total} kubus = ${st.total} cm³.`
+                    ],
+                    explanation: `Jumlah seluruh kubus satuan penyusun bangun adalah ${st.total} kubus, sehingga volumenya ${st.total} cm³.`
+                };
+            } else if (subtype === "cuboid_volume") {
+                const p = randInt(6, 12);
+                const l = randInt(4, 6);
+                const t = randInt(3, 5);
+                const vol = p * l * t;
+                const choices = uniqueNumericChoices(vol, [p * l, p + l + t, vol + 20, Math.max(20, vol - 20)], 30, 500);
+
+                return {
+                    type: "m5_cuboid_vol",
+                    signature: `m5_cv_${p}_${l}_${t}`,
+                    cpaTag: "Pictorial → Abstract (Volume Balok = p × l × t)",
+                    prompt: `Hitunglah VOLUME balok di bawah ini yang memiliki panjang ${p} cm, lebar ${l} cm, dan tinggi ${t} cm!`,
+                    subprompt: "Volume Balok = panjang × lebar × tinggi (dalam cm³).",
+                    p, l, t, answer: vol, choices,
+                    hints: [
+                        `Luas alas balok = ${p} cm × ${l} cm = ${p * l} cm².`,
+                        `Kalikan luas alas dengan tingginya: ${p * l} × ${t}.`,
+                        `Volume balok tersebut adalah ${vol} cm³.`
+                    ],
+                    explanation: `Volume = ${p} cm × ${l} cm × ${t} cm = ${vol} cm³.`
+                };
+            } else if (subtype === "find_height_cuboid") {
+                const p = pickOne([8, 10, 12]);
+                const l = pickOne([5, 6]);
+                const t = randInt(4, 9);
+                const vol = p * l * t;
+                const choices = uniqueNumericChoices(t, [t + 1, Math.max(2, t - 1), t + 2, p], 2, 16);
+
+                return {
+                    type: "m5_find_height",
+                    signature: `m5_fh_${p}_${l}_${t}`,
+                    cpaTag: "Pictorial → Abstract (Mencari Tinggi Balok dari Volume)",
+                    prompt: `Sebuah kotak berbentuk balok memiliki VOLUME ${fmtNum(vol)} cm³. Jika panjangnya ${p} cm dan lebarnya ${l} cm, berapakah TINGGI kotak tersebut?`,
+                    subprompt: "Tinggi = Volume ÷ (panjang × lebar).",
+                    p, l, t, vol, answer: t, choices,
+                    hints: [
+                        `Hitung luas alasnya terlebih dahulu: ${p} cm × ${l} cm = ${p * l} cm².`,
+                        `Bagi volume dengan luas alas: ${fmtNum(vol)} ÷ ${p * l}.`,
+                        `Tinggi balok adalah ${t} cm.`
+                    ],
+                    explanation: `Tinggi = ${fmtNum(vol)} ÷ (${p} × ${l}) = ${fmtNum(vol)} ÷ ${p * l} = ${t} cm.`
+                };
+            } else {
+                const p = 10;
+                const l = 10;
+                const tTank = pickOne([12, 16, 20]);
+                const fracNum = 3, fracDen = 4;
+                const waterH = (tTank * fracNum) / fracDen;
+                const waterVol = p * l * waterH; // dalam cm³ = ml
+                const choices = uniqueNumericChoices(waterVol, [p * l * tTank, waterVol + 200, waterVol - 200, waterH * 10], 200, 2500);
+
+                return {
+                    type: "m5_water_tank",
+                    signature: `m5_wt_${tTank}`,
+                    cpaTag: "Pictorial (Volume Air pada Tangki Terisi Sebagian)",
+                    prompt: `Sebuah tangki balok berukuran ${p} cm × ${l} cm × ${tTank} cm terisi air hingga 3/4 bagian tingginya. Berapa MILILITER volume air di dalam tangki? (1 cm³ = 1 ml)`,
+                    subprompt: "Langkah 1: Hitung tinggi air (3/4 × tinggi tangki). Langkah 2: Hitung volume air = p × l × tinggi air!",
+                    p, l, tTank, waterH, answer: waterVol, choices,
+                    hints: [
+                        `Langkah 1: Tinggi air = 3/4 × ${tTank} cm = ${waterH} cm.`,
+                        `Langkah 2: Volume air = ${p} cm × ${l} cm × ${waterH} cm = ${fmtNum(waterVol)} cm³.`,
+                        `Karena 1 cm³ = 1 ml, volume airnya adalah ${fmtNum(waterVol)} ml.`
+                    ],
+                    explanation: `Tinggi air = 3/4 × ${tTank} = ${waterH} cm. Volume air = ${p} × ${l} × ${waterH} = ${fmtNum(waterVol)} cm³ = ${fmtNum(waterVol)} ml.`
+                };
+            }
+        }
+
+        /**
+         * ============================================================================
+         * STATE APLIKASI, LOCALSTORAGE, & WEB AUDIO API
+         * ============================================================================
+         */
+        const STORAGE_KEY = "singapore_math_int4_stars_v1";
+        let starsByModule = {};
+        let activeModuleIdx = 0;
+        let sessionQuestions = [];
+        let currentQIdx = 0;
+        let sessionScore = 0;
+        let sessionResults = [];
+        let hintsRevealedCount = 0;
+        let isQuestionDone = false;
+        let isAudioEnabled = true;
+
+        // State interaktif per soal
+        let protractorDeg = 30;
+        let symLeftSet = new Set();
+        let symRightSet = new Set();
+
+        function loadStarsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) starsByModule = JSON.parse(raw) || {};
+            } catch (e) {
+                starsByModule = {};
+            }
+        }
+
+        function saveStarsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(starsByModule));
+            } catch (e) {}
+        }
+
+        let audioContext = null;
+        function playBeep(freq, dur = 0.12, type = "triangle", delay = 0) {
+            if (!isAudioEnabled) return;
+            try {
+                if (!audioContext) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioContext = new AC();
+                }
+                if (audioContext.state === "suspended") audioContext.resume();
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioContext.currentTime + delay);
+                gain.gain.setValueAtTime(0.13, audioContext.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.start(audioContext.currentTime + delay);
+                osc.stop(audioContext.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        function sfx(kind) {
+            if (kind === "click") playBeep(523.25, 0.08, "sine");
+            if (kind === "pop") playBeep(659.25, 0.09, "triangle");
+            if (kind === "hint") playBeep(440, 0.12, "sine");
+            if (kind === "error") playBeep(210, 0.18, "sawtooth");
+            if (kind === "success") {
+                playBeep(523.25, 0.1, "triangle", 0);
+                playBeep(659.25, 0.1, "triangle", 0.09);
+                playBeep(783.99, 0.13, "triangle", 0.18);
+                playBeep(1046.5, 0.22, "triangle", 0.28);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioEnabled = !isAudioEnabled;
+            document.getElementById("audio-icon-slot").innerHTML = isAudioEnabled ? SVG_ASSETS.soundOn : SVG_ASSETS.soundOff;
+            if (isAudioEnabled) sfx("click");
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const palette = ["#4338CA", "#0D9488", "#F59E0B", "#10B981", "#E11D48", "#2563EB"];
+            const parts = Array.from({ length: 65 }, () => ({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 14,
+                vy: (Math.random() - 1.2) * 13,
+                w: Math.random() * 9 + 5,
+                h: Math.random() * 6 + 4,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                angle: Math.random() * 360,
+                spin: (Math.random() - 0.5) * 12
+            }));
+            let tick = 0;
+            function frame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                parts.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.45;
+                    p.angle += p.spin;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                tick++;
+                if (tick < 68) requestAnimationFrame(frame);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            frame();
+        }
+
+        // ============================================================================
+        // NAVIGASI HOME MAP & RINGKASAN
+        // ============================================================================
+        function renderStarsSVG(count, max = 3, size = "w-5 h-5") {
+            let out = "";
+            for (let i = 1; i <= max; i++) {
+                out += i <= count
+                    ? `<svg class="${size} text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+                    : `<svg class="${size} text-slate-300 fill-slate-200" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+            }
+            return out;
+        }
+
+        function updateGlobalStars() {
+            const total = Object.values(starsByModule).reduce((a, b) => a + b, 0);
+            const completedMods = Object.values(starsByModule).filter(s => s > 0).length;
+            document.getElementById("nav-score-text").textContent = `${total} / 15 Bintang`;
+            document.getElementById("hub-mastery-label").textContent = `${completedMods} / 5 Modul Selesai`;
+            document.getElementById("hub-mastery-bar").style.width = `${Math.round((completedMods / 5) * 100)}%`;
+        }
+
+        function showHomeMap() {
+            sfx("click");
+            document.getElementById("home-map-view").classList.remove("hidden");
+            document.getElementById("gameplay-view").classList.add("hidden");
+            document.getElementById("module-summary-view").classList.add("hidden");
+
+            document.getElementById("nav-progress-pill").classList.add("hidden");
+            document.getElementById("nav-progress-pill").classList.remove("flex");
+            document.getElementById("nav-reshuffle-btn").classList.add("hidden");
+            document.getElementById("nav-reshuffle-btn").classList.remove("flex");
+
+            document.getElementById("header-main-title").textContent = "Singapore Math — Intermediate 4";
+            document.getElementById("header-subtitle").textContent = "Kelas 4 Semester 2 • 5 Modul Interaktif CPA";
+
+            renderHomeModules();
+            updateGlobalStars();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderHomeModules() {
+            const grid = document.getElementById("modules-grid");
+            grid.innerHTML = "";
+
+            const accentStyles = {
+                indigo: { bg: "bg-indigo-50", border: "border-indigo-200", pill: "bg-indigo-100 text-indigo-800", btn: "bg-indigo-700 hover:bg-indigo-600 shadow-[0_3px_0_#312E81]" },
+                rose:   { bg: "bg-rose-50", border: "border-rose-200", pill: "bg-rose-100 text-rose-800", btn: "bg-rose-600 hover:bg-rose-500 shadow-[0_3px_0_#9F1239]" },
+                teal:   { bg: "bg-teal-50", border: "border-teal-200", pill: "bg-teal-100 text-teal-800", btn: "bg-teal-600 hover:bg-teal-500 shadow-[0_3px_0_#115E59]" },
+                blue:   { bg: "bg-blue-50", border: "border-blue-200", pill: "bg-blue-100 text-blue-800", btn: "bg-blue-600 hover:bg-blue-500 shadow-[0_3px_0_#1E40AF]" },
+                amber:  { bg: "bg-amber-50", border: "border-amber-200", pill: "bg-amber-100 text-amber-800", btn: "bg-amber-500 hover:bg-amber-400 shadow-[0_3px_0_#B45309]" }
+            };
+
+            MODULES_INT4.forEach((mod, idx) => {
+                const st = accentStyles[mod.accent];
+                const stars = starsByModule[mod.id] || 0;
+                const card = document.createElement("div");
+                card.className = `module-card bg-white rounded-3xl border-2 ${stars === 3 ? "border-amber-300 ring-2 ring-amber-100" : st.border} p-5 shadow-xs flex flex-col justify-between`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${st.pill}">Modul ${mod.id}</span>
+                            <div class="flex items-center gap-0.5">${renderStarsSVG(stars, 3, "w-4 h-4")}</div>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-2xl ${st.bg} border ${st.border} flex items-center justify-center shrink-0">
+                                ${SVG_ASSETS.moduleIcons[mod.id]}
+                            </div>
+                            <span class="text-[11px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+                                10 Soal Acak Baru
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 leading-tight">${mod.title}</h3>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2">${mod.enTitle}</p>
+                        <p class="text-xs text-slate-600 font-semibold leading-relaxed mb-5">${mod.description}</p>
+                    </div>
+                    <button onclick="startModule(${idx})" class="btn-3d w-full py-3 px-4 rounded-2xl ${st.btn} text-white font-extrabold text-sm cursor-pointer">
+                        ${stars > 0 ? "Ulangi Modul (10 Soal Baru)" : "Mulai Belajar"}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function startModule(idx) {
+            sfx("click");
+            activeModuleIdx = idx;
+            const mod = MODULES_INT4[idx];
+
+            sessionQuestions = generate10QuestionsForModule(mod.id);
+            currentQIdx = 0;
+            sessionScore = 0;
+            sessionResults = Array(10).fill(null);
+
+            document.getElementById("home-map-view").classList.add("hidden");
+            document.getElementById("module-summary-view").classList.add("hidden");
+            document.getElementById("gameplay-view").classList.remove("hidden");
+
+            document.getElementById("nav-progress-pill").classList.remove("hidden");
+            document.getElementById("nav-progress-pill").classList.add("flex");
+            document.getElementById("nav-reshuffle-btn").classList.remove("hidden");
+            document.getElementById("nav-reshuffle-btn").classList.add("flex");
+
+            document.getElementById("header-main-title").textContent = `Modul ${mod.id}: ${mod.title}`;
+            document.getElementById("header-subtitle").textContent = mod.enTitle;
+
+            renderQuestion();
+        }
+
+        function resetCurrentModuleSession() {
+            startModule(activeModuleIdx);
+        }
+
+        // ============================================================================
+        // RENDER PERTANYAAN & PROGRESS
+        // ============================================================================
+        function renderQuestion() {
+            const q = sessionQuestions[currentQIdx];
+            hintsRevealedCount = 0;
+            isQuestionDone = false;
+
+            // Reset state interaktif
+            protractorDeg = 30;
+            if (q.type === "m2_symmetry_grid") {
+                symLeftSet = new Set(q.leftArr);
+                symRightSet = new Set();
+            }
+
+            const num = currentQIdx + 1;
+            document.getElementById("nav-progress-text").textContent = `Soal ${num} / 10`;
+            document.getElementById("bar-progress-label").textContent = `Progres Sesi: Soal ${num} dari 10`;
+            document.getElementById("bar-score-label").textContent = `Benar: ${sessionScore} / 10`;
+            document.getElementById("bar-progress-fill").style.width = `${num * 10}%`;
+
+            const dotsRow = document.getElementById("question-dots-row");
+            dotsRow.innerHTML = "";
+            for (let i = 0; i < 10; i++) {
+                const d = document.createElement("div");
+                let c = "h-7 rounded-xl flex items-center justify-center text-xs font-extrabold transition-all ";
+                if (sessionResults[i] === true) c += "bg-emerald-500 text-white";
+                else if (i === currentQIdx) c += "bg-indigo-700 text-white ring-2 ring-indigo-200";
+                else c += "bg-slate-100 text-slate-400 border border-slate-200";
+                d.className = c;
+                d.textContent = i + 1;
+                dotsRow.appendChild(d);
+            }
+
+            document.getElementById("q-cpa-tag").textContent = q.cpaTag;
+            document.getElementById("q-prompt-text").textContent = q.prompt;
+            document.getElementById("q-subprompt-text").textContent = q.subprompt;
+
+            const hintBtn = document.getElementById("hint-trigger-btn");
+            hintBtn.disabled = false;
+            hintBtn.classList.remove("opacity-50");
+            document.getElementById("hint-btn-label").textContent = `Bantuan (0/${q.hints.length})`;
+            const hintsBox = document.getElementById("hints-list-container");
+            hintsBox.innerHTML = "";
+            hintsBox.classList.add("hidden");
+
+            document.getElementById("feedback-banner").classList.add("hidden");
+            document.getElementById("next-q-btn").classList.add("hidden");
+
+            const ws = document.getElementById("workspace-canvas");
+            ws.innerHTML = "";
+
+            switch (q.type) {
+                case "m1_dec_col": renderM1DecCol(ws, q); break;
+                case "m1_dec_op_box": renderM1DecOpBox(ws, q); break;
+                case "m1_dec_shift": renderM1DecShift(ws, q); break;
+                case "m1_dec_bar": renderM1DecBar(ws, q); break;
+                case "m2_protractor_build": renderM2ProtractorBuild(ws, q); break;
+                case "m2_protractor_read": renderM2ProtractorRead(ws, q); break;
+                case "m2_angle_line": renderM2AngleLine(ws, q); break;
+                case "m2_angle_point": renderM2AnglePoint(ws, q); break;
+                case "m2_symmetry_grid": renderM2SymmetryGrid(ws, q); break;
+                case "m2_shape_prop": renderM2ShapeProp(ws, q); break;
+                case "m3_l_shape": renderM3LShape(ws, q); break;
+                case "m3_square_rel": renderM3SquareRel(ws, q); break;
+                case "m3_border_frame": renderM3BorderFrame(ws, q); break;
+                case "m4_line_graph": renderM4LineGraph(ws, q); break;
+                case "m4_line_slope": renderM4LineSlope(ws, q); break;
+                case "m4_grouped_bar": renderM4GroupedBar(ws, q); break;
+                case "m5_unit_cubes": renderM5UnitCubes(ws, q); break;
+                case "m5_cuboid_vol": renderM5CuboidVol(ws, q); break;
+                case "m5_find_height": renderM5FindHeight(ws, q); break;
+                case "m5_water_tank": renderM5WaterTank(ws, q); break;
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // RENDERER INTERAKTIF PER MODUL
+        // ============================================================================
+
+        // --- MODUL 1: EMPAT OPERASI PADA BILANGAN DESIMAL ---
+        function renderM1DecCol(ws, q) {
+            const topChars = q.topStr.padStart(5, " ").split("");
+            const botChars = q.botStr.padStart(5, " ").split("");
+            ws.innerHTML = `
+                <div class="max-w-md mx-auto text-center space-y-6">
+                    <div class="bg-indigo-50/70 rounded-3xl border-2 border-indigo-200 p-6 inline-block">
+                        <div class="grid grid-cols-6 gap-1.5 text-[10px] font-extrabold text-slate-500 mb-2">
+                            <div></div><div>Pl</div><div>St</div><div>,</div><div>1/10</div><div>1/100</div>
+                        </div>
+                        <div class="grid grid-cols-6 gap-1.5 font-display font-bold text-2xl text-slate-800 items-center">
+                            <div></div>
+                            ${topChars.map(ch => `<div class="w-9 h-10 rounded-xl ${ch === "," ? "bg-amber-200 text-amber-900" : "bg-white border border-indigo-200"} flex items-center justify-center">${ch}</div>`).join("")}
+                            <div class="text-indigo-700">${q.isAdd ? "+" : "−"}</div>
+                            ${botChars.map(ch => `<div class="w-9 h-10 rounded-xl ${ch === "," ? "bg-amber-200 text-amber-900" : "bg-white border border-indigo-200"} flex items-center justify-center">${ch}</div>`).join("")}
+                        </div>
+                        <div class="h-1 bg-slate-800 rounded-full my-3"></div>
+                        <div class="font-display font-bold text-2xl text-indigo-700">?</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-3 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-display font-bold text-xl shadow-[0_4px_0_#312E81] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM1DecOpBox(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-indigo-50/80 rounded-3xl border-2 border-indigo-200 p-7 font-display font-bold text-3xl text-indigo-950">
+                        ${q.expr}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-3 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-display font-bold text-xl shadow-[0_4px_0_#312E81] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM1DecShift(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-indigo-50/80 rounded-3xl border-2 border-indigo-200 p-6 space-y-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold">
+                            ${q.isMul ? `Geser Koma ke KANAN (${q.factor === 10 ? "1 langkah" : "2 langkah"}) →` : `← Geser Koma ke KIRI (1 langkah)`}
+                        </span>
+                        <div class="font-display font-bold text-3xl text-indigo-950 pt-2">
+                            ${q.baseStr} ${q.isMul ? "×" : "÷"} ${q.factor} = ?
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-3 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-display font-bold text-xl shadow-[0_4px_0_#312E81] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM1DecBar(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="bg-indigo-50/70 rounded-2xl border-2 border-indigo-200 p-5 space-y-2">
+                        <div class="text-center font-extrabold text-xs text-indigo-950">Total Air Awal = ${fmtDec(q.total, 2)} liter</div>
+                        <div class="flex w-full h-12 rounded-2xl overflow-hidden border-2 border-indigo-900 font-display font-bold text-xs sm:text-sm">
+                            <div class="flex-1 bg-indigo-600 text-white flex items-center justify-center border-r border-indigo-300">${fmtDec(q.itemA, 2)} L</div>
+                            <div class="flex-1 bg-indigo-500 text-white flex items-center justify-center border-r border-indigo-300">${fmtDec(q.itemA, 2)} L</div>
+                            <div class="flex-[1.5] bg-amber-100 text-amber-900 flex items-center justify-center">Sisa = ?</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-3 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-display font-bold text-xl shadow-[0_4px_0_#312E81] cursor-pointer">${opt} L</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 2: GEOMETRI ---
+        function renderM2ProtractorBuild(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-5">
+                    <div class="bg-rose-50/70 rounded-3xl border-2 border-rose-200 p-4">
+                        <div id="prot-svg-slot">${buildProtractorSVG(protractorDeg)}</div>
+                        <div class="mt-2 font-display font-bold text-2xl text-rose-900">Sudut Saat Ini: <span id="prot-deg-lbl">${protractorDeg}°</span></div>
+                        <div class="mt-3 flex items-center justify-center gap-2.5 flex-wrap">
+                            <button onclick="stepProtractor(-5)" class="btn-3d px-4 py-2 rounded-2xl bg-slate-200 text-slate-800 font-extrabold text-sm shadow-[0_3px_0_#94A3B8] cursor-pointer">− 5°</button>
+                            <button onclick="stepProtractor(5)" class="btn-3d px-4 py-2 rounded-2xl bg-rose-600 text-white font-extrabold text-sm shadow-[0_3px_0_#9F1239] cursor-pointer">+ 5°</button>
+                            <button onclick="stepProtractor(10)" class="btn-3d px-4 py-2 rounded-2xl bg-indigo-700 text-white font-extrabold text-sm shadow-[0_3px_0_#312E81] cursor-pointer">+ 10°</button>
+                        </div>
+                    </div>
+                    <button onclick="verifyProtractor()" class="btn-3d px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] cursor-pointer">
+                        Periksa Besar Sudut (${q.targetDeg}°)
+                    </button>
+                </div>
+            `;
+        }
+
+        function stepProtractor(delta) {
+            if (isQuestionDone) return;
+            const next = protractorDeg + delta;
+            if (next < 5 || next > 175) return;
+            sfx("pop");
+            protractorDeg = next;
+            document.getElementById("prot-svg-slot").innerHTML = buildProtractorSVG(protractorDeg);
+            document.getElementById("prot-deg-lbl").textContent = `${protractorDeg}°`;
+        }
+
+        function verifyProtractor() {
+            const q = sessionQuestions[currentQIdx];
+            if (protractorDeg === q.targetDeg) completeQuestion(q.explanation);
+            else showBanner(false, `Sudutmu masih ${protractorDeg}°`, `Atur kaki sudut merah hingga menunjuk tepat ${q.targetDeg}°.`);
+        }
+
+        function renderM2ProtractorRead(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-xl mx-auto text-center space-y-6">
+                    <div class="bg-rose-50/70 rounded-3xl border-2 border-rose-200 p-4">
+                        ${buildProtractorSVG(q.targetDeg)}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#9F1239] cursor-pointer">${n}°</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM2AngleLine(ws, q) {
+            const rad = (180 - q.known) * Math.PI / 180;
+            const rx = 180 + 95 * Math.cos(rad);
+            const ry = 120 - 95 * Math.sin(rad);
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-rose-50/70 rounded-3xl border-2 border-rose-200 p-4">
+                        <svg viewBox="0 0 360 150" class="w-full max-w-sm mx-auto select-none">
+                            <line x1="40" y1="120" x2="320" y2="120" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="180" y1="120" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="180" cy="120" r="5" fill="#1E293B"/>
+                            <text x="235" y="102" font-family="Fredoka" font-size="15" font-weight="700" fill="#4338CA">${q.known}°</text>
+                            <text x="125" y="102" font-family="Fredoka" font-size="16" font-weight="700" fill="#E11D48">x = ?</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#9F1239] cursor-pointer">${n}°</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM2AnglePoint(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-rose-50/70 rounded-3xl border-2 border-rose-200 p-4">
+                        <svg viewBox="0 0 320 180" class="w-64 h-40 mx-auto select-none">
+                            <circle cx="160" cy="90" r="32" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="3 2"/>
+                            <line x1="160" y1="90" x2="255" y2="90" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="160" y1="90" x2="105" y2="25" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="160" y1="90" x2="105" y2="155" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                            <text x="195" y="55" font-family="Fredoka" font-size="14" font-weight="700" fill="#4338CA">${q.a}°</text>
+                            <text x="195" y="135" font-family="Fredoka" font-size="14" font-weight="700" fill="#0D9488">${q.b}°</text>
+                            <text x="88" y="95" font-family="Fredoka" font-size="15" font-weight="700" fill="#E11D48">y = ?</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#9F1239] cursor-pointer">${n}°</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM2SymmetryGrid(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-5">
+                    <div class="bg-rose-50/60 rounded-3xl border-2 border-rose-200 p-4">
+                        <div id="sym-svg-slot">${buildSymmetryGridSVG(symLeftSet, symRightSet)}</div>
+                        <div class="mt-2 flex items-center justify-center gap-3">
+                            <span id="sym-cnt-lbl" class="text-xs font-extrabold text-slate-600">Petak kanan terisi: 0 / ${q.leftArr.length}</span>
+                            <button onclick="resetSymmetryGrid()" class="text-xs font-extrabold text-rose-600 hover:underline cursor-pointer">↺ Reset Kanan</button>
+                        </div>
+                    </div>
+                    <button onclick="verifySymmetryGrid()" class="btn-3d px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_4px_0_#065F46] cursor-pointer">
+                        Periksa Simetri Lipat
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleSymmetryCell(r, c) {
+            const q = sessionQuestions[currentQIdx];
+            if (isQuestionDone) return;
+            const key = `${r},${c}`;
+            if (symRightSet.has(key)) symRightSet.delete(key);
+            else symRightSet.add(key);
+            sfx("pop");
+            document.getElementById("sym-svg-slot").innerHTML = buildSymmetryGridSVG(symLeftSet, symRightSet);
+            document.getElementById("sym-cnt-lbl").textContent = `Petak kanan terisi: ${symRightSet.size} / ${q.leftArr.length}`;
+        }
+
+        function resetSymmetryGrid() {
+            const q = sessionQuestions[currentQIdx];
+            if (isQuestionDone) return;
+            sfx("click");
+            symRightSet.clear();
+            document.getElementById("sym-svg-slot").innerHTML = buildSymmetryGridSVG(symLeftSet, symRightSet);
+            document.getElementById("sym-cnt-lbl").textContent = `Petak kanan terisi: 0 / ${q.leftArr.length}`;
+        }
+
+        function verifySymmetryGrid() {
+            const q = sessionQuestions[currentQIdx];
+            const ok = symRightSet.size === q.expectedRight.length && q.expectedRight.every(k => symRightSet.has(k));
+            if (ok) completeQuestion(q.explanation);
+            else showBanner(false, "Pencerminan belum simetris", "Bandingkan posisi setiap petak toska di kanan terhadap garis merah dengan petak biru di kiri.");
+        }
+
+        function renderM2ShapeProp(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="flex items-center justify-center gap-3 flex-wrap pt-2">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-24 h-16 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-bold text-2xl shadow-[0_4px_0_#9F1239] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 3: LUAS DAN KELILING ---
+        function renderM3LShape(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-teal-50/70 rounded-3xl border-2 border-teal-200 p-4">
+                        ${buildLShapeSVG(q.topW, q.leftH, q.rightH, q.bottomW, q.showSplit, q.labels)}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#115E59] cursor-pointer">${n} ${q.type === "m3_l_shape" && q.showSplit ? "cm²" : "cm"}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM3SquareRel(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-teal-50/70 rounded-3xl border-2 border-teal-200 p-5">
+                        <svg viewBox="0 0 220 150" class="w-52 h-36 mx-auto select-none">
+                            <rect x="55" y="20" width="110" height="110" rx="6" fill="#99F6E4" stroke="#0F766E" stroke-width="3.5"/>
+                            <text x="110" y="72" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#0F766E">
+                                ${q.givenPerim ? `Keliling = ${q.perim} cm` : `Luas = ${q.area} cm²`}
+                            </text>
+                            <text x="110" y="92" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#1E293B">4 sisi sama panjang</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#115E59] cursor-pointer">${n} ${q.unit}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM3BorderFrame(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-teal-50/70 rounded-3xl border-2 border-teal-200 p-4">
+                        <svg viewBox="0 0 300 185" class="w-72 h-44 mx-auto select-none">
+                            <rect x="45" y="20" width="210" height="145" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+                            <rect x="75" y="45" width="150" height="95" rx="4" fill="#6EE7B7" stroke="#059669" stroke-width="2.5"/>
+                            <text x="150" y="96" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#064E3B">Taman ${q.innerP} m × ${q.innerL} m</text>
+                            <text x="150" y="36" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10.5" font-weight="800" fill="#92400E">Jalan Setapak 1 m di sekeliling luar</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-display font-bold text-xl shadow-[0_4px_0_#115E59] cursor-pointer">${n} m²</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 4: DIAGRAM BATANG DAN GARIS ---
+        function renderM4LineGraph(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="bg-blue-50/60 rounded-3xl border-2 border-blue-200 p-4">
+                        ${buildLineGraphSVG(q.title, q.yLabel, q.minVal, q.maxVal, q.stepVal, q.points)}
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-20 h-14 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-2xl shadow-[0_4px_0_#1E40AF] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM4LineSlope(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="bg-blue-50/60 rounded-3xl border-2 border-blue-200 p-4">
+                        ${buildLineGraphSVG(q.title, q.yLabel, q.minVal, q.maxVal, q.stepVal, q.points)}
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto">
+                        ${q.options.map(opt => `
+                            <button onclick="checkDirectStr('${opt}', '${q.answer}')" class="btn-3d py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-base shadow-[0_4px_0_#1E40AF] cursor-pointer">${opt}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM4GroupedBar(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="bg-blue-50/60 rounded-3xl border-2 border-blue-200 p-4">
+                        ${buildGroupedBarGraphSVG(q.title, q.yLabel, q.maxVal, q.stepVal, q.groups, q.legendA, q.legendB)}
+                    </div>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d w-20 h-14 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-2xl shadow-[0_4px_0_#1E40AF] cursor-pointer">${n}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- MODUL 5: VOLUME ---
+        function renderM5UnitCubes(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50/70 rounded-3xl border-2 border-amber-200 p-4">
+                        ${buildIsometricCubeStackSVG(q.heightGrid)}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-xl shadow-[0_4px_0_#B45309] cursor-pointer">${n} cm³</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM5CuboidVol(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50/70 rounded-3xl border-2 border-amber-200 p-4">
+                        ${buildIsometricCuboidSVG(`p = ${q.p} cm`, `l = ${q.l} cm`, `t = ${q.t} cm`, 0)}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-xl shadow-[0_4px_0_#B45309] cursor-pointer">${fmtNum(n)} cm³</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM5FindHeight(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50/70 rounded-3xl border-2 border-amber-200 p-4">
+                        ${buildIsometricCuboidSVG(`p = ${q.p} cm`, `l = ${q.l} cm`, "t = ? cm", 0)}
+                        <div class="font-display font-bold text-base text-amber-950 mt-1">Volume = ${fmtNum(q.vol)} cm³</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, false)" class="btn-3d py-3.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-xl shadow-[0_4px_0_#B45309] cursor-pointer">${n} cm</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderM5WaterTank(ws, q) {
+            ws.innerHTML = `
+                <div class="max-w-lg mx-auto text-center space-y-6">
+                    <div class="bg-amber-50/70 rounded-3xl border-2 border-amber-200 p-4">
+                        ${buildIsometricCuboidSVG(`p = ${q.p} cm`, `l = ${q.l} cm`, `t = ${q.tTank} cm`, 0.75)}
+                        <div class="font-display font-bold text-sm text-sky-900 mt-1">Terisi air 3/4 bagian tinggi tangki</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${q.choices.map(n => `
+                            <button onclick="checkDirectNum(${n}, ${q.answer}, true)" class="btn-3d py-3.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-display font-bold text-xl shadow-[0_4px_0_#B45309] cursor-pointer">${fmtNum(n)} ml</button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- HELPER VERIFIKASI ---
+        function checkDirectNum(val, target, useFormat = false) {
+            if (isQuestionDone) return;
+            const q = sessionQuestions[currentQIdx];
+            if (val === target) completeQuestion(q.explanation);
+            else showBanner(false, `Bukan ${useFormat ? fmtNum(val) : val}`, "Periksa kembali langkah perhitungan atau klik tombol Bantuan.");
+        }
+
+        function checkDirectStr(val, target) {
+            if (isQuestionDone) return;
+            const q = sessionQuestions[currentQIdx];
+            if (val === target) completeQuestion(q.explanation);
+            else showBanner(false, `Pilihan "${val}" belum tepat`, "Amati diagram visual di atas atau klik tombol Bantuan.");
+        }
+
+        // ============================================================================
+        // HINTS, UMPAN BALIK, & RINGKASAN MODUL
+        // ============================================================================
+        function showNextHint() {
+            const q = sessionQuestions[currentQIdx];
+            if (hintsRevealedCount >= q.hints.length) return;
+
+            hintsRevealedCount++;
+            sfx("hint");
+            document.getElementById("hint-btn-label").textContent = `Bantuan (${hintsRevealedCount}/${q.hints.length})`;
+            if (hintsRevealedCount >= q.hints.length) {
+                const btn = document.getElementById("hint-trigger-btn");
+                btn.disabled = true;
+                btn.classList.add("opacity-50");
+            }
+
+            const box = document.getElementById("hints-list-container");
+            box.classList.remove("hidden");
+            const el = document.createElement("div");
+            el.className = "animate-pop p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5 font-semibold";
+            el.innerHTML = `
+                <span class="px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 font-extrabold text-[11px] shrink-0">Hint ${hintsRevealedCount}</span>
+                <span>${q.hints[hintsRevealedCount - 1]}</span>
+            `;
+            box.appendChild(el);
+        }
+
+        function showBanner(ok, heading, desc) {
+            const banner = document.getElementById("feedback-banner");
+            const icon = document.getElementById("feedback-badge-icon");
+            const hEl = document.getElementById("feedback-heading");
+            const dEl = document.getElementById("feedback-desc");
+
+            banner.classList.remove("hidden", "animate-shake", "bg-emerald-50", "border-emerald-300", "text-emerald-950", "bg-amber-50", "border-amber-300", "text-amber-950");
+
+            if (ok) {
+                banner.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950");
+                icon.className = "w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0";
+                icon.innerHTML = SVG_ASSETS.check;
+                hEl.className = "font-bold text-base sm:text-lg text-emerald-800";
+            } else {
+                sfx("error");
+                void banner.offsetWidth;
+                banner.classList.add("bg-amber-50", "border-amber-300", "text-amber-950", "animate-shake");
+                icon.className = "w-11 h-11 rounded-2xl bg-amber-100 flex items-center justify-center shrink-0";
+                icon.innerHTML = SVG_ASSETS.alert;
+                hEl.className = "font-bold text-base sm:text-lg text-amber-900";
+            }
+            hEl.textContent = heading;
+            dEl.textContent = desc;
+            banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function completeQuestion(explanation) {
+            isQuestionDone = true;
+            sfx("success");
+            triggerConfetti();
+
+            sessionScore++;
+            sessionResults[currentQIdx] = true;
+            document.getElementById("bar-score-label").textContent = `Benar: ${sessionScore} / 10`;
+
+            const dots = document.getElementById("question-dots-row").children;
+            if (dots[currentQIdx]) {
+                dots[currentQIdx].className = "h-7 rounded-xl flex items-center justify-center text-xs font-extrabold bg-emerald-500 text-white";
+            }
+
+            showBanner(true, "Hebat! Jawabanmu Benar!", explanation);
+
+            const nextBtn = document.getElementById("next-q-btn");
+            nextBtn.classList.remove("hidden");
+            document.getElementById("next-q-btn-text").textContent = currentQIdx + 1 < 10 ? "Soal Berikutnya" : "Lihat Ringkasan Modul";
+        }
+
+        function advanceQuestion() {
+            if (currentQIdx + 1 < 10) {
+                currentQIdx++;
+                renderQuestion();
+            } else {
+                openModuleSummary();
+            }
+        }
+
+        function openModuleSummary() {
+            sfx("success");
+            triggerConfetti();
+
+            const mod = MODULES_INT4[activeModuleIdx];
+            let stars = 1;
+            let tier = "Bagus! Terus berlatih agar semakin mahir.";
+            if (sessionScore >= 9) {
+                stars = 3;
+                tier = "Sempurna! Kamu meraih 3 Bintang Emas!";
+            } else if (sessionScore >= 6) {
+                stars = 2;
+                tier = "Hebat! Kamu meraih 2 Bintang!";
+            }
+
+            const prev = starsByModule[mod.id] || 0;
+            if (stars > prev) {
+                starsByModule[mod.id] = stars;
+                saveStarsToStorage();
+            }
+            updateGlobalStars();
+
+            document.getElementById("gameplay-view").classList.add("hidden");
+            document.getElementById("module-summary-view").classList.remove("hidden");
+            document.getElementById("summary-module-title").textContent = `Modul ${mod.id}: ${mod.title}`;
+            document.getElementById("summary-stars-row").innerHTML = renderStarsSVG(stars, 3, "w-10 h-10");
+            document.getElementById("summary-score-val").textContent = `${sessionScore} / 10`;
+            document.getElementById("summary-tier-badge").textContent = tier;
+        }
+
+        window.onload = function () {
+            loadStarsFromStorage();
+            document.getElementById("audio-icon-slot").innerHTML = SVG_ASSETS.soundOn;
+            showHomeMap();
+        };
+    </script>
+</body>
+</html>
