@@ -2494,10 +2494,12 @@
         }
 
         window.onload = function () {
-	            initStudentProfileFromUrl();
-	            document.getElementById("audio-icon-slot").innerHTML = SVG_ICONS.soundOn;
-	            showHomeMap();
-	        };
+            loadStarsFromStorage();
+            initStudentProfileFromUrl();
+            document.getElementById("audio-icon-slot").innerHTML = SVG_ASSETS.soundOn;
+            showHomeMap();
+        };
+
     </script>
 </body>
 </html>
