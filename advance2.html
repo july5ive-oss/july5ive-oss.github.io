@@ -92,7 +92,24 @@
                 </div>
             </div>
 
+            <!-- Kanan: Profil Siswa, Tombol Portal Utama, Pills Progress, Live Score, Acak Soal, Sound -->
             <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap ml-auto">
+                <!-- Lencana Profil Siswa dari Portal Utama -->
+                <div id="student-profile-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-900">
+                    <div id="student-avatar-slot" class="w-7 h-7 rounded-xl bg-white border border-indigo-200 flex items-center justify-center shrink-0"></div>
+                    <div class="leading-tight">
+                        <div id="student-name-display" class="text-xs font-extrabold text-indigo-950">Petualang</div>
+                        <div id="student-grade-display" class="text-[10px] font-bold text-indigo-600">Kelas 1–2 SD</div>
+                    </div>
+                </div>
+
+                <!-- Tombol Kembali ke Portal Utama -->
+                <a id="portal-home-btn" href="index.html" onclick="returnToPortalHome(event)" title="Kembali ke Portal Utama 12 Level" class="btn-3d inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-indigo-900 hover:bg-indigo-800 text-white font-extrabold text-xs sm:text-sm shadow-[0_3px_0_#1E1B4B] cursor-pointer no-underline">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Home Portal</span>
+                </a>
                 <div id="nav-progress-pill" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-cyan-50 border-2 border-cyan-200 text-cyan-900 font-extrabold text-xs sm:text-sm">
                     <svg class="w-4 h-4 text-cyan-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
                     <span id="nav-progress-text">Soal 1 / 10</span>
@@ -123,7 +140,7 @@
                     <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-2">
                         Kurikulum Singapore Math — Advance 2 (Primary 5B / 6A)
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-bold mb-2">Peta Petualangan Matematika Advance 2</h2>
+                    <h2 id="welcome-banner-heading" class="text-2xl sm:text-3xl font-bold mb-2">Peta Petualangan Matematika</h2>
                     <p class="text-cyan-100 text-sm sm:text-base font-semibold leading-relaxed mb-4">
                         Kuasai 7 modul utama: Desimal Perseribuan & Konversi Metrik, Strategi Mental Math, Volume Tangki Balok & Kenaikan Air, Rata-Rata, Diagram Garis & Koordinat Kartesius, Sudut Segitiga & Segiempat, Persen 10×10, serta Kecepatan!
                     </p>
@@ -235,18 +252,116 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onclick="resetCurrentModuleSession()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-cyan-800 hover:bg-cyan-700 text-white font-extrabold text-base shadow-[0_4px_0_#164E63] cursor-pointer">
+                <button onclick="resetCurrentModuleSession()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#FF8A3D] hover:bg-orange-400 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#C2410C] cursor-pointer">
                     Ulangi Modul (10 Soal Baru)
                 </button>
-                <button onclick="showHomeMap()" class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-base shadow-[0_4px_0_#312E81] cursor-pointer">
+                <button onclick="showHomeMap()" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#2EC4B6] hover:bg-teal-400 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#0F766E] cursor-pointer">
                     Kembali ke Peta
                 </button>
+                <a id="complete-portal-btn" href="index.html" onclick="returnToPortalHome(event)" class="btn-3d w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-indigo-900 hover:bg-indigo-800 text-white font-extrabold text-sm sm:text-base shadow-[0_4px_0_#1E1B4B] cursor-pointer no-underline text-center">
+                    Selesai &amp; Ke Portal
+                </a>
             </div>
         </section>
 
     </div>
 
     <script>
+
+	/**
+         * ============================================================================
+         * INTEGRASI PORTAL UTAMA (BACA PARAMETER URL & NAVIGASI KEMBALI 1 TAB)
+         * ============================================================================
+         */
+        const PORTAL_HOME_URL = "index.html";
+        const CURRENT_LEVEL_ID = "advance2"; // <-- GANTI SESUAI FILE: basic2, basic3, basic4, intermediate1..4, advance1..4
+        const PROFILE_STORAGE_KEY = "singapore_math_hub_profile_v1";
+        const COMPLETED_STORAGE_KEY = "singapore_math_hub_completed_v1";
+
+        const AVATAR_SVGS = {
+            lion: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" fill="#F59E0B"/><circle cx="20" cy="21" r="11" fill="#FDE68A"/><circle cx="16" cy="19" r="1.6" fill="#1E293B"/><circle cx="24" cy="19" r="1.6" fill="#1E293B"/><polygon points="18,22 22,22 20,24.5" fill="#B45309"/><path d="M17 26 Q20 28.5 23 26" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+            owl: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="21" rx="13" ry="14" fill="#4338CA"/><circle cx="15.5" cy="18" r="4.5" fill="#FFFFFF"/><circle cx="24.5" cy="18" r="4.5" fill="#FFFFFF"/><circle cx="15.5" cy="18" r="2" fill="#1E293B"/><circle cx="24.5" cy="18" r="2" fill="#1E293B"/><polygon points="18,21 22,21 20,25" fill="#F59E0B"/></svg>`,
+            bear: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="11" cy="11" r="4.5" fill="#92400E"/><circle cx="29" cy="11" r="4.5" fill="#92400E"/><circle cx="20" cy="21" r="13" fill="#B45309"/><ellipse cx="20" cy="24" rx="5.5" ry="4.5" fill="#FDE68A"/><circle cx="15.5" cy="18" r="1.6" fill="#1E293B"/><circle cx="24.5" cy="18" r="1.6" fill="#1E293B"/><circle cx="20" cy="22.5" r="1.8" fill="#451A03"/></svg>`,
+            robot: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><line x1="20" y1="5" x2="20" y2="10" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="5" r="2.2" fill="#F59E0B"/><rect x="8" y="10" width="24" height="22" rx="6" fill="#0891B2"/><circle cx="15" cy="19" r="2.6" fill="#FEF08A"/><circle cx="25" cy="19" r="2.6" fill="#FEF08A"/><rect x="14" y="25" width="12" height="3" rx="1.5" fill="#CFFAFE"/></svg>`,
+            astronaut: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/><rect x="10" y="13" width="20" height="13" rx="6.5" fill="#1E1B4B"/><circle cx="16" cy="19.5" r="1.8" fill="#38BDF8"/><circle cx="24" cy="19.5" r="1.8" fill="#38BDF8"/><path d="M13 15.5 Q16 14 19 15" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/></svg>`,
+            cat: `<svg class="w-5 h-5" viewBox="0 0 40 40" fill="none"><polygon points="9,16 11,7 18,13" fill="#E11D48"/><polygon points="31,16 29,7 22,13" fill="#E11D48"/><circle cx="20" cy="22" r="12.5" fill="#FB7185"/><circle cx="15.5" cy="20" r="1.7" fill="#1E293B"/><circle cx="24.5" cy="20" r="1.7" fill="#1E293B"/><polygon points="18.5,23 21.5,23 20,24.8" fill="#881337"/><path d="M17 26.5 Q20 28.5 23 26.5" stroke="#881337" stroke-width="1.6" stroke-linecap="round"/></svg>`
+        };
+
+        let studentProfile = {
+            name: "",
+            grade: "Kelas 1–2 SD",
+            avatarId: "lion"
+        };
+
+        function initStudentProfileFromUrl() {
+            try {
+                const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        studentProfile = { ...studentProfile, ...parsed };
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const pName = params.get("name");
+                const pGrade = params.get("grade");
+                const pAvatar = params.get("avatar");
+                if (pName && pName.trim()) studentProfile.name = pName.trim();
+                if (pGrade && pGrade.trim()) studentProfile.grade = pGrade.trim();
+                if (pAvatar && pAvatar.trim()) studentProfile.avatarId = pAvatar.trim();
+            } catch (e) {}
+
+            try {
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(studentProfile));
+            } catch (e) {}
+
+            if (studentProfile.name) {
+                const pill = document.getElementById("student-profile-pill");
+                if (pill) {
+                    pill.classList.remove("hidden");
+                    pill.classList.add("flex");
+                }
+                document.getElementById("student-name-display").textContent = studentProfile.name;
+                document.getElementById("student-grade-display").textContent = studentProfile.grade || "Kelas 1–2 SD";
+                document.getElementById("student-avatar-slot").innerHTML = AVATAR_SVGS[studentProfile.avatarId] || AVATAR_SVGS.lion;
+                const headingEl = document.getElementById("welcome-banner-heading");
+                if (headingEl) {
+                    headingEl.textContent = `Halo ${studentProfile.name}, Pilih Modul Petualanganmu!`;
+                }
+            }
+
+            const portalUrl = buildPortalReturnUrl();
+            const homeBtn = document.getElementById("portal-home-btn");
+            const completeBtn = document.getElementById("complete-portal-btn");
+            if (homeBtn) homeBtn.href = portalUrl;
+            if (completeBtn) completeBtn.href = portalUrl;
+        }
+
+        function buildPortalReturnUrl() {
+            const url = new URL(PORTAL_HOME_URL, window.location.href);
+            if (studentProfile.name) url.searchParams.set("name", studentProfile.name);
+            if (studentProfile.grade) url.searchParams.set("grade", studentProfile.grade);
+            if (studentProfile.avatarId) url.searchParams.set("avatar", studentProfile.avatarId);
+            url.searchParams.set("done", CURRENT_LEVEL_ID);
+            return url.toString();
+        }
+
+        function returnToPortalHome(event) {
+            sfx("click"); // Catatan: di basic1 memakai playSound("click"), di basic2 memakai sfx("click")
+            if (event) event.preventDefault();
+
+            try {
+                const rawComp = localStorage.getItem(COMPLETED_STORAGE_KEY);
+                const comp = rawComp ? JSON.parse(rawComp) : {};
+                comp[CURRENT_LEVEL_ID] = true;
+                localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(comp));
+            } catch (e) {}
+
+            window.location.href = buildPortalReturnUrl();
+        }
         /**
          * ============================================================================
          * HELPER FORMAT BILANGAN INDONESIA & KOLEKSI GRAFIK SVG BERSIH
@@ -2046,8 +2161,8 @@
         }
 
         window.onload = function () {
-            loadStarsFromStorage();
-            document.getElementById("audio-icon-slot").innerHTML = SVG_ASSETS.soundOn;
+            initStudentProfileFromUrl();
+            document.getElementById("audio-icon-slot").innerHTML = SVG_ICONS.soundOn;
             showHomeMap();
         };
     </script>
