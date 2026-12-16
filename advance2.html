@@ -2161,8 +2161,9 @@
         }
 
         window.onload = function () {
+            loadStarsFromStorage();
             initStudentProfileFromUrl();
-            document.getElementById("audio-icon-slot").innerHTML = SVG_ICONS.soundOn;
+            document.getElementById("audio-icon-slot").innerHTML = SVG_ASSETS.soundOn;
             showHomeMap();
         };
     </script>
